@@ -84,14 +84,22 @@ def probe(unit, args):
     if not is_c:
         cmd += ["-std=c++20"]
     # The decompiled code uses MSVC keywords (__cdecl, __int8, __declspec ...).
-    cmd += ["-fms-extensions", "-fdeclspec", "-fshort-wchar"]
+    cmd += ["-fms-extensions", "-fdeclspec"]
     if args.ms_compat:
         cmd += ["-fms-compatibility"]
     for d in DEFINES:
         cmd.append("-D" + d)
     for inc in INCLUDES:
         cmd.append("-I" + os.path.join(REPO, inc) if inc else "-I" + REPO)
-    if args.stubs:
+    if args.compat:
+        d = args.compat
+        cmd += ["-I" + os.path.join(REPO, "android", "compat"),
+                "-I" + os.path.join(d, "dxvk", "include", "native", "windows"),
+                "-I" + os.path.join(d, "dhdr" if os.path.isdir(os.path.join(d, "dhdr")) else "dxhdr"),
+                "-I" + os.path.join(d, "sse2neon"),
+                "-include", os.path.join(REPO, "android", "compat", "bo1_prelude.h"),
+                "-Wno-c++11-narrowing", "-fpermissive"]
+    elif args.stubs:
         cmd.append("-I" + os.path.join(REPO, "tools", "android", "probe_stubs"))
     cmd += shlex.split(args.extra)
     cmd.append(path)
@@ -112,8 +120,13 @@ def probe(unit, args):
     else:
         first = out.strip().splitlines()[-1] if out.strip() else "unknown failure"
     msgs = collections.Counter(re.sub(r"'[^']*'", "'_'", e[4])[:110] for e in errs)
+    idents = collections.Counter()
+    for e in errs:
+        m = re.match(r"(use of undeclared identifier|unknown type name|no member named|call to undeclared function) '([^']+)'", e[4])
+        if m:
+            idents[m.group(1).split()[0] + " " + m.group(2)] += 1
     return {"unit": unit, "ok": False, "errors": len(errs), "first": first[:300], "category": cat, "detail": detail,
-            "msgs": dict(msgs.most_common(8))}
+            "msgs": dict(msgs.most_common(8)), "idents": dict(idents)}
 
 
 def main():
@@ -126,6 +139,7 @@ def main():
     ap.add_argument("--limit", type=int, default=0, help="only probe the first N units (debug)")
     ap.add_argument("--only", default="", help="only units whose path contains this substring")
     ap.add_argument("--ms-compat", action="store_true", help="add -fms-compatibility (breaks libstdc++ headers; fine with libc++)")
+    ap.add_argument("--compat", default="", help="dir with third-party deps (dxvk/, dxhdr/, sse2neon/) -> use android/compat shims instead of empty stubs")
     ap.add_argument("--stubs", action="store_true", help="put empty Windows.h stubs first on the include path so the next layer of errors shows")
     ap.add_argument("--out", default="probe-report")
     ap.add_argument("--extra", default="", help="extra clang flags as ONE quoted string, e.g. --extra=\"-isystem /x\"")
@@ -155,6 +169,12 @@ def main():
         total_errors += max(r["errors"], 0)
         for m, n in r.get("msgs", {}).items():
             all_msgs[m] += n
+    all_idents = collections.Counter()
+    ident_files = collections.Counter()
+    for r in bad:
+        for k, n in r.get("idents", {}).items():
+            all_idents[k] += n
+            ident_files[k] += 1
     by_dir = collections.defaultdict(lambda: [0, 0])
     for r in results:
         parts = r["unit"].split("/")
@@ -198,6 +218,13 @@ def main():
     lines.append("|---|---:|")
     for k, v in all_msgs.most_common(20):
         lines.append("| `%s` | %d |" % (k.replace("|", "/"), v))
+    lines.append("")
+    lines.append("## Most common missing identifiers / types (errors, files)")
+    lines.append("")
+    lines.append("| identifier | errors | files |")
+    lines.append("|---|---:|---:|")
+    for k, v in all_idents.most_common(60):
+        lines.append("| `%s` | %d | %d |" % (k, v, ident_files[k]))
     lines.append("")
     lines.append("## By folder (compiles / stopped)")
     lines.append("")

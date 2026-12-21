@@ -1,0 +1,194 @@
+// Ptr32<T>: a fixed-width, 32-bit pointer for data that is stored in fastfiles.
+//
+// WHY: Black Ops fastfiles serialise asset structs byte-for-byte in their 32-bit x86 layout (4-byte pointers).
+// On ARM64 a plain `T *` is 8 bytes, so every asset struct would change size and the file could no longer be read
+// by "copy N bytes from the stream into the struct". Converting each pointer member of those structs to
+// Ptr32<T> keeps sizeof/offsetof identical to the original 32-bit layout (checked by static_assert in the
+// headers, which carry the original sizes from the decompilation), while the rest of the engine keeps using
+// ordinary 64-bit pointers.
+//
+// HOW: a Ptr32 stores a 32-bit OFFSET into one 4 GiB virtual window (bo1::g_ptr32Base). Offset 0 is null.
+// Every object that can be pointed to by a Ptr32 must therefore be allocated inside that window
+// (see ptr32_arena.h); storing an address outside the window aborts instead of silently truncating.
+// Reading converts back with one add, so `model->parts[i].name` keeps compiling unchanged.
+//
+// FASTFILE MARKERS: while loading, pointer slots temporarily hold stream markers instead of addresses:
+//   0xFFFFFFFF "data follows in the stream", 0xFFFFFFFE "follows and register as alias target",
+//   otherwise (block<<29 | offset)+1 meaning "alias of data already loaded". These are raw 32-bit values, not
+//   addresses, so use raw()/setRaw() for them. Comparing a Ptr32 with a marker-looking pointer constant
+//   (`ptr == (T *)-1`, which the decompiled loader does everywhere) compares raw values.
+//
+// On a 32-bit build (the original Windows/x86 build) Ptr32<T> is simply `T *`, so these headers still compile
+// there unchanged.
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+#include <type_traits>
+
+#if UINTPTR_MAX == 0xFFFFFFFFu
+
+template <class T> using Ptr32 = T *;
+template <class T> using Handle32 = T *;
+namespace bo1
+{
+template <class T> inline uint32_t Ptr32Raw(T *p) { return (uint32_t)(uintptr_t)p; }
+} // namespace bo1
+
+#else
+
+namespace bo1
+{
+// Base address of the 4 GiB window. Set once by Ptr32Arena::reserve() (or by tests) before any Ptr32 is used.
+extern uintptr_t g_ptr32Base;
+// Called when an address cannot be represented. Prints a diagnostic and aborts; never returns.
+[[noreturn]] void Ptr32OutOfRange(const void *p, const char *what);
+
+inline uint32_t Ptr32Encode(const void *p)
+{
+    if (!p)
+        return 0;
+    uintptr_t d = reinterpret_cast<uintptr_t>(p) - g_ptr32Base;
+    if (d == 0 || d > 0xFFFFFFFFull)
+        Ptr32OutOfRange(p, "address outside the Ptr32 window");
+    return static_cast<uint32_t>(d);
+}
+inline void *Ptr32Decode(uint32_t off) { return off ? reinterpret_cast<void *>(g_ptr32Base + off) : nullptr; }
+} // namespace bo1
+
+template <class T> class Ptr32
+{
+  public:
+    using element_type = T;
+
+    Ptr32() = default; // trivial: Ptr32 members stay valid in unions and can be memcpy'd from fastfile bytes
+    Ptr32(std::nullptr_t) : off_(0) {}
+    Ptr32(T *p) : off_(bo1::Ptr32Encode(p)) {}
+    template <class U, class = std::enable_if_t<std::is_convertible_v<U *, T *> && !std::is_same_v<U, T>>>
+    Ptr32(const Ptr32<U> &o) : off_(bo1::Ptr32Encode(static_cast<T *>(o.get())))
+    {
+    }
+
+    Ptr32 &operator=(T *p)
+    {
+        off_ = bo1::Ptr32Encode(p);
+        return *this;
+    }
+    Ptr32 &operator=(std::nullptr_t)
+    {
+        off_ = 0;
+        return *this;
+    }
+
+    T *get() const { return static_cast<T *>(bo1::Ptr32Decode(off_)); }
+    operator T *() const { return get(); }
+    typename std::add_lvalue_reference<T>::type operator*() const { return *get(); }
+    T *operator->() const { return get(); }
+    template <class I> typename std::add_lvalue_reference<T>::type operator[](I i) const { return get()[i]; }
+
+    Ptr32 &operator++()
+    {
+        *this = get() + 1;
+        return *this;
+    }
+    Ptr32 operator++(int)
+    {
+        Ptr32 t = *this;
+        ++*this;
+        return t;
+    }
+    Ptr32 &operator--()
+    {
+        *this = get() - 1;
+        return *this;
+    }
+    template <class I> Ptr32 &operator+=(I n)
+    {
+        *this = get() + n;
+        return *this;
+    }
+    template <class I> Ptr32 &operator-=(I n)
+    {
+        *this = get() - n;
+        return *this;
+    }
+
+    // Raw 32-bit slot value (offset, or a fastfile stream marker while loading).
+    uint32_t raw() const { return off_; }
+    void setRaw(uint32_t v) { off_ = v; }
+    static Ptr32 fromRaw(uint32_t v)
+    {
+        Ptr32 p;
+        p.off_ = v;
+        return p;
+    }
+
+    // Comparison against a pointer. The decompiled loader writes `ptr == (T *)-1` / `-2` to test for stream
+    // markers; those constants are not addresses, so compare them as raw 32-bit values.
+    friend bool operator==(const Ptr32 &a, T *b)
+    {
+        if (isMarkerConstant(b))
+            return a.off_ == static_cast<uint32_t>(reinterpret_cast<uintptr_t>(b));
+        return a.get() == b;
+    }
+    friend bool operator!=(const Ptr32 &a, T *b) { return !(a == b); }
+    friend bool operator==(const Ptr32 &a, const Ptr32 &b) { return a.off_ == b.off_; }
+    friend bool operator!=(const Ptr32 &a, const Ptr32 &b) { return a.off_ != b.off_; }
+
+  private:
+    static bool isMarkerConstant(const T *p) { return reinterpret_cast<uintptr_t>(p) >= static_cast<uintptr_t>(-16); }
+    uint32_t off_;
+};
+
+namespace bo1
+{
+template <class T> inline uint32_t Ptr32Raw(const Ptr32<T> &p) { return p.raw(); }
+} // namespace bo1
+
+
+// Handle32<T>: a 32-bit slot that refers to an object which is NOT inside the Ptr32 window, e.g. a Direct3D/DXVK COM
+// object. The fastfile structs reserve 4 bytes for these slots (the loader leaves them 0 and the renderer fills them in
+// after creating the GPU object), so the slot holds an index into a process-wide table of real 64-bit pointers.
+// Indexes are interned per address, never recycled for a different address, and 0 means null.
+namespace bo1
+{
+constexpr uint32_t kHandleCapacity = 1u << 20;
+extern void *g_handleTable[kHandleCapacity];
+uint32_t Handle32Encode(const void *p); // thread-safe; aborts if the table is full
+} // namespace bo1
+
+template <class T> class Handle32
+{
+  public:
+    using element_type = T;
+    Handle32() = default;
+    Handle32(std::nullptr_t) : idx_(0) {}
+    Handle32(T *p) : idx_(bo1::Handle32Encode(p)) {}
+    Handle32 &operator=(T *p)
+    {
+        idx_ = bo1::Handle32Encode(p);
+        return *this;
+    }
+    Handle32 &operator=(std::nullptr_t)
+    {
+        idx_ = 0;
+        return *this;
+    }
+    T *get() const { return static_cast<T *>(bo1::g_handleTable[idx_]); }
+    operator T *() const { return get(); }
+    T *operator->() const { return get(); }
+    uint32_t raw() const { return idx_; }
+    void setRaw(uint32_t v) { idx_ = v; }
+    friend bool operator==(const Handle32 &a, T *b) { return a.get() == b; }
+    friend bool operator!=(const Handle32 &a, T *b) { return a.get() != b; }
+
+  private:
+    uint32_t idx_;
+};
+static_assert(sizeof(Handle32<int>) == 4, "Handle32 must be a fixed 4-byte field");
+
+static_assert(sizeof(Ptr32<int>) == 4 && alignof(Ptr32<int>) == 4, "Ptr32 must be a fixed 4-byte field");
+static_assert(std::is_trivially_copyable_v<Ptr32<int>>, "Ptr32 must be memcpy-able from fastfile bytes");
+static_assert(std::is_trivially_default_constructible_v<Ptr32<int>>, "Ptr32 must be usable in unions");
+
+#endif
