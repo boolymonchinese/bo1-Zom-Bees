@@ -21,7 +21,9 @@ struct __declspec(align(4)) FxGenerateVertsCmd // sizeof=0x50
     // padding byte
     // padding byte
 };
+#if !defined(__SIZEOF_POINTER__) || __SIZEOF_POINTER__ == 4 // runtime-only struct: 32-bit size check
 static_assert(sizeof(FxGenerateVertsCmd) == 80);
+#endif
 
 struct FxReflectParams // sizeof=0xC
 {                                       // XREF: FxDrawState/r

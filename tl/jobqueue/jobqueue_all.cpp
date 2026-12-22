@@ -1748,7 +1748,9 @@ void __cdecl jqTempWorkerLoop(jqWorker *Worker, jqBatchGroup *GroupID, bool (__c
         {
 
           block = (jqAtomicQueue<jqBatch, 32>::NodeType *)tlMemAlloc(sizeof(jqAtomicQueue<jqBatch, 32>::NodeType) * 32 + 8, 4u, 0);
+#if !defined(__SIZEOF_POINTER__) || __SIZEOF_POINTER__ == 4 // runtime-only struct: 32-bit size check
           static_assert(sizeof(jqAtomicQueue<jqBatch, 32>::NodeType) * 32 + 8 == 0x1008);
+#endif
 
           //v12 = block;
           //v13 = 31;

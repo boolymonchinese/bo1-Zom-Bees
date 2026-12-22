@@ -71,11 +71,21 @@ struct SPSaveGame
     bool suppressPrint;             // +0x104F0: no 'S' server command on commit
     bool callbackNow;               // +0x104F1: 0x0068BE40 calls the callback at once
 };
+#if !defined(__SIZEOF_POINTER__) || __SIZEOF_POINTER__ == 4 // runtime-only struct: 32-bit size check
 static_assert(sizeof(MemoryFile) == 0x8024, "SP MemoryFile size");
+#endif
+#if !defined(__SIZEOF_POINTER__) || __SIZEOF_POINTER__ == 4 // runtime-only struct: 32-bit size check
 static_assert(offsetof(SPSaveGame, state) == 0x10048, "SP SaveGame layout");
+#endif
+#if !defined(__SIZEOF_POINTER__) || __SIZEOF_POINTER__ == 4 // runtime-only struct: 32-bit size check
 static_assert(offsetof(SPSaveGame, header) == 0x1004C, "SP SaveGame layout");
+#endif
+#if !defined(__SIZEOF_POINTER__) || __SIZEOF_POINTER__ == 4 // runtime-only struct: 32-bit size check
 static_assert(offsetof(SPSaveGame, isUsingGlobalBuffer) == 0x104EC, "SP SaveGame layout");
+#endif
+#if !defined(__SIZEOF_POINTER__) || __SIZEOF_POINTER__ == 4 // runtime-only struct: 32-bit size check
 static_assert(sizeof(SPSaveGame) == 0x104F4, "SP SaveGame size");
+#endif
 
 // The committed memory save's header ([0x01D04BA0] + 0x1004C, SP 0x00599F10). SP reads it without a
 // state check; an empty filename means nothing was ever committed.

@@ -36,6 +36,12 @@ uint32_t Handle32Encode(const void *p)
     return idx;
 }
 
+[[noreturn]] void Ptr32NonZeroInteger(long long v)
+{
+    std::fprintf(stderr, "Ptr32: a non-zero integer (%lld) was assigned or compared to a 32-bit pointer slot\n", v);
+    std::abort();
+}
+
 [[noreturn]] void Ptr32OutOfRange(const void *p, const char *what)
 {
     std::fprintf(stderr, "Ptr32: %s (address %p, window base 0x%llx)\n", what, p,

@@ -198,7 +198,9 @@ struct __declspec(align(4)) jqBatch // sizeof=0x7C
 
     jqBatch();
 };
+#if !defined(__SIZEOF_POINTER__) || __SIZEOF_POINTER__ == 4 // runtime-only struct: 32-bit size check
 static_assert(sizeof(jqBatch) == 124);
+#endif
 
 template <typename T, int SIZE>
 struct __declspec(align(8)) jqAtomicQueue//<jqBatch,32> // sizeof=0x50

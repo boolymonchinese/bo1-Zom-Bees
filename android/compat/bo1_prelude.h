@@ -26,3 +26,22 @@
 // bionic/glibc declare `long random(void)` in <stdlib.h>; the engine defines `double random()` (com_math.h).
 // Rename the engine's symbol so both can coexist. Must come after the system headers above.
 #define random bo1_random
+
+// Win32 types/functions and the MSVC intrinsics the decompiled code expects to find without including them.
+// libstdc++'s <math.h> wrapper does `using std::lerp;` (C++20) which conflicts with the engine's `double lerp(float,float,float)`
+// (r_scene.h). MSVC's headers don't. Rename the engine's symbol after the standard headers are in.
+#include <math.h>
+#include <string.h>
+#include <stdlib.h>
+#include <stdio.h>
+
+// Winsock-style types come from windows.h on MSVC; the engine includes none of them explicitly.
+#include <sys/types.h>
+#include <sys/socket.h>
+#include <netinet/in.h>
+#include <arpa/inet.h>
+
+#define lerp bo1_lerp
+
+#include "Windows.h"
+#include "intrin.h"

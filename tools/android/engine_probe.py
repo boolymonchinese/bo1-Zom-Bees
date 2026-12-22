@@ -97,8 +97,9 @@ def probe(unit, args):
                 "-I" + os.path.join(d, "dxvk", "include", "native", "windows"),
                 "-I" + os.path.join(d, "dhdr" if os.path.isdir(os.path.join(d, "dhdr")) else "dxhdr"),
                 "-I" + os.path.join(d, "sse2neon"),
-                "-include", os.path.join(REPO, "android", "compat", "bo1_prelude.h"),
-                "-Wno-c++11-narrowing", "-fpermissive"]
+                "-Wno-c++11-narrowing", "-fpermissive", "-fsigned-char"]
+        if not is_c:
+            cmd += ["-include", os.path.join(REPO, "android", "compat", "bo1_prelude.h")]
     elif args.stubs:
         cmd.append("-I" + os.path.join(REPO, "tools", "android", "probe_stubs"))
     cmd += shlex.split(args.extra)
@@ -120,13 +121,15 @@ def probe(unit, args):
     else:
         first = out.strip().splitlines()[-1] if out.strip() else "unknown failure"
     msgs = collections.Counter(re.sub(r"'[^']*'", "'_'", e[4])[:110] for e in errs)
+    asserts = sorted(set("%s:%s" % (os.path.relpath(e[0], REPO) if os.path.isabs(e[0]) else e[0], e[1])
+                         for e in errs if e[4].startswith("static assertion failed")))
     idents = collections.Counter()
     for e in errs:
         m = re.match(r"(use of undeclared identifier|unknown type name|no member named|call to undeclared function) '([^']+)'", e[4])
         if m:
             idents[m.group(1).split()[0] + " " + m.group(2)] += 1
     return {"unit": unit, "ok": False, "errors": len(errs), "first": first[:300], "category": cat, "detail": detail,
-            "msgs": dict(msgs.most_common(8)), "idents": dict(idents)}
+            "msgs": dict(msgs.most_common(8)), "idents": dict(idents), "asserts": asserts}
 
 
 def main():

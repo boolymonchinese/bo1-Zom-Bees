@@ -266,6 +266,31 @@ static void test_out_of_range_aborts()
     CHECK(WIFSIGNALED(status) && WTERMSIG(status) == SIGABRT);
 }
 
+static void test_null_literals()
+{
+    // NULL is `long` on LP64 clang, 0 is `int`: both must work in assignment, construction and comparison.
+    Ptr32<Leaf> p;
+    Leaf *l = static_cast<Leaf *>(g_arena.alloc(sizeof(Leaf)));   // Ptr32 targets must live in the window
+    p = l;
+    CHECK(p != NULL);
+    CHECK(p != 0);
+    CHECK(!(p == NULL));
+    p = NULL;
+    CHECK(p == NULL && p == 0 && NULL == p && 0 == p);
+    CHECK(p.raw() == 0);
+    p = l;
+    p = 0;
+    CHECK(p == nullptr && p.raw() == 0);
+    Ptr32<Leaf> q = 0;
+    Ptr32<Leaf> r = NULL;
+    Ptr32<Leaf> s = nullptr;
+    CHECK(q.raw() == 0 && r.raw() == 0 && s.raw() == 0);
+    MiniXAsset a;
+    a.header.data = NULL;                          // the XAssetHeader() constructor does exactly this
+    CHECK(a.header.data == NULL);
+    g_arena.free(l);
+}
+
 int main()
 {
     RUN(test_reserve);
@@ -277,5 +302,6 @@ int main()
     RUN(test_arena_alignment_and_large);
     RUN(test_arena_stress);
     RUN(test_out_of_range_aborts);
+    RUN(test_null_literals);
     TEST_MAIN_END();
 }

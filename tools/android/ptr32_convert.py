@@ -55,6 +55,11 @@ def base_record(t):
             t = strip(t.get_pointee())
         elif t.kind in (ci.TypeKind.CONSTANTARRAY, ci.TypeKind.INCOMPLETEARRAY):
             t = strip(t.element_type)
+        elif t.kind == ci.TypeKind.RECORD and t.get_declaration().spelling in ("Ptr32", "Handle32") \
+                and t.get_num_template_arguments() == 1:
+            # Already converted by an earlier run: look through bo1::Ptr32<T> / Handle32<T> so the closure still
+            # reaches T. This keeps the tool idempotent (re-running it only converts what is still a raw pointer).
+            t = strip(t.get_template_argument_type(0))
         else:
             break
     if t.kind == ci.TypeKind.RECORD:
@@ -252,7 +257,7 @@ def iter_fields(rec):
     for c in rec.get_children():
         if c.kind == ci.CursorKind.FIELD_DECL:
             yield c
-        elif c.kind in (ci.CursorKind.STRUCT_DECL, ci.CursorKind.UNION_DECL) and not c.spelling:
+        elif c.kind in (ci.CursorKind.STRUCT_DECL, ci.CursorKind.UNION_DECL) and (not c.spelling or c.is_anonymous() or c.spelling.startswith("(")):
             # anonymous nested record: its fields belong to the parent layout
             for f in iter_fields(c):
                 yield f

@@ -53,6 +53,7 @@ inline uint32_t Ptr32Encode(const void *p)
         Ptr32OutOfRange(p, "address outside the Ptr32 window");
     return static_cast<uint32_t>(d);
 }
+[[noreturn]] void Ptr32NonZeroInteger(long long v); // ptr32_arena.cpp
 inline void *Ptr32Decode(uint32_t off) { return off ? reinterpret_cast<void *>(g_ptr32Base + off) : nullptr; }
 } // namespace bo1
 
@@ -64,6 +65,9 @@ template <class T> class Ptr32
     Ptr32() = default; // trivial: Ptr32 members stay valid in unions and can be memcpy'd from fastfile bytes
     Ptr32(std::nullptr_t) : off_(0) {}
     Ptr32(T *p) : off_(bo1::Ptr32Encode(p)) {}
+    // `NULL` and `0` are integer literals (NULL is `long` on LP64 clang), which would be ambiguous between T* and
+    // nullptr_t. An exact-match integral overload picks them; any value other than 0 is a bug and aborts.
+    template <class I, class = std::enable_if_t<std::is_integral_v<I>>> Ptr32(I zero) : off_(0) { mustBeZero(zero); }
     template <class U, class = std::enable_if_t<std::is_convertible_v<U *, T *> && !std::is_same_v<U, T>>>
     Ptr32(const Ptr32<U> &o) : off_(bo1::Ptr32Encode(static_cast<T *>(o.get())))
     {
@@ -76,6 +80,12 @@ template <class T> class Ptr32
     }
     Ptr32 &operator=(std::nullptr_t)
     {
+        off_ = 0;
+        return *this;
+    }
+    template <class I, class = std::enable_if_t<std::is_integral_v<I>>> Ptr32 &operator=(I zero)
+    {
+        mustBeZero(zero);
         off_ = 0;
         return *this;
     }
@@ -132,10 +142,35 @@ template <class T> class Ptr32
         return a.get() == b;
     }
     friend bool operator!=(const Ptr32 &a, T *b) { return !(a == b); }
+    template <class I, class = std::enable_if_t<std::is_integral_v<I>>> friend bool operator==(const Ptr32 &a, I zero)
+    {
+        mustBeZero(zero);
+        return a.off_ == 0;
+    }
+    template <class I, class = std::enable_if_t<std::is_integral_v<I>>> friend bool operator!=(const Ptr32 &a, I zero)
+    {
+        mustBeZero(zero);
+        return a.off_ != 0;
+    }
+    template <class I, class = std::enable_if_t<std::is_integral_v<I>>> friend bool operator==(I zero, const Ptr32 &a)
+    {
+        mustBeZero(zero);
+        return a.off_ == 0;
+    }
+    template <class I, class = std::enable_if_t<std::is_integral_v<I>>> friend bool operator!=(I zero, const Ptr32 &a)
+    {
+        mustBeZero(zero);
+        return a.off_ != 0;
+    }
     friend bool operator==(const Ptr32 &a, const Ptr32 &b) { return a.off_ == b.off_; }
     friend bool operator!=(const Ptr32 &a, const Ptr32 &b) { return a.off_ != b.off_; }
 
   private:
+    template <class I> static void mustBeZero(I v)
+    {
+        if (v != 0)
+            bo1::Ptr32NonZeroInteger(static_cast<long long>(v));
+    }
     static bool isMarkerConstant(const T *p) { return reinterpret_cast<uintptr_t>(p) >= static_cast<uintptr_t>(-16); }
     uint32_t off_;
 };

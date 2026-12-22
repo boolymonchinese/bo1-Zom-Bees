@@ -1,3 +1,7 @@
-// Redirects the x86 intrinsic header to sse2neon on ARM64.
+// x86 intrinsic header redirect: sse2neon on ARM64, the real header elsewhere.
 #pragma once
-#include "intrin.h"
+#if defined(__aarch64__) || defined(__arm__)
+#include "sse2neon.h"
+#else
+#include_next <mmintrin.h>
+#endif
