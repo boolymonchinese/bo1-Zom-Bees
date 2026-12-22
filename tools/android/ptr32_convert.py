@@ -120,6 +120,8 @@ def array_dims(t):
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--resource-dir", default="/usr/lib/llvm-18/lib/clang/18",
+                    help="clang resource dir (clang -print-resource-dir) matching the flags")
     ap.add_argument("--flags-file", required=True, help="file with the clang flags to use (one line)")
     ap.add_argument("--tu", default="src/database/db_load.cpp", help="translation unit that sees the asset headers")
     ap.add_argument("--apply", action="store_true")
@@ -132,7 +134,7 @@ def main():
 
     flags = shlex.split(open(args.flags_file).read())
     flags = [f for f in flags if f not in ("-fsyntax-only", "-w", "-ferror-limit=0")]
-    flags += ["-I/usr/lib/llvm-18/lib/clang/18/include", "-ferror-limit=0", "-w"]
+    flags += ["-resource-dir=" + args.resource_dir, "-ferror-limit=0", "-w"]
     index = ci.Index.create()
     tu = index.parse(os.path.join(REPO, args.tu), args=flags, options=ci.TranslationUnit.PARSE_SKIP_FUNCTION_BODIES)
     nerr = sum(1 for d in tu.diagnostics if d.severity >= ci.Diagnostic.Error)

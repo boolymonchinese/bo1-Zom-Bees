@@ -8,11 +8,13 @@
 #include <vector>
 
 #include "bo1/display_math.h"
+#include "bo1/ff_inspect.h"
 #include "bo1/frame_pacer.h"
 #include "bo1/game_fs.h"
 #include "bo1/gamepad_map.h"
 #include "bo1/gpu_probe.h"
 #include "bo1/log.h"
+#include "bo1/memory_check.h"
 #include "bo1/touch_input.h"
 #include "engine_entry.h"
 
@@ -40,6 +42,9 @@ bo1::TouchControls g_touch;
 bo1::GamepadMapper g_pad;
 
 ANativeWindow* g_window = nullptr;
+
+std::mutex g_engineMu;
+std::string g_engineMessage;
 
 std::string ToStd(JNIEnv* env, jstring s) {
     if (!s) return std::string();
@@ -114,6 +119,12 @@ BRIDGE(jstring, gpuMissing)(JNIEnv* env, jclass) {
     return ToJava(env, s);
 }
 
+BRIDGE(jstring, memoryCheck)(JNIEnv* env, jclass) {
+    std::string r = bo1::RunMemoryCheck();
+    BO1_LOGI("memory", "%s", r.c_str());
+    return ToJava(env, r);
+}
+
 // ---- game folder VFS --------------------------------------------------------------------------------------------
 BRIDGE(void, vfsSetOpener)(JNIEnv* env, jclass, jobject opener) {
     if (g_opener) {
@@ -166,6 +177,19 @@ BRIDGE(jstring, vfsReadTest)(JNIEnv* env, jclass, jstring path, jlong offset, ji
     return ToJava(env, out);
 }
 
+// Parses the header and asset table of a fastfile in the game folder (see bo1/ff_inspect.h).
+BRIDGE(jstring, ffInspect)(JNIEnv* env, jclass, jstring path) {
+    std::string p = ToStd(env, path);
+    bo1::GameFileSystem& fs = GlobalGameFs();
+    int h = fs.open(p);
+    if (h < 0) return ToJava(env, "RESULT: FAILED - cannot open " + p + " (" + std::to_string(h) + ")");
+    bo1::FastfileReport r = bo1::InspectFastfile(
+        [&](void* buf, size_t count, int64_t offset) { return fs.read(h, buf, count, offset); });
+    fs.close(h);
+    BO1_LOGI("ff", "%s: %s %s", p.c_str(), r.ok ? "ok" : "failed", r.error.c_str());
+    return ToJava(env, p + "\n" + r.toText());
+}
+
 // ---- engine ------------------------------------------------------------------------------------------------------
 BRIDGE(void, surfaceChanged)(JNIEnv* env, jclass, jobject surface) {
     if (g_window) {
@@ -186,18 +210,18 @@ BRIDGE(jint, engineStart)(JNIEnv* env, jclass, jint renderer, jint resPercent, j
     s.lowLatencyAudio = lowLatency;
     s.cacheDir = ToStd(env, cacheDir);
     bo1::EngineStartResult r = bo1::EngineStart(g_window, s);
-    static std::mutex mu;
-    static std::string last;
-    std::lock_guard<std::mutex> lock(mu);
-    last = r.message;
+    {
+        std::lock_guard<std::mutex> lock(g_engineMu);
+        g_engineMessage = r.message;
+    }
     BO1_LOGI("engine", "EngineStart -> %d", r.code);
     return r.code;
 }
 
+// Message of the last engineStart call (empty before the first one).
 BRIDGE(jstring, engineMessage)(JNIEnv* env, jclass) {
-    bo1::EngineSettings s;
-    bo1::EngineStartResult r = bo1::EngineStart(g_window, s);
-    return ToJava(env, r.message);
+    std::lock_guard<std::mutex> lock(g_engineMu);
+    return ToJava(env, g_engineMessage);
 }
 
 BRIDGE(jboolean, engineLinked)(JNIEnv*, jclass) { return bo1::EngineLinked(); }

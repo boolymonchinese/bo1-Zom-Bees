@@ -74,10 +74,9 @@ def categorize(msg):
     return "other", ""
 
 
-def probe(unit, args):
-    path = os.path.join(REPO, unit)
-    is_c = unit.endswith(".c")
-    cmd = [args.clang, "-fsyntax-only", "-w", "-ferror-limit=0", "--target=" + args.target]
+def compile_flags(args, is_c):
+    """Flags shared by every translation unit (without the compiler and the source file)."""
+    cmd = ["--target=" + args.target]
     if args.sysroot:
         cmd += ["--sysroot=" + args.sysroot]
     cmd += ["-x", "c" if is_c else "c++"]
@@ -103,6 +102,13 @@ def probe(unit, args):
     elif args.stubs:
         cmd.append("-I" + os.path.join(REPO, "tools", "android", "probe_stubs"))
     cmd += shlex.split(args.extra)
+    return cmd
+
+
+def probe(unit, args):
+    path = os.path.join(REPO, unit)
+    is_c = unit.endswith(".c")
+    cmd = [args.clang, "-fsyntax-only", "-w", "-ferror-limit=0"] + compile_flags(args, is_c)
     cmd.append(path)
     try:
         p = subprocess.run(cmd, capture_output=True, text=True, timeout=args.timeout, cwd=REPO)
@@ -145,8 +151,13 @@ def main():
     ap.add_argument("--compat", default="", help="dir with third-party deps (dxvk/, dxhdr/, sse2neon/) -> use android/compat shims instead of empty stubs")
     ap.add_argument("--stubs", action="store_true", help="put empty Windows.h stubs first on the include path so the next layer of errors shows")
     ap.add_argument("--out", default="probe-report")
+    ap.add_argument("--emit-flags", default="", help="write the C++ compile flags to this file and exit (for the libclang tools)")
     ap.add_argument("--extra", default="", help="extra clang flags as ONE quoted string, e.g. --extra=\"-isystem /x\"")
     args = ap.parse_args()
+    if args.emit_flags:
+        with open(args.emit_flags, "w") as f:
+            f.write(" ".join(shlex.quote(a) for a in compile_flags(args, False)) + "\n")
+        return 0
 
     units = read_units()
     if args.only:

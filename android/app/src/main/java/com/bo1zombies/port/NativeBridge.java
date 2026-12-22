@@ -24,12 +24,16 @@ public final class NativeBridge {
     public static native int gpuVerdict();
     public static native String gpuMissing();
 
+    // 64-bit memory layout self-check (the asset loader's pointer scheme).
+    public static native String memoryCheck();
+
     // Game folder VFS.
     public static native void vfsSetOpener(FdOpener opener);
     public static native void vfsSetEntries(String[] paths, long[] sizes);
     public static native boolean vfsExists(String path);
     public static native long vfsSize(String path);
     public static native String vfsReadTest(String path, long offset, int count);
+    public static native String ffInspect(String path);
 
     // Engine.
     public static native void surfaceChanged(android.view.Surface surface);

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Original placeholder icon: a honeycomb cell. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <path android:fillColor="#101214" android:pathData="M48,4 L86,26 L86,70 L48,92 L10,70 L10,26 Z" />
+    <path android:fillColor="#7DC878" android:pathData="M48,22 L71,35 L71,61 L48,74 L25,61 L25,35 Z" />
+    <path android:fillColor="#101214" android:pathData="M48,38 L57,43 L57,53 L48,58 L39,53 L39,43 Z" />
+</vector>

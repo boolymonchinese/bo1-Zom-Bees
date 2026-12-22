@@ -1,0 +1,232 @@
+# Android port CI. Runs on the android-port branch only.
+# Results (logs, probe reports and the test APK) are also published to the `ci-reports` branch.
+name: Build Android
+
+on:
+  push:
+    branches: [android-port]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NDK_VERSION: "27.2.12479018"
+  DXVK_COMMIT: "104cf5c72298db77b12e86bb5159b1b6c077c1dc"
+  DXHDR_COMMIT: "9df86f2341616ef1888ae59919feaa6d4fad693d"
+  SSE2NEON_COMMIT: "2272251cc3ad9cba8b8c47c4065811cfb396b802"
+  SDL_TAG: "release-2.32.8"
+
+jobs:
+  host-tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]   # the arm runner executes the tests on real AArch64
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run C++ and Java host tests
+        run: |
+          set -o pipefail
+          mkdir -p report
+          bash tools/android/run_host_tests.sh 2>&1 | tee report/host-tests-${{ matrix.runner }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: report-host-${{ matrix.runner }}
+          path: report/
+
+  apk:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Install Android SDK packages
+        run: |
+          set -o pipefail
+          mkdir -p report
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0" \
+              "cmake;3.22.1" "ndk;$NDK_VERSION" 2>&1 | tail -20 | tee report/sdk.log
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+      - name: Restore the test signing key
+        uses: actions/cache@v4
+        with:
+          path: ~/.bo1keystore
+          key: bo1-debug-keystore-v1
+      - name: Create the test signing key if there is none
+        run: |
+          mkdir -p ~/.bo1keystore
+          if [ ! -f ~/.bo1keystore/debug.keystore ]; then
+            keytool -genkeypair -keystore ~/.bo1keystore/debug.keystore -storepass android -keypass android \
+              -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug"
+          fi
+          echo "BO1_DEBUG_KEYSTORE=$HOME/.bo1keystore/debug.keystore" >> "$GITHUB_ENV"
+      - name: Build APK
+        run: |
+          set -o pipefail
+          gradle -p android :app:assembleDebug --no-daemon --stacktrace 2>&1 | tee report/gradle.log
+      - name: Validate APK
+        run: |
+          set -o pipefail
+          APK=android/app/build/outputs/apk/debug/app-debug.apk
+          mkdir -p apk
+          cp "$APK" apk/zombees-port-debug.apk
+          bash tools/android/validate_apk.sh apk/zombees-port-debug.apk 2>&1 | tee report/apk-validation.log
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: zombees-port-apk
+          path: apk/
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: report-apk-file
+          path: apk/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: report-apk
+          path: report/
+
+  engine-probe:
+    # How far the real engine sources are from compiling with the NDK for arm64. Informational, does not fail the run.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install NDK and fetch pinned headers
+        run: |
+          mkdir -p report
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;$NDK_VERSION" | tail -3
+          DEPS="$RUNNER_TEMP/deps"
+          fetch() {
+            git init -q "$DEPS/$1"
+            git -C "$DEPS/$1" fetch -q --depth 1 "https://github.com/$2.git" "$3"
+            git -C "$DEPS/$1" checkout -q FETCH_HEAD
+          }
+          fetch dxvk doitsujin/dxvk "$DXVK_COMMIT"
+          fetch dxhdr Joshua-Ashton/mingw-directx-headers "$DXHDR_COMMIT"
+          fetch sse2neon DLTcollab/sse2neon "$SSE2NEON_COMMIT"
+          echo "DEPS=$DEPS" >> "$GITHUB_ENV"
+      - name: Compile-check every engine source file
+        run: |
+          TC="$ANDROID_HOME/ndk/$NDK_VERSION/toolchains/llvm/prebuilt/linux-x86_64"
+          python3 -I tools/android/engine_probe.py --clang "$TC/bin/clang++" --target aarch64-linux-android29 \
+            --sysroot "$TC/sysroot" --compat "$DEPS" --jobs "$(nproc)" --out report/engine-probe-arm64 | tail -5
+      - name: Check asset struct sizes on arm64
+        run: |
+          TC="$ANDROID_HOME/ndk/$NDK_VERSION/toolchains/llvm/prebuilt/linux-x86_64"
+          python3 -m pip install --quiet --break-system-packages libclang==18.1.1
+          python3 -I tools/android/engine_probe.py --target aarch64-linux-android29 --sysroot "$TC/sysroot" \
+            --compat "$DEPS" --emit-flags /tmp/flags.txt
+          python3 tools/android/ptr32_convert.py --flags-file /tmp/flags.txt --resource-dir "$("$TC/bin/clang" -print-resource-dir)" \
+            --report report/ptr32-arm64.json 2>&1 | tail -15 | tee report/ptr32-arm64.log || true
+          python3 tools/android/check_layout.py --flags-file /tmp/flags.txt --resource-dir "$("$TC/bin/clang" -print-resource-dir)" \
+            --structs report/ptr32-arm64.json --json report/layout-arm64.json 2>&1 | tee report/layout-arm64.log || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: report-probe
+          path: report/
+
+  dxvk:
+    # Experiment: does DXVK's Direct3D 9 layer build for Android arm64 at all? Informational, does not fail the run.
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    steps:
+      - name: Install tools
+        run: |
+          mkdir -p report
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq glslang-tools
+          python3 -m pip install --quiet --break-system-packages meson==1.6.1 ninja
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;$NDK_VERSION" | tail -3
+      - name: Fetch DXVK and SDL2 headers
+        run: |
+          git init -q dxvk
+          git -C dxvk fetch -q --depth 1 https://github.com/doitsujin/dxvk.git "$DXVK_COMMIT"
+          git -C dxvk checkout -q FETCH_HEAD
+          git -C dxvk submodule update --init --depth 1 -q
+          git clone -q --depth 1 --branch "$SDL_TAG" https://github.com/libsdl-org/SDL.git sdl2
+      - name: Configure and build d3d9 for Android arm64
+        run: |
+          set -o pipefail
+          TC="$ANDROID_HOME/ndk/$NDK_VERSION/toolchains/llvm/prebuilt/linux-x86_64"
+          mkdir -p pc
+          printf 'Name: sdl2\nDescription: SDL2 headers only (DXVK loads SDL at run time)\nVersion: 2.32.8\nCflags: -I%s\n' "$PWD/sdl2/include" > pc/sdl2.pc
+          cat > android-arm64.txt <<CROSS
+          [binaries]
+          c = '$TC/bin/aarch64-linux-android29-clang'
+          cpp = '$TC/bin/aarch64-linux-android29-clang++'
+          ar = '$TC/bin/llvm-ar'
+          strip = '$TC/bin/llvm-strip'
+          pkg-config = 'pkg-config'
+          [properties]
+          pkg_config_libdir = '$PWD/pc'
+          [host_machine]
+          system = 'android'
+          cpu_family = 'aarch64'
+          cpu = 'aarch64'
+          endian = 'little'
+          CROSS
+          meson setup build-dxvk dxvk --cross-file android-arm64.txt --buildtype release \
+            -Denable_d3d8=false -Denable_d3d9=true -Denable_d3d10=false -Denable_d3d11=false -Denable_dxgi=false \
+            -Dnative_sdl2=enabled -Dnative_sdl3=disabled -Dnative_glfw=disabled -Dnative_xcb=disabled \
+            -Dnative_wayland=disabled 2>&1 | tee report/dxvk-configure.log
+          ninja -C build-dxvk -k 0 2>&1 | tee report/dxvk-build.log
+      - name: Describe the result
+        if: always()
+        run: |
+          find build-dxvk -name '*.so*' -type f -exec ls -l {} \; > report/dxvk-output.txt 2>/dev/null || true
+          cat report/dxvk-output.txt
+          grep -m 40 -E "error:|ERROR" report/dxvk-build.log report/dxvk-configure.log > report/dxvk-errors.txt 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: report-dxvk
+          path: report/
+
+  publish-reports:
+    needs: [host-tests, apk, engine-probe, dxvk]
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: report-*
+          path: out
+          merge-multiple: true
+      - name: Publish to the ci-reports branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SUMMARY: |
+            commit: ${{ github.sha }}
+            run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+            host-tests: ${{ needs.host-tests.result }}
+            apk: ${{ needs.apk.result }}
+            engine-probe: ${{ needs.engine-probe.result }}
+            dxvk: ${{ needs.dxvk.result }}
+        run: |
+          mkdir -p out
+          printf '%s\n' "$SUMMARY" > out/SUMMARY.txt
+          cd out
+          git init -q -b ci-reports
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "CI reports for ${{ github.sha }}"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" ci-reports

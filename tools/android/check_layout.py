@@ -19,6 +19,8 @@ SIZEOF_RE = re.compile(r"sizeof=0x([0-9A-Fa-f]+)")
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--resource-dir", default="/usr/lib/llvm-18/lib/clang/18",
+                    help="clang resource dir (clang -print-resource-dir) matching the flags")
     ap.add_argument("--flags-file", required=True)
     ap.add_argument("--structs", required=True, help="JSON report from ptr32_convert.py (key 'structs')")
     ap.add_argument("--tu", default="src/database/db_load.cpp")
@@ -28,7 +30,7 @@ def main():
     names = set(json.load(open(args.structs))["structs"])
     flags = shlex.split(open(args.flags_file).read())
     flags = [f for f in flags if f not in ("-fsyntax-only", "-w", "-ferror-limit=0")]
-    flags += ["-I/usr/lib/llvm-18/lib/clang/18/include", "-ferror-limit=0", "-w"]
+    flags += ["-resource-dir=" + args.resource_dir, "-ferror-limit=0", "-w"]
     tu = ci.Index.create().parse(os.path.join(REPO, args.tu), args=flags,
                                  options=ci.TranslationUnit.PARSE_SKIP_FUNCTION_BODIES)
 

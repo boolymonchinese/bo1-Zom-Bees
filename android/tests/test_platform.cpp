@@ -6,6 +6,7 @@
 #include <bo1/frame_pacer.h>
 #include <bo1/game_fs.h>
 #include <bo1/gamepad_map.h>
+#include <bo1/memory_check.h>
 #include <bo1/shader_cache.h>
 #include <bo1/touch_input.h>
 
@@ -396,6 +397,13 @@ static void test_vfs_read()
     RemoveTree(dir);
 }
 
+static void test_memory_check()
+{
+    std::string r = RunMemoryCheck();
+    CHECK(r.rfind("RESULT: OK", 0) == 0);
+    CHECK(RunMemoryCheck().rfind("RESULT: OK", 0) == 0);   // repeatable in one process
+}
+
 int main()
 {
     RUN(test_pacer_steady);
@@ -411,5 +419,6 @@ int main()
     RUN(test_display_math);
     RUN(test_vfs_paths_and_lookup);
     RUN(test_vfs_read);
+    RUN(test_memory_check);
     TEST_MAIN_END();
 }
