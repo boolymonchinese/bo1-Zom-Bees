@@ -12,7 +12,7 @@
 #include <stddef.h>
 
 #if defined(__aarch64__) || defined(__arm__)
-#include "sse2neon.h"
+#include "bo1_sse2neon.h"
 #else
 #include_next <immintrin.h>
 #endif

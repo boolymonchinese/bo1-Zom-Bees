@@ -159,7 +159,7 @@ jobs:
           git init -q dxvk
           git -C dxvk fetch -q --depth 1 https://github.com/doitsujin/dxvk.git "$DXVK_COMMIT"
           git -C dxvk checkout -q FETCH_HEAD
-          git -C dxvk submodule update --init --depth 1 -q
+          git -C dxvk submodule update --init --recursive --depth 1 -q
           git clone -q --depth 1 --branch "$SDL_TAG" https://github.com/libsdl-org/SDL.git sdl2
       - name: Configure and build d3d9 for Android arm64
         run: |
