@@ -894,7 +894,7 @@ DestructibleDef *__cdecl DestructibleDefLoadFile(const char *name, void *(__cdec
                             count = 312 * *((unsigned int *)pStruct + 3);
                             v4 = Alloc(count);
                             *((unsigned int *)pStruct + 4) = (unsigned int)v4;
-                            memset(*((unsigned __int8 **)pStruct + 4), 0, count);
+                            memset(*((Ptr32<unsigned __int8> *)pStruct + 4), 0, count);
                             if ( ParseConfigStringToStruct(
                                          pStruct,
                                          destructibleDefFields,

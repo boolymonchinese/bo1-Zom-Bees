@@ -1,4 +1,5 @@
 #pragma once
+#include <universal/ptr32.h>
 #include "rigid_body.h"
 #include <gfx_d3d/r_workercmds.h>
 #include <tl/base/tl_thread.h>
@@ -37,10 +38,10 @@ struct __declspec(align(8)) broad_phase_base // sizeof=0x50
     phys_vec3 m_trace_aabb_max_whace;
     phys_vec3 m_trace_translation;
     unsigned int m_flags;
-    broad_phase_base *m_list_bpb_next;
-    broad_phase_base *m_list_bpb_cluster_next;
-    void *m_sap_node;
-    void *m_user_data;
+    Ptr32<broad_phase_base> m_list_bpb_next;
+    Ptr32<broad_phase_base> m_list_bpb_cluster_next;
+    Ptr32<void> m_sap_node;
+    Ptr32<void> m_user_data;
     unsigned int m_env_collision_flags;
     unsigned int m_my_collision_type_flags;
     // padding byte

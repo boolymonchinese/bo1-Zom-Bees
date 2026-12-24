@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""
+find_slot_casts.py - find casts that silently read or write 8 bytes where the data has a 4-byte pointer slot.
+
+After the Ptr32/Handle32 conversion the compiler catches type mismatches, but not C-style or reinterpret casts:
+`(IDirect3DPixelShader9 **)&material->prog` still compiles and then writes a 64-bit pointer into a 4-byte slot.
+This walks the AST of every engine translation unit and reports casts to `T **` whose operand is
+  slot  - the address of a Ptr32/Handle32, or of a struct/union that starts with one;
+  raw   - a char or integer pointer (pointer fields reached by byte or word offsets).
+
+  python3 tools/android/find_slot_casts.py --flags-file flags.txt --jobs 2 --json out.json
+Needs: pip install libclang
+"""
+import argparse
+import json
+import multiprocessing
+import os
+import re
+import shlex
+import sys
+
+import clang.cindex as ci
+
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+THIRD_PARTY = ("src/libs/", "src/jpeg", "src/zlib", "src/groupvoice", "src/tracy", "src/minilzo")
+
+
+def engine_units():
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from engine_probe import read_units
+    return [u for u in read_units() if u.endswith(".cpp") and not u.startswith(THIRD_PARTY)]
+
+
+def is_slot(t, depth=0):
+    t = t.get_canonical()
+    while t.kind == ci.TypeKind.CONSTANTARRAY:
+        t = t.element_type.get_canonical()
+    if t.kind != ci.TypeKind.RECORD or depth > 4:
+        return False
+    decl = t.get_declaration()
+    if decl.spelling in ("Ptr32", "Handle32"):
+        return True
+    for f in t.get_fields():
+        return is_slot(f.type, depth + 1)  # first member only: that is where the cast address points
+    return False
+
+
+def classify(cast):
+    dst = cast.type.get_canonical()
+    if dst.kind != ci.TypeKind.POINTER:
+        return None
+    inner = dst.get_pointee().get_canonical()
+    if inner.kind != ci.TypeKind.POINTER:
+        return None
+    operands = [c for c in cast.get_children() if c.kind.is_expression()]
+    if not operands:
+        return None
+    src = operands[-1].type.get_canonical()
+    if src.kind == ci.TypeKind.CONSTANTARRAY:
+        element = src.element_type
+    elif src.kind == ci.TypeKind.POINTER:
+        element = src.get_pointee()
+    else:
+        return None
+    if is_slot(element):
+        return "slot"
+    if element.get_canonical().kind in (ci.TypeKind.CHAR_S, ci.TypeKind.CHAR_U, ci.TypeKind.UCHAR, ci.TypeKind.SCHAR,
+                                        ci.TypeKind.INT, ci.TypeKind.UINT, ci.TypeKind.LONG, ci.TypeKind.ULONG):
+        return "raw"
+    return None
+
+
+def scan(job):
+    unit, flags = job
+    path = os.path.join(REPO, unit)
+    try:
+        tu = ci.Index.create().parse(path, args=flags)
+    except ci.TranslationUnitLoadError:
+        return unit, None
+    found = []
+    stack = [tu.cursor]
+    while stack:
+        cur = stack.pop()
+        for c in cur.get_children():
+            loc = c.location.file
+            if loc is not None and not loc.name.startswith(os.path.join(REPO, "src")) \
+                    and not loc.name.startswith(os.path.join(REPO, "DemonWare")):
+                continue
+            stack.append(c)
+            # libclang can be newer than its Python bindings: unknown cursor or type kinds raise ValueError.
+            try:
+                is_cast = c.kind in (ci.CursorKind.CSTYLE_CAST_EXPR, ci.CursorKind.CXX_REINTERPRET_CAST_EXPR)
+                kind = classify(c) if is_cast else None
+            except ValueError:
+                kind = None
+            if kind:
+                found.append((kind, os.path.relpath(loc.name, REPO), c.location.line, c.location.column))
+    return unit, found
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--flags-file", required=True)
+    ap.add_argument("--resource-dir", default="/usr/lib/llvm-18/lib/clang/18")
+    ap.add_argument("--jobs", type=int, default=2)
+    ap.add_argument("--json", default="slot-casts.json")
+    ap.add_argument("units", nargs="*", help="translation units (default: every engine .cpp)")
+    args = ap.parse_args()
+    flags = shlex.split(open(args.flags_file).read())
+    flags = [f for f in flags if f not in ("-fsyntax-only", "-w", "-ferror-limit=0")]
+    flags += ["-resource-dir=" + args.resource_dir, "-ferror-limit=0", "-w"]
+    units = args.units or engine_units()
+    hits, failed = set(), []
+    with multiprocessing.Pool(args.jobs) as pool:
+        for i, (unit, found) in enumerate(pool.imap_unordered(scan, [(u, flags) for u in units])):
+            if found is None:
+                failed.append(unit)
+            else:
+                hits.update(found)
+            if i % 50 == 49:
+                print("%d/%d" % (i + 1, len(units)), flush=True)
+                json.dump({"units": i + 1, "failed": failed, "casts": sorted(hits)}, open(args.json, "w"), indent=1)
+    out = {"units": len(units), "failed": failed, "casts": sorted(hits)}
+    json.dump(out, open(args.json, "w"), indent=1)
+    for kind in ("slot", "raw"):
+        print("%s casts: %d" % (kind, sum(1 for h in hits if h[0] == kind)))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

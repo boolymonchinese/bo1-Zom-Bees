@@ -1,4 +1,5 @@
 #pragma once
+#include <universal/ptr32.h>
 
 #include <bgame/bg_local.h>
 #include <qcommon/bitarray.h>
@@ -154,7 +155,7 @@ struct clientActive_t // sizeof=0x1A6100
         int skelTimeStamp;
         volatile unsigned int skelMemPos;
         char skelMemory[262144];
-        char *skelMemoryStart;
+        Ptr32<char> skelMemoryStart;
         bool allowedAllocSkel;
         // padding byte
         // padding byte

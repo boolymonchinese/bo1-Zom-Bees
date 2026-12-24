@@ -757,7 +757,7 @@ XAnimParts *__cdecl XAnimLoadFile(char *name, void *(__cdecl *Alloc)(int), bool 
                             v54 += 6 * parts->boneCount[5];
                             while ( animPartIndex < v70 )
                             {
-                                tableSize = **(unsigned __int16 **)&dest[8 * animPartIndex + 128];
+                                tableSize = **(Ptr32<unsigned __int16> *)&dest[8 * animPartIndex + 128];
                                 ++v91;
                                 if ( v44 )
                                 {
@@ -780,7 +780,7 @@ XAnimParts *__cdecl XAnimLoadFile(char *name, void *(__cdecl *Alloc)(int), bool 
                             v54 += 6 * parts->boneCount[6];
                             while ( animPartIndex < v70 )
                             {
-                                tableSize = **(unsigned __int16 **)&dest[8 * animPartIndex + 128];
+                                tableSize = **(Ptr32<unsigned __int16> *)&dest[8 * animPartIndex + 128];
                                 ++v91;
                                 if ( v44 )
                                 {
@@ -992,7 +992,7 @@ XAnimParts *__cdecl XAnimLoadFile(char *name, void *(__cdecl *Alloc)(int), bool 
                             while ( animPartIndex < v70 )
                             {
                                 *dataByte++ = dest[8 * animPartIndex + 132];
-                                *dataShort = **(_WORD **)&dest[8 * animPartIndex + 128];
+                                *dataShort = **(Ptr32<_WORD> *)&dest[8 * animPartIndex + 128];
                                 tableSize = (unsigned __int16)*dataShort++;
                                 *v71 = *(unsigned int *)(*(unsigned int *)&dest[8 * animPartIndex + 128] + 4);
                                 v71[1] = *(unsigned int *)(*(unsigned int *)&dest[8 * animPartIndex + 128] + 8);
@@ -1021,7 +1021,7 @@ XAnimParts *__cdecl XAnimLoadFile(char *name, void *(__cdecl *Alloc)(int), bool 
                             while ( animPartIndex < v70 )
                             {
                                 *dataByte++ = dest[8 * animPartIndex + 132];
-                                *dataShort = **(_WORD **)&dest[8 * animPartIndex + 128];
+                                *dataShort = **(Ptr32<_WORD> *)&dest[8 * animPartIndex + 128];
                                 tableSize = (unsigned __int16)*dataShort++;
                                 *v71 = *(unsigned int *)(*(unsigned int *)&dest[8 * animPartIndex + 128] + 4);
                                 v71[1] = *(unsigned int *)(*(unsigned int *)&dest[8 * animPartIndex + 128] + 8);

@@ -1624,12 +1624,12 @@ PhysPreset *__cdecl DynEnt_AutoCreatePhysPreset(const DynEntityDef *dynEntDef, c
     memset((unsigned __int8 *)physPreset, 0, sizeof(PhysPreset));
     if ( dynEntDef->xModel )
     {
-        DynEnt_Strcpy((char **)physPreset, dynEntDef->xModel->name);
+        DynEnt_Strcpy(bo1::PtrOut<char>(physPreset), dynEntDef->xModel->name);
     }
     else
     {
         sprintf(name, "%d", numAutoPhysPresets + 1);
-        DynEnt_Strcpy((char **)physPreset, name);
+        DynEnt_Strcpy(bo1::PtrOut<char>(physPreset), name);
     }
     if ( params->mass > 0.0 )
         physPreset->mass = params->mass;

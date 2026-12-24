@@ -1,4 +1,5 @@
 #pragma once
+#include <universal/ptr32.h>
 #include <qcommon/msg_mp.h>
 #include <server/server.h>
 #include <client_mp/client_mp.h>
@@ -407,16 +408,16 @@ struct __declspec(align(4)) server_t // sizeof=0x5C28C
                                         // SV_MapRestart(int)+26E/w ...
     int checksumFeed;                   // XREF: SV_SendClientGameState(client_t *)+1022/r
                                         // SV_VerifyIwds_f:loc_70ADDB/r ...
-    cmodel_t *models[512];
+    Ptr32<cmodel_t> models[512];
     unsigned __int16 emptyConfigString; // XREF: SV_SendClientGameState(client_t *)+64A/r
                                         // SV_SendClientGameState(client_t *)+736/r ...
     unsigned __int16 configstrings[0xCBC/*MAX_CONFIGSTRINGS*/];
     svEntity_s svEntities[MAX_GENTITIES_SV]; // mod (L25): retail 1024        // XREF: CM_GetWaterHeight(float const * const,float,float)+107/o
                                         // CM_UnlinkEntity(svEntity_s *)+75/o ...
-    gentity_s *gentities;
+    Ptr32<gentity_s> gentities;
     int gentitySize;
     int num_entities;
-    playerState_s *gameClients;
+    Ptr32<playerState_s> gameClients;
     int gameClientSize;
     int checksum;
     int skelTimeStamp;
@@ -442,7 +443,7 @@ struct __declspec(align(4)) server_t // sizeof=0x5C28C
     // padding byte
     // padding byte
     // padding byte
-    const char *killReason;
+    Ptr32<const char> killReason;
     unsigned __int8 xpmods;
     // padding byte
     // padding byte

@@ -1050,7 +1050,7 @@ bool __cdecl FX_ParseSound(const char **parse, FxEditorElemDef *edElemDef)
 
 bool __cdecl FX_RegisterAsset_SoundAliasName(char *name, FxElemVisuals *visuals)
 {
-    ReplaceString((const char **)visuals, name, "FX_RegisterAsset_SoundAliasName", 11, SCRIPTINSTANCE_SERVER);
+    ReplaceString(bo1::PtrOut<const char>(visuals), name, "FX_RegisterAsset_SoundAliasName", 11, SCRIPTINSTANCE_SERVER);
     return 1;
 }
 
@@ -1480,7 +1480,7 @@ const FxEffectDef *__cdecl FX_LoadFailed(const char *name)
     memcpy(effectDef, (unsigned __int8 *)fx_load.defaultEffect, baseBytesNeeded);
     *(unsigned int *)effectDef = (unsigned int) & effectDef[baseBytesNeeded];
     v4 = name;
-    v3 = *(_BYTE **)effectDef;
+    v3 = *(Ptr32<_BYTE> *)effectDef;
     do
     {
         v2 = *v4;

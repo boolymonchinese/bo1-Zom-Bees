@@ -1,4 +1,5 @@
 #pragma once
+#include <universal/ptr32.h>
 #include <qcommon/common.h>
 #include <qcommon/radiant_remote.h>
 #include "sentient_fields.h"
@@ -80,7 +81,7 @@ struct vehicle_pathpos_t // sizeof=0xDC
     float lookPos[3];
     vehicle_node_t switchNode[2];
     int flags;
-    vehicle_custom_path_t *customPath;
+    Ptr32<vehicle_custom_path_t> customPath;
     float customGoalLength;
     float customGoalDir[3];
 };

@@ -5334,7 +5334,7 @@ WeaponVariantDef *__cdecl BG_LoadWeaponVariantDef_LoadObj(char *name)
     weapVariantDefa = (WeaponVariantDef*)BG_LoadWeaponVariantDefInternal("mp", (char*)"defaultweapon_mp");
     if ( !weapVariantDefa )
         Com_Error(ERR_DROP, "BG_LoadWeaponVariantDef: Could not find default weapon");
-    SetConfigString((char **)weapVariantDefa, name);
+    SetConfigString(bo1::PtrOut<char>(weapVariantDefa), name);
     return weapVariantDefa;
 }
 

@@ -668,3 +668,29 @@ void __cdecl R_DestroyParticleCloudBuffer()
     }
 }
 
+#if UINTPTR_MAX != 0xFFFFFFFFu
+// A Handle32 slot is 4 bytes: D3D cannot write an object pointer into it, so create into a local and store that.
+void *__cdecl R_AllocStaticVertexBuffer(Handle32<IDirect3DVertexBuffer9> *slot, int sizeInBytes)
+{
+    IDirect3DVertexBuffer9 *vb = slot->get();
+    void *data = R_AllocStaticVertexBuffer(&vb, sizeInBytes);
+    *slot = vb;
+    return data;
+}
+
+void *__cdecl R_AllocStaticIndexBuffer(Handle32<IDirect3DIndexBuffer9> *slot, int sizeInBytes)
+{
+    IDirect3DIndexBuffer9 *ib = slot->get();
+    void *data = R_AllocStaticIndexBuffer(&ib, sizeInBytes);
+    *slot = ib;
+    return data;
+}
+
+void __cdecl Load_VertexBuffer(Handle32<IDirect3DVertexBuffer9> *slot, unsigned __int8 *bufferData, int sizeInBytes)
+{
+    // The queued path of Load_VertexBuffer waits for the render thread (RB_Resource_Flush), so a local is safe.
+    IDirect3DVertexBuffer9 *vb = slot->get();
+    Load_VertexBuffer(&vb, bufferData, sizeInBytes);
+    *slot = vb;
+}
+#endif

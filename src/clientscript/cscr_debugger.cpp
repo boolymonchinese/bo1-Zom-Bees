@@ -811,7 +811,7 @@ void __thiscall Scr_ScriptWindow::EnterCallInternal(scriptInstance_t inst)
             if ( Sys_IsRemoteDebugServer() )
                 Sys_EndWriteDebugSocket();
         }
-        v3 = *(const char **)++codePos;
+        v3 = *(Ptr32<char> *)++codePos;
         codePos += 4;
         destCodePos = v3;
         Scr_GetSourcePosOfType(inst, v3 - 1, 4, &pos);

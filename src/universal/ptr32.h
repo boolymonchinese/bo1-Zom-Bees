@@ -33,6 +33,8 @@ template <class T> using Handle32 = T *;
 namespace bo1
 {
 template <class T> inline uint32_t Ptr32Raw(T *p) { return (uint32_t)(uintptr_t)p; }
+template <class T> inline T **PtrOut(void *slot) { return static_cast<T **>(slot); }
+template <class T> inline T **HandleOut(void *slot) { return static_cast<T **>(slot); }
 } // namespace bo1
 
 #else
@@ -44,17 +46,30 @@ extern uintptr_t g_ptr32Base;
 // Called when an address cannot be represented. Prints a diagnostic and aborts; never returns.
 [[noreturn]] void Ptr32OutOfRange(const void *p, const char *what);
 
+// Addresses -1..-16 are sentinels in the original code (INVALID_HANDLE_VALUE, loader markers), never objects.
+// They keep their 32-bit value in the slot and sign-extend back.
+constexpr uint32_t kPtr32Sentinel = 0xFFFFFFF0u;
+
 inline uint32_t Ptr32Encode(const void *p)
 {
     if (!p)
         return 0;
+    if (reinterpret_cast<uintptr_t>(p) >= static_cast<uintptr_t>(-16))
+        return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
     uintptr_t d = reinterpret_cast<uintptr_t>(p) - g_ptr32Base;
     if (d == 0 || d > 0xFFFFFFFFull)
         Ptr32OutOfRange(p, "address outside the Ptr32 window");
     return static_cast<uint32_t>(d);
 }
 [[noreturn]] void Ptr32NonZeroInteger(long long v); // ptr32_arena.cpp
-inline void *Ptr32Decode(uint32_t off) { return off ? reinterpret_cast<void *>(g_ptr32Base + off) : nullptr; }
+inline void *Ptr32Decode(uint32_t off)
+{
+    if (!off)
+        return nullptr;
+    if (off >= kPtr32Sentinel)
+        return reinterpret_cast<void *>(static_cast<intptr_t>(static_cast<int32_t>(off)));
+    return reinterpret_cast<void *>(g_ptr32Base + off);
+}
 } // namespace bo1
 
 template <class T> class Ptr32
@@ -92,6 +107,17 @@ template <class T> class Ptr32
 
     T *get() const { return static_cast<T *>(bo1::Ptr32Decode(off_)); }
     operator T *() const { return get(); }
+    // C-style casts to another pointer type or to an integer, which the decompiled code does everywhere:
+    // (unsigned char *)model->verts, (unsigned short)asset->name. Explicit, so overload resolution is unchanged.
+    template <class U, class = std::enable_if_t<!std::is_same_v<U, T>>> explicit operator U *() const
+    {
+        return (U *)get();
+    }
+    template <class I, class = std::enable_if_t<std::is_integral_v<I> && !std::is_same_v<I, bool>>>
+    explicit operator I() const
+    {
+        return static_cast<I>(reinterpret_cast<uintptr_t>(get()));
+    }
     typename std::add_lvalue_reference<T>::type operator*() const { return *get(); }
     T *operator->() const { return get(); }
     template <class I> typename std::add_lvalue_reference<T>::type operator[](I i) const { return get()[i]; }
@@ -211,6 +237,22 @@ template <class T> class Handle32
     }
     T *get() const { return static_cast<T *>(bo1::g_handleTable[idx_]); }
     operator T *() const { return get(); }
+    template <class U, class = std::enable_if_t<!std::is_same_v<U, T>>> explicit operator U *() const
+    {
+        return (U *)get();
+    }
+    template <class I, class = std::enable_if_t<std::is_integral_v<I> && !std::is_same_v<I, bool>>>
+    explicit operator I() const
+    {
+        return static_cast<I>(reinterpret_cast<uintptr_t>(get()));
+    }
+    template <class I, class = std::enable_if_t<std::is_integral_v<I>>> Handle32 &operator=(I zero)
+    {
+        if (zero != 0)
+            bo1::Ptr32NonZeroInteger(static_cast<long long>(zero));
+        idx_ = 0;
+        return *this;
+    }
     T *operator->() const { return get(); }
     uint32_t raw() const { return idx_; }
     void setRaw(uint32_t v) { idx_ = v; }
@@ -225,5 +267,27 @@ static_assert(sizeof(Handle32<int>) == 4, "Handle32 must be a fixed 4-byte field
 static_assert(sizeof(Ptr32<int>) == 4 && alignof(Ptr32<int>) == 4, "Ptr32 must be a fixed 4-byte field");
 static_assert(std::is_trivially_copyable_v<Ptr32<int>>, "Ptr32 must be memcpy-able from fastfile bytes");
 static_assert(std::is_trivially_default_constructible_v<Ptr32<int>>, "Ptr32 must be usable in unions");
+
+// For a function that reads or writes through `T **` when the pointer lives in a 4-byte slot:
+//     device->CreateTexture(..., bo1::HandleOut<IDirect3DTexture9>(&image->texture), 0);
+// The pointer goes through a temporary and is stored back at the end of the full-expression, so this is only for
+// callees that do not keep the address.
+namespace bo1
+{
+template <class T, class Slot> class SlotOut
+{
+  public:
+    explicit SlotOut(void *slot) : slot_(static_cast<Slot *>(slot)), value_(slot_->get()) {}
+    SlotOut(const SlotOut &) = delete;
+    ~SlotOut() { *slot_ = value_; }
+    operator T **() { return &value_; }
+
+  private:
+    Slot *slot_;
+    T *value_;
+};
+template <class T> inline SlotOut<T, Ptr32<T>> PtrOut(void *slot) { return SlotOut<T, Ptr32<T>>(slot); }
+template <class T> inline SlotOut<T, Handle32<T>> HandleOut(void *slot) { return SlotOut<T, Handle32<T>>(slot); }
+} // namespace bo1
 
 #endif

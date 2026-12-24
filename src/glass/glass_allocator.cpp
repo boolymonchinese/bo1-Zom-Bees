@@ -318,12 +318,12 @@ void __thiscall Allocator::Split(Allocator::Memory *mem, int size)
     if ( v3 - size > 32 )
     {
         mem2 = (Allocator::Memory *)((char *)mem + size);
-        *(void **)((char *)&mem->userData + size) = 0;
+        *(Ptr32<void> *)((char *)&mem->userData + size) = 0;
         mem2->next = mem->next;
         mem2->prev = mem;
         mem2->nextFree = mem->nextFree;
         mem2->prevFree = mem;
-        if ( *(Allocator::Memory **)((char *)&mem->next + size) )
+        if ( *(Ptr32<Allocator::Memory> *)((char *)&mem->next + size) )
             mem2->next->prev = mem2;
         if ( mem2->nextFree )
             mem2->nextFree->prevFree = mem2;

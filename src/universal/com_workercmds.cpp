@@ -48,7 +48,7 @@ void __cdecl jqSafeFlush(jqBatchGroup *group, unsigned __int64 batchCount)
 
 jqWorkerCmd *jqGetWorkercmdParam(jqBatch *batch)
 {
-    return *reinterpret_cast<jqWorkerCmd **> (batch->ParamData);
+    return *reinterpret_cast<Ptr32<jqWorkerCmd> *> (batch->ParamData);
 }
 
 void *__cdecl jqLockData(jqBatch *batch)

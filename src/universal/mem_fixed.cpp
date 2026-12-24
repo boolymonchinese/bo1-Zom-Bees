@@ -74,7 +74,10 @@ void __cdecl Hunk_FixedReset(HunkUser *_user)
     node = (_fixed_heapnode *)&_user[1].type;
     _user[1].name = (const char *)&_user[1].type;
     for ( i = 0; i < (int)(count - 1); ++i )
+    {
         node->next = (_fixed_heapnode *)((char *)node + _user[1].flags + 4);
+        node = node->next;
+    }
     node->next = 0;
 }
 

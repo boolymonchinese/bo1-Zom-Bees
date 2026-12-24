@@ -1,4 +1,5 @@
 #pragma once
+#include <universal/ptr32.h>
 
 #include "phys_local.h"
 #include "phys_collision.h"
@@ -220,9 +221,9 @@ struct    rigid_body_constraint_wheel : rigid_body_constraint // sizeof=0xD0
         unsigned int m_wheel_state;
         unsigned int m_wheel_flags;
         pulse_sum_cache m_ps_cache_list[4];
-        struct pulse_sum_normal *m_ps_suspension;
-        struct pulse_sum_normal *m_ps_side_fric;
-        struct pulse_sum_normal *m_ps_fwd_fric;
+        Ptr32<struct pulse_sum_normal> m_ps_suspension;
+        Ptr32<struct pulse_sum_normal> m_ps_side_fric;
+        Ptr32<struct pulse_sum_normal> m_ps_fwd_fric;
 
         void set_wheel_state_accelerating(float desired_speed_k, float acceleration_factor_k);
         void get_wheel_state_accelerating(float *desired_speed_k, float *acceleration_factor_k);
@@ -347,19 +348,19 @@ struct    rigid_body_constraint_custom_orientation : rigid_body_constraint // si
 
 struct rb_inplace_partition_node // sizeof=0x38
 {                                                                             // XREF: rigid_body/r
-    struct rigid_body_constraint_point *m_rbc_point_first;
-    struct rigid_body_constraint_hinge *m_rbc_hinge_first;
-    struct rigid_body_constraint_distance *m_rbc_dist_first;
-    struct rigid_body_constraint_ragdoll *m_rbc_ragdoll_first;
-    struct rigid_body_constraint_wheel *m_rbc_wheel_first;
-    struct rigid_body_constraint_angular_actuator *m_rbc_angular_actuator_first;
-    struct rigid_body_constraint_upright *m_rbc_upright_first;
-    struct rigid_body_constraint_custom_orientation *m_rbc_custom_orientation_first;
-    struct rigid_body_constraint_custom_path *m_rbc_custom_path_first;
-    struct rigid_body_constraint_contact *m_rbc_contact_first;
-    struct rigid_body *m_partition_head;
-    struct rigid_body *m_partition_tail;
-    struct rigid_body *m_next_node;
+    Ptr32<struct rigid_body_constraint_point> m_rbc_point_first;
+    Ptr32<struct rigid_body_constraint_hinge> m_rbc_hinge_first;
+    Ptr32<struct rigid_body_constraint_distance> m_rbc_dist_first;
+    Ptr32<struct rigid_body_constraint_ragdoll> m_rbc_ragdoll_first;
+    Ptr32<struct rigid_body_constraint_wheel> m_rbc_wheel_first;
+    Ptr32<struct rigid_body_constraint_angular_actuator> m_rbc_angular_actuator_first;
+    Ptr32<struct rigid_body_constraint_upright> m_rbc_upright_first;
+    Ptr32<struct rigid_body_constraint_custom_orientation> m_rbc_custom_orientation_first;
+    Ptr32<struct rigid_body_constraint_custom_path> m_rbc_custom_path_first;
+    Ptr32<struct rigid_body_constraint_contact> m_rbc_contact_first;
+    Ptr32<struct rigid_body> m_partition_head;
+    Ptr32<struct rigid_body> m_partition_tail;
+    Ptr32<struct rigid_body> m_next_node;
     int m_partition_size;
 };
 
@@ -437,7 +438,7 @@ public:
     float m_max_delta_t;
     unsigned int m_flags;
     unsigned int m_tick;
-    struct pulse_sum_node *m_node;
+    Ptr32<struct pulse_sum_node> m_node;
     int m_constraint_count;
     int m_contact_count;
     int m_stable_min_contact_count;
@@ -445,7 +446,7 @@ public:
     float m_largest_vel_sq;
     float m_t_drag_coef;
     float m_a_drag_coef;
-    void *m_userdata;
+    Ptr32<void> m_userdata;
     rb_inplace_partition_node m_partition_node;
 };
 
@@ -453,7 +454,7 @@ public:
 struct    user_rigid_body : rigid_body // sizeof=0x1B0
 {                                                                             // XREF: phys_free_list<user_rigid_body>::T_internal/r
                                                                                 // pulse_sum_constraint_solver::temp_user_rigid_body/r
-        const phys_mat44 *m_dictator;
+        Ptr32<const phys_mat44> m_dictator;
         // padding byte
         // padding byte
         // padding byte
@@ -482,7 +483,7 @@ struct    __declspec(align(16)) rigid_body_constraint_custom_path : rigid_body_c
         // padding byte
         phys_mat44 m_path_mat;
         phys_vec3 b1_r_loc;
-        user_rigid_body *m_urb;
+        Ptr32<user_rigid_body> m_urb;
         pulse_sum_cache m_list_psc[4];
         // padding byte
         // padding byte
@@ -530,8 +531,8 @@ struct rigid_body_pair_key // sizeof=0x8
             m_b2 == other.m_b2;
     }
 
-    struct rigid_body *m_b1;
-    struct rigid_body *m_b2;
+    Ptr32<struct rigid_body> m_b1;
+    Ptr32<struct rigid_body> m_b2;
 };
 
 struct broad_phase_info;

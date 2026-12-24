@@ -88,14 +88,14 @@ struct DestructibleState // sizeof=0x1C
 struct __declspec(align(4)) Destructible // sizeof=0xAC
 {
     int entNum;
-    DESTRUCTIBLE_PIECE_INFO *pieceArray;
+    Ptr32<DESTRUCTIBLE_PIECE_INFO> pieceArray;
     int oldestBurnTime;
     unsigned __int8 destructiblePoseID;
     // padding byte
     // padding byte
     // padding byte
     int pieceCount;
-    DestructibleDef *ddef;
+    Ptr32<DestructibleDef> ddef;
     unsigned int flags;
     DestructibleState states[5];
     unsigned __int8 bHasBeenHit;

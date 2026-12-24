@@ -433,7 +433,7 @@ void __cdecl Image_Create2DTexture_PC(
                  usage,
                  imageFormat,
                  memPool,
-                 (IDirect3DTexture9 **)image,
+                 bo1::HandleOut<IDirect3DTexture9>(image),
                  0);
     BO1_RenderCount(BO1_RC_TEX_CREATE, 1); // p1: bo1_frameperf (measurement only)
     BO1_RenderCount(BO1_RC_TEX_CREATE_KT, (bo1_long)((unsigned int)width * height >> 10));
@@ -524,7 +524,7 @@ void __cdecl Image_Create3DTexture_PC(
                  volumeUsage,
                  imageFormat,
                  volumePool,
-                 (IDirect3DVolumeTexture9 **)image,
+                 bo1::HandleOut<IDirect3DVolumeTexture9>(image),
                  0);
     BO1_RenderCount(BO1_RC_TEX_CREATE, 1); // p1: bo1_frameperf (measurement only)
     BO1_RenderCount(BO1_RC_TEX_CREATE_KT, (bo1_long)((unsigned int)width * height * depth >> 10));
@@ -592,7 +592,7 @@ void __cdecl Image_CreateCubeTexture_PC(
                  cubeUsage,
                  imageFormat,
                  cubePool,
-                 (IDirect3DCubeTexture9 **)image,
+                 bo1::HandleOut<IDirect3DCubeTexture9>(image),
                  0);
     BO1_RenderCount(BO1_RC_TEX_CREATE, 1); // p1: bo1_frameperf (measurement only)
     BO1_RenderCount(BO1_RC_TEX_CREATE_KT, (bo1_long)((unsigned int)edgeLen * edgeLen * 6 >> 10));

@@ -1,4 +1,5 @@
 #pragma once
+#include <universal/ptr32.h>
 
 #include <d3d9.h>
 #include <universal/com_pack.h>
@@ -128,6 +129,12 @@ void *__cdecl R_AllocStaticIndexBuffer(IDirect3DIndexBuffer9 **ib, int sizeInByt
 void __cdecl R_FinishStaticIndexBuffer(IDirect3DIndexBuffer9 *ib);
 void __cdecl R_FreeStaticIndexBuffer(IDirect3DIndexBuffer9 *ib);
 void __cdecl Load_VertexBuffer(IDirect3DVertexBuffer9 **vb, unsigned __int8 *bufferData, int sizeInBytes);
+#if UINTPTR_MAX != 0xFFFFFFFFu
+// Asset structs keep these objects in 4-byte Handle32 slots.
+void *__cdecl R_AllocStaticVertexBuffer(Handle32<IDirect3DVertexBuffer9> *vb, int sizeInBytes);
+void *__cdecl R_AllocStaticIndexBuffer(Handle32<IDirect3DIndexBuffer9> *ib, int sizeInBytes);
+void __cdecl Load_VertexBuffer(Handle32<IDirect3DVertexBuffer9> *vb, unsigned __int8 *bufferData, int sizeInBytes);
+#endif
 void __cdecl R_InitDynamicVertexBufferState(GfxVertexBufferState *vb, int bytes);
 void __cdecl R_InitDynamicIndices(GfxDynamicIndices *ib, int indexCount);
 void __cdecl R_CreateDynamicBuffers();

@@ -1,4 +1,5 @@
 #pragma once
+#include <universal/ptr32.h>
 #include <sound/snd.h>
 #include <bgame/bg_weapons_def.h>
 
@@ -21,18 +22,18 @@ struct AnimRateOffset // sizeof=0x8
 
 struct weaponInfo_s // sizeof=0x24
 {                                       // XREF: weaponInfo_t/r
-    XModel *handModel;
-    XModel *gogglesModel;
-    XModel *rocketModel;
+    Ptr32<XModel> handModel;
+    Ptr32<XModel> gogglesModel;
+    Ptr32<XModel> rocketModel;
     unsigned __int8 weapModelIdx;
     // padding byte
     // padding byte
     // padding byte
     int registered;
-    const struct gitem_s *item;
-    const char *translatedDisplayName;
-    const char *translatedModename;
-    const char *translatedAIOverlayDescription;
+    Ptr32<const struct gitem_s> item;
+    Ptr32<const char> translatedDisplayName;
+    Ptr32<const char> translatedModename;
+    Ptr32<const char> translatedAIOverlayDescription;
 };
 static_assert(sizeof(weaponInfo_s) == 0x24);
 

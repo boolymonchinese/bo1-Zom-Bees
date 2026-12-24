@@ -272,7 +272,7 @@ char *__cdecl Scr_GetNextCodepos(
                 if (gScrVmPub[inst].function_count >= 32)
                     goto LABEL_23;
                 *localId = 0;
-                result = *(char **)pos;
+                result = *(Ptr32<char> *)pos;
                 break;
             case 'S':
             case 'W':
@@ -543,7 +543,7 @@ char *__cdecl Scr_GetNextCodepos(
             {
                 v12 = *(_DWORD *)posa;
                 posc = posa + 4;
-                v11 = *(const char **)posc;
+                v11 = *(Ptr32<char> *)posc;
                 posa = posc + 4;
                 if (v12 == caseValue)
                 {
@@ -1520,7 +1520,7 @@ void __cdecl VM_TerminateStack(
     while (size)
     {
         buf -= sizeof(const char *);
-        u.codePosValue = *(const char **)buf;
+        u.codePosValue = *(Ptr32<char> *)buf;
         buf -= sizeof(unsigned char);
         unsigned char type = buf[0];
         size--;
@@ -4119,7 +4119,7 @@ void __cdecl VM_UnarchiveStack(scriptInstance_t inst, unsigned int startLocalId,
 {
     VariableValue *top; // [esp+8h] [ebp-14h]
     char *buf; // [esp+Ch] [ebp-10h]
-    const char **bufa; // [esp+Ch] [ebp-10h]
+    Ptr32<const char> *bufa; // [esp+Ch] [ebp-10h]
     unsigned int localId; // [esp+10h] [ebp-Ch]
     int function_count; // [esp+14h] [ebp-8h]
     int size; // [esp+18h] [ebp-4h]
@@ -4166,7 +4166,7 @@ void __cdecl VM_UnarchiveStack(scriptInstance_t inst, unsigned int startLocalId,
         --size;
         top[1].type = (unsigned __int8)*buf;
         ++top;
-        bufa = (const char **)(buf + 1);
+        bufa = (Ptr32<const char> *)(buf + 1); // 4-byte code positions in the bytecode
         if (top->type == 7)
         {
             if (gScrVmPub[inst].function_count >= 32
@@ -5645,7 +5645,7 @@ $LN205_0:
                 localFs.localId = AllocChildThread(inst, selfId, localFs.localId);
                 gScrVmPub[inst].function_frame->fs.pos = localFs.pos;
                 function_frame = gScrVmPub[inst].function_frame;
-                v68 = *(const char **)function_frame->fs.pos;
+                v68 = *(Ptr32<char> *)function_frame->fs.pos;
                 function_frame->fs.pos += 4;
                 localFs.pos = v68;
                 goto function_call;

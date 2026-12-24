@@ -1137,7 +1137,7 @@ flameTable *__cdecl BG_LoadFlameTableInternal(const char *folder, char *name)
                 FS_FCloseFile(f);
                 if ( Info_Validate(buffer) )
                 {
-                    SetConfigString((char **)&fTable->name, name);
+                    SetConfigString(bo1::PtrOut<char>(&fTable->name), name);
                     if ( ParseConfigStringToStruct(
                                  (unsigned __int8 *)fTable,
                                  flameTableFields,
@@ -1200,7 +1200,7 @@ flameTable *__cdecl BG_LoadFlameTableInternal(const char *folder, char *name)
 
 void __cdecl SetConfigString2(unsigned __int8 *pMember, const char *pszKeyValue)
 {
-    SetConfigString((char **)pMember, pszKeyValue);
+    SetConfigString(bo1::PtrOut<char>(pMember), pszKeyValue);
 }
 
 void __cdecl InitFlameTable(flameTable *fTable)
@@ -2232,7 +2232,7 @@ void __cdecl InitWeaponDef(WeaponFullDef *weapFullDef)
     while ( iField < 748 )
     {
         if ( !pField->iFieldType )
-            *(const char **)((char *)&weapFullDef->weapVariantDef.szInternalName + pField->iOffset) = "";
+            *(Ptr32<char> *)((char *)&weapFullDef->weapVariantDef.szInternalName + pField->iOffset) = "";
         ++iField;
         ++pField;
     }

@@ -266,6 +266,26 @@ static void test_out_of_range_aborts()
     CHECK(WIFSIGNALED(status) && WTERMSIG(status) == SIGABRT);
 }
 
+static void test_casts_and_sentinels()
+{
+    Leaf *l = static_cast<Leaf *>(g_arena.alloc(sizeof(Leaf)));
+    Ptr32<Leaf> p = l;
+    Ptr32<const void> c = l;
+    CHECK((unsigned char *)p == reinterpret_cast<unsigned char *>(l));
+    CHECK((unsigned int *)c == reinterpret_cast<unsigned int *>(l)); // casts away const, as on 32-bit
+    CHECK((void *)p == static_cast<void *>(l));
+    CHECK((unsigned int)p == static_cast<unsigned int>(reinterpret_cast<uintptr_t>(l)));
+    CHECK((unsigned short)p == static_cast<unsigned short>(reinterpret_cast<uintptr_t>(l)));
+    CHECK(static_cast<bool>(p));
+
+    // INVALID_HANDLE_VALUE-style sentinels survive a round trip through a 4-byte slot.
+    Ptr32<void> h = reinterpret_cast<void *>(-1);
+    CHECK(h.raw() == 0xFFFFFFFFu);
+    CHECK(h.get() == reinterpret_cast<void *>(-1));
+    CHECK((int)h == -1);
+    g_arena.free(l);
+}
+
 static void test_null_literals()
 {
     // NULL is `long` on LP64 clang, 0 is `int`: both must work in assignment, construction and comparison.
@@ -303,5 +323,6 @@ int main()
     RUN(test_arena_stress);
     RUN(test_out_of_range_aborts);
     RUN(test_null_literals);
+    RUN(test_casts_and_sentinels);
     TEST_MAIN_END();
 }

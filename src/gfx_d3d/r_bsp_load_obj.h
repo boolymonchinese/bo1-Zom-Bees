@@ -1,4 +1,5 @@
 #pragma once
+#include <universal/ptr32.h>
 #include "r_material.h"
 #include <universal/aabbtree.h>
 #include <qcommon/com_bsp_load_obj.h>
@@ -228,6 +229,9 @@ struct DiskLeaf // sizeof=0x18
 
 const Material *__cdecl R_GetBspMaterial(unsigned int materialIndex);
 void __cdecl R_CreateWorldVertexBuffer(IDirect3DVertexBuffer9 **vb, int *srcData, unsigned int sizeInBytes);
+#if UINTPTR_MAX != 0xFFFFFFFFu
+void __cdecl R_CreateWorldVertexBuffer(Handle32<IDirect3DVertexBuffer9> *vb, int *srcData, unsigned int sizeInBytes);
+#endif
 unsigned __int8 *__cdecl R_LoadSurfaceAlloc(unsigned int bytes);
 char *__cdecl R_ParseSunLight(struct SunLightParseParams *params, char *text);
 struct GfxWorld *__cdecl R_LoadWorldInternal(const char *name);

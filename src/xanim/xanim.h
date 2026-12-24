@@ -154,25 +154,25 @@ struct XAnimEntry // sizeof=0x10
         union //$AE2C40205408E7677B548FCC327D21B5 // sizeof=0x4
         {                                                                             // XREF: XAnimClearTreeGoalWeightsInternal+42/r
                                                                                         // XAnimClearTreeGoalWeightsInternal+5F/r ...
-            XAnimParts *parts;
+            Ptr32<XAnimParts> parts;
             XAnimParent animParent;
         };
 };
 
 struct XAnim_s // sizeof=0x28
 {                                                                             // XREF: XAnim/r
-        const char *debugName;
+        Ptr32<const char> debugName;
         unsigned int size;
         unsigned int paramSize;
-        XAnimParam *params;
-        const char **debugAnimNames;
-        bool *wasLoggedIfMissing;
+        Ptr32<XAnimParam> params;
+        Ptr32<Ptr32<const char>> debugAnimNames;
+        Ptr32<bool> wasLoggedIfMissing;
         XAnimEntry entries[1];
 };
 
 struct XAnimTree_s // sizeof=0x8
 {                                                                             // XREF: XAnimTree/r
-        XAnim_s *anims;
+        Ptr32<XAnim_s> anims;
         unsigned __int16 children;
         __int16 inst;
 };

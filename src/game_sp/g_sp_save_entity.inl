@@ -192,11 +192,11 @@ static void SP_WriteStruct(const SPEntitySaveField *fields, unsigned count,
         }
         else if (field.type == 14)
         {
-            XAnimTree_s *tree = *(XAnimTree_s **)at;
+            XAnimTree_s *tree = *(Ptr32<XAnimTree_s> *)at;
             *(int *)at = tree ? Scr_GetAnimsIndex(XAnimGetAnims(tree), SCRIPTINSTANCE_SERVER) : 0;
         }
         else if (field.type == 15)
-            *(int *)at = *(void **)at != nullptr;
+            *(int *)at = *(Ptr32<void> *)at != nullptr;
         else if (field.type == 7)
         {
             // SP 0x007E9F0A: the one-based sentient number as an int (clears infoIndex).
@@ -208,11 +208,11 @@ static void SP_WriteStruct(const SPEntitySaveField *fields, unsigned count,
         else if (field.type == 11)
             *(unsigned short *)at = Scr_SaveObjectIndex(*(unsigned short *)at);
         else if (field.type == 12)
-            *(int *)at = SP_SaveAnimScript(*(scr_animscript_t **)at, (const unsigned char *)source);
+            *(int *)at = SP_SaveAnimScript(*(Ptr32<scr_animscript_t> *)at, (const unsigned char *)source);
         else if (field.type == 13)
-            *(int *)at = Path_SaveNode(*(pathnode_t **)at);
+            *(int *)at = Path_SaveNode(*(Ptr32<pathnode_t> *)at);
         else
-            *(int *)at = SP_EntityReferenceIndex(field.type, *(void **)at);
+            *(int *)at = SP_EntityReferenceIndex(field.type, *(Ptr32<void> *)at);
     }
     MemFile_WriteData(memFile, size, image);
     for (unsigned i = 0; i < count; ++i)
@@ -221,8 +221,8 @@ static void SP_WriteStruct(const SPEntitySaveField *fields, unsigned count,
         const unsigned char *at = (const unsigned char *)source + field.offset;
         if (field.type == 1 && *(const unsigned short *)at)
             MemFile_WriteCString(memFile, (char *)SL_ConvertToString(*(const unsigned short *)at, SCRIPTINSTANCE_SERVER));
-        else if (field.type == 15 && *(tagInfo_s *const *)at)
-            SP_WriteEntityStruct(s_tagFields, ARRAY_COUNT(s_tagFields), *(tagInfo_s *const *)at, sizeof(tagInfo_s), memFile);
+        else if (field.type == 15 && *(Ptr32<tagInfo_s> *)at)
+            SP_WriteEntityStruct(s_tagFields, ARRAY_COUNT(s_tagFields), *(Ptr32<tagInfo_s> *)at, sizeof(tagInfo_s), memFile);
     }
 }
 
@@ -268,14 +268,14 @@ static void SP_ReadEntityStruct(const SPEntitySaveField *fields, unsigned count,
         else if (field.type == 14)
         {
             const int index = *(int *)at;
-            *(XAnimTree_s **)at = index ? Com_XAnimCreateSmallTree(Scr_GetAnims(index, SCRIPTINSTANCE_SERVER)) : nullptr;
+            *(Ptr32<XAnimTree_s> *)at = index ? Com_XAnimCreateSmallTree(Scr_GetAnims(index, SCRIPTINSTANCE_SERVER)) : nullptr;
         }
         else if (field.type == 15)
         {
             if (*(int *)at)
             {
-                *(tagInfo_s **)at = (tagInfo_s *)MT_Alloc(sizeof(tagInfo_s), 17, SCRIPTINSTANCE_SERVER);
-                SP_ReadEntityStruct(s_tagFields, ARRAY_COUNT(s_tagFields), *(tagInfo_s **)at, sizeof(tagInfo_s), memFile);
+                *(Ptr32<tagInfo_s> *)at = (tagInfo_s *)MT_Alloc(sizeof(tagInfo_s), 17, SCRIPTINSTANCE_SERVER);
+                SP_ReadEntityStruct(s_tagFields, ARRAY_COUNT(s_tagFields), *(Ptr32<tagInfo_s> *)at, sizeof(tagInfo_s), memFile);
             }
         }
         else if (field.type == 7)
@@ -291,11 +291,11 @@ static void SP_ReadEntityStruct(const SPEntitySaveField *fields, unsigned count,
         else if (field.type == 11)
             *(unsigned short *)at = Scr_LoadObjectIndex(*(unsigned short *)at);
         else if (field.type == 12)
-            *(scr_animscript_t **)at = SP_LoadAnimScript(*(int *)at, (unsigned char *)dest);
+            *(Ptr32<scr_animscript_t> *)at = SP_LoadAnimScript(*(int *)at, (unsigned char *)dest);
         else if (field.type == 13)
-            *(pathnode_t **)at = Path_LoadNode(*(unsigned int *)at);
+            *(Ptr32<pathnode_t> *)at = Path_LoadNode(*(unsigned int *)at);
         else
-            *(void **)at = SP_EntityReference(field.type, *(int *)at);
+            *(Ptr32<void> *)at = SP_EntityReference(field.type, *(int *)at);
     }
 }
 
@@ -424,12 +424,12 @@ static void SP_ReleaseEntityFields(const SPEntitySaveField *fields, unsigned cou
             RemoveRefToObject(SCRIPTINSTANCE_SERVER, *(unsigned short *)at);
             *(unsigned short *)at = 0;
         }
-        else if (fields[i].type == 15 && *(tagInfo_s **)at)
+        else if (fields[i].type == 15 && *(Ptr32<tagInfo_s> *)at)
         {
-            SP_ReleaseEntityFields(s_tagFields, ARRAY_COUNT(s_tagFields), *(tagInfo_s **)at);
-            MT_Free(*(_BYTE **)at, sizeof(tagInfo_s), SCRIPTINSTANCE_SERVER);
+            SP_ReleaseEntityFields(s_tagFields, ARRAY_COUNT(s_tagFields), *(Ptr32<tagInfo_s> *)at);
+            MT_Free(*(Ptr32<_BYTE> *)at, sizeof(tagInfo_s), SCRIPTINSTANCE_SERVER);
         }
-        else if (fields[i].type == 14 && *(XAnimTree_s **)at)
-            Com_XAnimFreeSmallTree(*(XAnimTree_s **)at);
+        else if (fields[i].type == 14 && *(Ptr32<XAnimTree_s> *)at)
+            Com_XAnimFreeSmallTree(*(Ptr32<XAnimTree_s> *)at);
     }
 }

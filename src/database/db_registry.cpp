@@ -611,7 +611,7 @@ void __cdecl DB_RemoveXModel(XAssetHeader header)
     XModelReleaseResources(header.model);
 }
 
-void __cdecl Load_MaterialAsset(Material **material)
+void __cdecl Load_MaterialAsset(Ptr32<Material> *material)
 {
     XAssetHeader asset;
     asset.material = *material;
@@ -876,7 +876,7 @@ void __cdecl Mark_WeaponVariantDefAsset(WeaponVariantDef *weapon)
     DB_GetXAsset(ASSET_TYPE_WEAPON, (XAssetHeader)weapon);
 }
 
-void __cdecl Load_SndDriverGlobalsAsset(SndDriverGlobals **sndDriverGlobals)
+void __cdecl Load_SndDriverGlobalsAsset(Ptr32<SndDriverGlobals> *sndDriverGlobals)
 {
     XAssetHeader header;
     header.sndDriverGlobals = *sndDriverGlobals;
@@ -917,7 +917,7 @@ void __cdecl Mark_FxEffectDefAsset(FxEffectDef *fx)
     DB_GetXAsset(ASSET_TYPE_FX, (XAssetHeader)fx);
 }
 
-void __cdecl Load_FxEffectDefFromName(const char **name)
+void __cdecl Load_FxEffectDefFromName(Ptr32<const char> *name)
 {
     if ( *name )
         *(XAssetHeader *)name = DB_FindXAssetHeader(ASSET_TYPE_FX, (char *)*name, 1, -1);

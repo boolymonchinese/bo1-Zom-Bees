@@ -14,6 +14,8 @@ into a table of real pointers) instead.
 
   python3 tools/android/ptr32_convert.py --flags-file flags.txt            # report only
   python3 tools/android/ptr32_convert.py --flags-file flags.txt --apply    # rewrite the headers in place
+  python3 tools/android/ptr32_convert.py --flags-file flags.txt --tu src/android_runtime_roots.cpp \
+      --roots client_t,server_t,clientActive_t,centity_s,playerState_s,weaponInfo_s
 
 Needs: pip install libclang
 """
@@ -125,6 +127,7 @@ def main():
     ap.add_argument("--flags-file", required=True, help="file with the clang flags to use (one line)")
     ap.add_argument("--tu", default="src/database/db_load.cpp", help="translation unit that sees the asset headers")
     ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--roots", default=",".join(ROOT_NAMES), help="comma-separated struct names to start from")
     ap.add_argument("--report", default="ptr32-report.json")
     ap.add_argument("--libclang", default="")
     args = ap.parse_args()
@@ -163,13 +166,14 @@ def main():
         if c.spelling:
             by_name.setdefault(c.spelling, c)
 
-    missing_roots = [n for n in ROOT_NAMES if n not in by_name]
+    roots = [n for n in args.roots.split(",") if n]
+    missing_roots = [n for n in roots if n not in by_name]
     if missing_roots:
         print("warning: root types not visible in this TU: %s" % missing_roots)
 
     # Closure over members.
     in_set = collections.OrderedDict()
-    work = [by_name[n] for n in ROOT_NAMES if n in by_name]
+    work = [by_name[n] for n in roots if n in by_name]
     while work:
         r = work.pop()
         key = r.get_usr() or r.spelling

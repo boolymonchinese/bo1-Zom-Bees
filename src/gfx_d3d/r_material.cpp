@@ -468,9 +468,11 @@ void __cdecl Load_CreateMaterialPixelShader(GfxPixelShaderLoadDef *loadDef, Mate
     if ( r_loadForRenderer && r_loadForRenderer->current.enabled )
     {
         ProfLoad_Begin("Create pixel shader");
+        // prog is a union of the 4-byte shader slot and the load definition; the object pointer goes through a local.
+        IDirect3DPixelShader9 *ps = nullptr;
         if ( Sys_IsRenderThread() )
         {
-            hr = dx.device->CreatePixelShader((DWORD*)loadDef->program, (IDirect3DPixelShader9 **)&mtlShader->prog);
+            hr = dx.device->CreatePixelShader((DWORD*)loadDef->program, &ps);
             if ( hr < 0 )
             {
                 g_hr = hr;
@@ -479,9 +481,10 @@ void __cdecl Load_CreateMaterialPixelShader(GfxPixelShaderLoadDef *loadDef, Mate
         }
         else
         {
-            RB_Resource_CreatePixelShader((unsigned int*)loadDef->program, &mtlShader->prog.ps);
-            RB_Resource_Flush();
+            RB_Resource_CreatePixelShader((unsigned int*)loadDef->program, &ps);
+            RB_Resource_Flush(); // waits for the render thread, so the local is still alive when it writes
         }
+        mtlShader->prog.ps = ps;
         DB_LoadedExternalData(0x2710u);
         ProfLoad_End();
     }
@@ -509,11 +512,12 @@ void __cdecl Load_CreateMaterialVertexShader(GfxVertexShaderLoadDef *loadDef, Ma
     if ( r_loadForRenderer && r_loadForRenderer->current.enabled && !skipShaderCreationHack )
     {
         ProfLoad_Begin("Create vertex shader");
+        IDirect3DVertexShader9 *vs = nullptr;
         if ( Sys_IsRenderThread() )
         {
             if ( r_logFile && r_logFile->current.integer )
                 RB_LogPrint("dx.device->CreateVertexShader( loadDef->program, &mtlShader->prog.vs )\n");
-            hr = dx.device->CreateVertexShader(loadDef->program, (IDirect3DVertexShader9 **)&mtlShader->prog);
+            hr = dx.device->CreateVertexShader(loadDef->program, &vs);
             if ( hr < 0 )
             {
                 ++g_disableRendering;
@@ -528,9 +532,10 @@ void __cdecl Load_CreateMaterialVertexShader(GfxVertexShaderLoadDef *loadDef, Ma
         }
         else
         {
-            RB_Resource_CreateVertexShader((unsigned int*)loadDef->program, &mtlShader->prog.vs);
+            RB_Resource_CreateVertexShader((unsigned int*)loadDef->program, &vs);
             RB_Resource_Flush();
         }
+        mtlShader->prog.vs = vs;
         DB_LoadedExternalData(0x2710u);
         ProfLoad_End();
     }
@@ -540,7 +545,7 @@ void __cdecl Load_CreateMaterialVertexShader(GfxVertexShaderLoadDef *loadDef, Ma
     }
 }
 
-void __cdecl Load_BuildVertexDecl(MaterialVertexDeclaration **mtlVertDecl)
+void __cdecl Load_BuildVertexDecl(Ptr32<MaterialVertexDeclaration> *mtlVertDecl)
 {
     IDirect3DVertexDeclaration9 *v1; // eax
     MaterialStreamRouting data[16]; // [esp+8h] [ebp-28h] BYREF
@@ -985,21 +990,21 @@ Material *__cdecl Material_Duplicate(Material *mtlCopy, char *name)
         mtlNew = Material_Alloc(v3 + 193);
         memcpy(mtlNew, mtlCopy, 0xC0u);
         *(unsigned int *)mtlNew = (unsigned int)(mtlNew + 192);
-        memcpy(*(unsigned __int8 **)mtlNew, (unsigned __int8 *)name, v3 + 1);
+        memcpy(*(Ptr32<unsigned __int8> *)mtlNew, (unsigned __int8 *)name, v3 + 1);
         stateBitsTableSize = 8 * mtlCopy->stateBitsCount;
         *((unsigned int *)mtlNew + 47) = (unsigned int)Material_Alloc(stateBitsTableSize);
-        memcpy(*((unsigned __int8 **)mtlNew + 47), (unsigned __int8 *)mtlCopy->stateBitsTable, stateBitsTableSize);
+        memcpy(*((Ptr32<unsigned __int8> *)mtlNew + 47), (unsigned __int8 *)mtlCopy->stateBitsTable, stateBitsTableSize);
         if ( mtlCopy->textureTable )
         {
             textureTableSize = 16 * mtlCopy->textureCount;
             *((unsigned int *)mtlNew + 45) = (unsigned int)Material_Alloc(textureTableSize);
-            memcpy(*((unsigned __int8 **)mtlNew + 45), (unsigned __int8 *)mtlCopy->textureTable, textureTableSize);
+            memcpy(*((Ptr32<unsigned __int8> *)mtlNew + 45), (unsigned __int8 *)mtlCopy->textureTable, textureTableSize);
         }
         if ( mtlCopy->localConstantTable )
         {
             constantTableSize = 32 * mtlCopy->constantCount;
             *((unsigned int *)mtlNew + 46) = (unsigned int)Material_Alloc(constantTableSize);
-            memcpy(*((unsigned __int8 **)mtlNew + 46), (unsigned __int8 *)mtlCopy->localConstantTable, constantTableSize);
+            memcpy(*((Ptr32<unsigned __int8> *)mtlNew + 46), (unsigned __int8 *)mtlCopy->localConstantTable, constantTableSize);
         }
         Material_Add((Material *)mtlNew, hashIndex[0]);
         return (Material *)mtlNew;

@@ -126,8 +126,8 @@ public:
         phys_vec3 m_aabb_mn_loc;
         phys_vec3 m_aabb_mx_loc;
         unsigned int m_gjk_geom_id;
-        const phys_mat44 *m_xform_;
-        gjk_base_t *m_next_geom;
+        Ptr32<const phys_mat44> m_xform_;
+        Ptr32<gjk_base_t> m_next_geom;
         unsigned int m_flags;
         int stype;
         int m_contents;
@@ -754,7 +754,7 @@ static_assert(sizeof(gjk_polygon_cylinder_t) == 128);
 
 struct gjk_geom_list_t // sizeof=0x8
 {
-    gjk_base_t *m_first_geom;
+    Ptr32<gjk_base_t> m_first_geom;
     int m_geom_count;
 public:
     inline int get_geom_count()

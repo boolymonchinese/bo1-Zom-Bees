@@ -1246,7 +1246,7 @@ void __cdecl ConnectScriptToAnim(
         anim.tree = treeIndex;
         for ( codePos = (char *)value->next; codePos; codePos = (char *)nextCodePos )
         {
-            nextCodePos = *(const char **)codePos;
+            nextCodePos = *(Ptr32<char> *)codePos;
             *(scr_anim_s *)codePos = anim;
         }
         value->next = 0;

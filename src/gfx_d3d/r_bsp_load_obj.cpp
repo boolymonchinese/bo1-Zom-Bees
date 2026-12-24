@@ -5985,3 +5985,11 @@ void __cdecl R_ForEachPrimaryLightAffectingSurface(
     }
 }
 
+#if UINTPTR_MAX != 0xFFFFFFFFu
+void __cdecl R_CreateWorldVertexBuffer(Handle32<IDirect3DVertexBuffer9> *slot, int *srcData, unsigned int sizeInBytes)
+{
+    IDirect3DVertexBuffer9 *vb = slot->get();
+    R_CreateWorldVertexBuffer(&vb, srcData, sizeInBytes);
+    *slot = vb;
+}
+#endif

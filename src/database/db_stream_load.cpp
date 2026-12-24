@@ -84,7 +84,7 @@ void __cdecl DB_ConvertOffsetToPointer(unsigned int *data)
     *data = (unsigned int)&g_streamBlocks[(unsigned int)(*data - 1) >> 29].data[(*data - 1) & 0x1FFFFFFF];
 }
 
-void __cdecl Load_XStringCustom(const char **str)
+void __cdecl Load_XStringCustom(Ptr32<const char> *str)
 {
     unsigned __int8 *numBytesLoaded; // [esp+4h] [ebp-8h]
 
@@ -92,7 +92,7 @@ void __cdecl Load_XStringCustom(const char **str)
     DB_IncStreamPos((int)numBytesLoaded);
 }
 
-void __cdecl Load_TempStringCustom(const char **str)
+void __cdecl Load_TempStringCustom(Ptr32<const char> *str)
 {
     const char *String; // [esp+0h] [ebp-4h]
 
