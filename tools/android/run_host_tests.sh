@@ -18,7 +18,7 @@ $CXX $FLAGS -Isrc -Isrc/universal android/tests/test_ptr32.cpp src/universal/ptr
 
 echo "== platform components"
 $CXX $FLAGS -I$APP -Isrc/universal android/tests/test_platform.cpp \
-    $APP/bo1/{frame_pacer,shader_cache,touch_input,gamepad_map,game_fs,log,memory_check}.cpp \
+    $APP/bo1/{frame_pacer,shader_cache,touch_input,gamepad_map,game_fs,log,memory_check,low_window}.cpp \
     src/universal/ptr32_arena.cpp -lpthread -o "$OUT/platform"
 "$OUT/platform"
 
@@ -32,7 +32,7 @@ if [ -z "$DXVK" ]; then
     git -C "$DXVK" fetch -q --depth 1 https://github.com/doitsujin/dxvk "$DXVK_COMMIT"
     git -C "$DXVK" checkout -q FETCH_HEAD
 fi
-$CXX $FLAGS -Wno-missing-field-initializers -Iandroid/compat -I"$DXVK/include/native/windows" -I$APP -Iandroid/tests \
+$CXX $FLAGS -Wno-missing-field-initializers -Wl,--wrap=fopen,--wrap=remove,--wrap=rename -Iandroid/compat -I"$DXVK/include/native/windows" -I$APP -Iandroid/tests \
     android/tests/test_win32.cpp $APP/bo1/win32/*.cpp $APP/bo1/game_fs.cpp $APP/bo1/log.cpp -lpthread -o "$OUT/win32"
 "$OUT/win32"
 

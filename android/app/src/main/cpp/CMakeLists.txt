@@ -54,6 +54,7 @@ add_library(bo1port SHARED
     bo1/gpu_probe.cpp
     bo1/ff_inspect.cpp
     bo1/memory_check.cpp
+    bo1/low_window.cpp
     ${BO1_ENGINE_SRC}/universal/ptr32_arena.cpp)
 
 # The Win32/MSVC-CRT replacement the engine links against. Its own target: android/compat shadows system header
@@ -65,7 +66,10 @@ add_library(bo1win32 OBJECT
     bo1/win32/paths.cpp
     bo1/win32/system.cpp
     bo1/win32/net.cpp
-    bo1/win32/crt.cpp)
+    bo1/win32/crt.cpp
+    bo1/win32/xinput.cpp
+    bo1/win32/audio_unavailable.cpp
+    bo1/win32/wrap.cpp)  # active only in a library linked with --wrap=fopen,remove,rename (the engine's)
 target_include_directories(bo1win32 PRIVATE
     ${BO1_REPO}/android/compat
     ${BO1_DXVK_DIR}/include/native/windows
@@ -82,3 +86,7 @@ target_compile_options(bo1port PRIVATE -Wall -Wextra -Wno-missing-field-initiali
 # Android 15 devices can use 16 KiB pages; the Dimensity 8400 phones ship 4 KiB, but this keeps the library loadable on both.
 target_link_options(bo1port PRIVATE -Wl,-z,max-page-size=16384 -Wl,--no-undefined)
 target_link_libraries(bo1port PRIVATE log android EGL GLESv3 z dl)
+
+# Loaded only by the low-memory check, the way the engine library would be.
+add_library(bo1probe SHARED bo1/probe_lib.cpp)
+target_link_options(bo1probe PRIVATE -Wl,-z,max-page-size=16384 -Wl,--no-undefined)

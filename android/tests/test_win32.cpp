@@ -2,6 +2,8 @@
 // Windows function that the engine depends on.
 #include <windows.h>
 #include <bo1_crt.h>
+#include <XInput.h>
+#include <dsound.h>
 
 #include <bo1/win32/paths.h>
 #include <bo1_interlocked.h>
@@ -346,6 +348,69 @@ void test_find_files() {
     CHECK(FindFirstFileA("zone\\common\\*.iwd", &data) == INVALID_HANDLE_VALUE);
 }
 
+// Sys_ListFiles' pattern: _findfirst64i32 with a handle kept in an int.
+void test_findfirst_crt() {
+    _finddata64i32_t fd;
+    const int handle = static_cast<int>(_findfirst64i32("zone\\common\\*.ff", &fd));
+    CHECK(handle > 0);
+    int count = 0;
+    bool sizes = true;
+    if (handle > 0) {
+        do {
+            ++count;
+            sizes = sizes && !(fd.attrib & _A_SUBDIR) && fd.size > 0;
+        } while (_findnext64i32(handle, &fd) == 0);
+        CHECK_EQ(_findclose(handle), 0);
+    }
+    CHECK_EQ(count, 2);
+    CHECK(sizes);
+    CHECK_EQ(static_cast<int>(_findfirst64i32("zone\\*", &fd)) > 0, true);
+    CHECK((fd.attrib & _A_SUBDIR) && strcmp(fd.name, "Common") == 0);
+    CHECK_EQ(_findclose(handle), -1);
+    char cwd[16];
+    CHECK(_getcwd(cwd, sizeof(cwd)) != nullptr && strcmp(cwd, "/bo1") == 0);
+}
+
+void test_controller_and_missing_hardware() {
+    XINPUT_STATE s{};
+    XINPUT_CAPABILITIES caps;
+    CHECK_EQ(XInputGetState(0, &s), static_cast<DWORD>(ERROR_DEVICE_NOT_CONNECTED));
+    XINPUT_GAMEPAD pad{};
+    pad.wButtons = XINPUT_GAMEPAD_A;
+    pad.sThumbLX = -32768;
+    bo1::win32::SetGamepad(pad, true);
+    CHECK_EQ(XInputGetState(0, &s), static_cast<DWORD>(ERROR_SUCCESS));
+    const DWORD packet = s.dwPacketNumber;
+    CHECK(s.Gamepad.wButtons == XINPUT_GAMEPAD_A && s.Gamepad.sThumbLX == -32768);
+    bo1::win32::SetGamepad(pad, true);
+    CHECK_EQ(XInputGetState(0, &s), 0u);
+    CHECK_EQ(s.dwPacketNumber, packet);  // unchanged state, unchanged packet
+    CHECK_EQ(XInputGetCapabilities(0, XINPUT_FLAG_GAMEPAD, &caps), 0u);
+    CHECK_EQ(XInputGetState(1, &s), static_cast<DWORD>(ERROR_DEVICE_NOT_CONNECTED));
+    bo1::win32::SetGamepad(pad, false);
+    CHECK_EQ(XInputGetState(0, &s), static_cast<DWORD>(ERROR_DEVICE_NOT_CONNECTED));
+    LPDIRECTSOUND8 ds = reinterpret_cast<LPDIRECTSOUND8>(1);
+    CHECK_EQ(DirectSoundCreate8(nullptr, &ds, nullptr), DSERR_NODRIVER);
+    CHECK(ds == nullptr);
+}
+
+// Plain fopen/remove/rename, as the engine writes them, in a binary linked with --wrap like the engine library.
+void test_wrapped_stdio() {
+    FILE* f = fopen("zone\\common\\patch.ff", "rb");
+    CHECK(Slurp(f) == "0123456789");
+    if (f) fclose(f);
+    f = fopen("players\\tmp.cfg", "w");
+    CHECK(f != nullptr);
+    if (f) fclose(f);
+    CHECK_EQ(rename("players\\tmp.cfg", "players\\config.cfg"), -1);  // MSVC does not overwrite
+    CHECK_EQ(errno, EEXIST);
+    CHECK_EQ(rename("players\\tmp.cfg", "players\\new.cfg"), 0);
+    CHECK_EQ(remove("players\\new.cfg"), 0);
+    CHECK_EQ(remove("players\\new.cfg"), -1);
+    CHECK_EQ(rename("zone\\common\\patch.ff", "zone\\common\\moved.ff"), -1);  // game files stay put
+    CHECK_EQ(errno, EACCES);
+}
+
 DWORD g_completedBytes = 0;
 int g_completions = 0;
 void Completed(DWORD error, DWORD bytes, LPOVERLAPPED) {
@@ -436,6 +501,9 @@ int main() {
     RUN(test_time);
     RUN(test_game_and_writable_layers);
     RUN(test_find_files);
+    RUN(test_findfirst_crt);
+    RUN(test_wrapped_stdio);
+    RUN(test_controller_and_missing_hardware);
     RUN(test_overlapped_streaming);
     RUN(test_memory_and_misc);
     const std::string cleanup = "rm -rf '" + g_dir + "'";

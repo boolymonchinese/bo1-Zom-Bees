@@ -37,6 +37,9 @@ INCLUDES = [
     "src/libs/libvpx-1.5.0/include",
 ]
 DEFINES = ["WIN32", "_CONSOLE", "BO1_MP", "_CRT_SECURE_NO_WARNINGS", "NDEBUG"]
+# Every .c file in the build is a third-party library (zlib, jpeg, libtom*, speex). They have their own POSIX code
+# paths, which the Android build uses: no Windows defines.
+C_DEFINES = ["NDEBUG"]
 
 # Ordered: first match wins.
 CATEGORIES = [
@@ -86,7 +89,7 @@ def compile_flags(args, is_c):
     cmd += ["-fms-extensions", "-fdeclspec"]
     if args.ms_compat:
         cmd += ["-fms-compatibility"]
-    for d in DEFINES:
+    for d in (C_DEFINES if is_c and args.compat else DEFINES):
         cmd.append("-D" + d)
     for inc in INCLUDES:
         cmd.append("-I" + os.path.join(REPO, inc) if inc else "-I" + REPO)

@@ -48,3 +48,5 @@
 
 #include "Windows.h"
 #include "intrin.h"
+// MSVC declares these in <stdio.h>/<string.h>/<stdlib.h>/<io.h>.
+#include "bo1_crt.h"

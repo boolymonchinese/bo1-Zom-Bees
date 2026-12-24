@@ -7,6 +7,8 @@
 #include <string.h>
 #include <unistd.h>
 
+#include <map>
+#include <mutex>
 #include <string>
 
 #include "internal.h"
@@ -272,6 +274,73 @@ int _access(const char* path, int mode) {
     bo1::win32::FileInfo info;
     (void)mode;  // every file the game can see is readable, and writing copies game files into the writable layer
     return bo1::win32::StatPath(path, &info) ? 0 : -1;
+}
+
+char* _getcwd(char* buffer, int size) {
+    const size_t length = strlen(bo1::win32::kVirtualRoot);
+    if (!buffer || size <= static_cast<int>(length)) {
+        errno = ERANGE;
+        return nullptr;
+    }
+    memcpy(buffer, bo1::win32::kVirtualRoot, length + 1);
+    return buffer;
+}
+
+int _chdir(const char* path) {
+    if (path && strcmp(path, bo1::win32::kVirtualRoot) == 0)
+        return 0;
+    errno = ENOENT;
+    return -1;
+}
+
+namespace {
+std::mutex g_findLock;
+std::map<intptr_t, HANDLE> g_finds;
+intptr_t g_nextFind = 1;
+
+void Convert(const WIN32_FIND_DATAA& from, _finddata64i32_t* to) {
+    memset(to, 0, sizeof(*to));
+    to->attrib = (from.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) ? _A_SUBDIR : _A_NORMAL;
+    to->size = from.nFileSizeLow;
+    snprintf(to->name, sizeof(to->name), "%s", from.cFileName);
+}
+}  // namespace
+
+intptr_t _findfirst64i32(const char* pattern, _finddata64i32_t* data) {
+    WIN32_FIND_DATAA found;
+    const HANDLE h = FindFirstFileA(pattern, &found);
+    if (h == INVALID_HANDLE_VALUE) {
+        errno = ENOENT;
+        return -1;
+    }
+    Convert(found, data);
+    std::lock_guard<std::mutex> g(g_findLock);
+    g_finds[g_nextFind] = h;
+    return g_nextFind++;
+}
+
+int _findnext64i32(intptr_t handle, _finddata64i32_t* data) {
+    std::lock_guard<std::mutex> g(g_findLock);
+    auto it = g_finds.find(handle);
+    WIN32_FIND_DATAA found;
+    if (it == g_finds.end() || !FindNextFileA(it->second, &found)) {
+        errno = ENOENT;
+        return -1;
+    }
+    Convert(found, data);
+    return 0;
+}
+
+int _findclose(intptr_t handle) {
+    std::lock_guard<std::mutex> g(g_findLock);
+    auto it = g_finds.find(handle);
+    if (it == g_finds.end()) {
+        errno = EINVAL;
+        return -1;
+    }
+    FindClose(it->second);
+    g_finds.erase(it);
+    return 0;
 }
 
 void* _aligned_malloc(size_t size, size_t alignment) {

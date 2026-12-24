@@ -46,5 +46,7 @@ bool StatPath(const char* path, FileInfo* out);
 bool ListPath(const char* dir, std::vector<std::string>* names);
 bool MakeDirectory(const char* path);
 bool RemoveFile(const char* path);  // writable layer only: game data is never deleted
+// Writable layer only, and like MSVC's rename() it fails (EEXIST) if the new name already exists.
+bool RenamePath(const char* from, const char* to);
 
 }  // namespace bo1::win32

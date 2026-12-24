@@ -6,6 +6,7 @@
 #include <bo1/frame_pacer.h>
 #include <bo1/game_fs.h>
 #include <bo1/gamepad_map.h>
+#include <bo1/low_window.h>
 #include <bo1/memory_check.h>
 #include <bo1/shader_cache.h>
 #include <bo1/touch_input.h>
@@ -404,6 +405,34 @@ static void test_memory_check()
     CHECK(RunMemoryCheck().rfind("RESULT: OK", 0) == 0);   // repeatable in one process
 }
 
+static void test_low_window()
+{
+    const std::string maps =
+        "00400000-00500000 r-xp 00000000 00:00 0  /bin/x\n"
+        "70000000-70004000 rw-p 00000000 00:00 0\n"
+        "f0000000-100010000 rw-p 00000000 00:00 0\n"
+        "7f0000000000-7f0000001000 rw-p 00000000 00:00 0\n";
+    std::vector<Gap> g = FreeBelow4G(maps);
+    CHECK(g.size() == 3);
+    if (g.size() == 3)
+    {
+        CHECK(g[0].begin == 0x10000 && g[0].end == 0x400000);
+        CHECK(g[1].begin == 0x500000 && g[1].end == 0x70000000);
+        CHECK(g[2].begin == 0x70010000 && g[2].end == 0xf0000000);
+    }
+    CHECK(FreeBelow4G("").size() == 1 && FreeBelow4G("")[0].end == 0x100000000ull);
+
+    size_t size = 0;
+    const uintptr_t base = ReserveLowWindow(64u << 20, &size);
+    CHECK(base != 0 && size >= (64u << 20) && base + size <= 0x100000000ull);
+    ReleaseLowWindow(base, size);
+
+    const std::string r = RunLowWindowCheck("");
+    printf("%s", r.c_str());
+    CHECK(r.rfind("LOW MEMORY RESULT: OK", 0) == 0);
+    CHECK(RunLowWindowCheck("") == r);
+}
+
 int main()
 {
     RUN(test_pacer_steady);
@@ -420,5 +449,6 @@ int main()
     RUN(test_vfs_paths_and_lookup);
     RUN(test_vfs_read);
     RUN(test_memory_check);
+    RUN(test_low_window);
     TEST_MAIN_END();
 }

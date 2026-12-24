@@ -422,4 +422,36 @@ bool RemoveFile(const char* path) {
     return false;
 }
 
+bool RenamePath(const char* from, const char* to) {
+    Parsed a, b;
+    if (!Parse(from, &a) || !Parse(to, &b))
+        return false;
+    const Mount m = CurrentMount();
+    FileInfo info;
+    if (StatPath(to, &info)) {
+        errno = EEXIST;
+        return false;
+    }
+    std::string source = a.path, target = b.path;
+    if (!a.real) {
+        bool exists = false;
+        source = m.writable.empty() ? std::string() : ResolveIn(m.writable, a.path, &exists);
+        if (!exists) {
+            errno = m.game && m.game->stat(a.path, &info) ? EACCES : ENOENT;
+            return false;
+        }
+    }
+    if (!b.real) {
+        if (m.writable.empty() || !DirectoryExists(m, ParentOf(b.path))) {
+            errno = ENOENT;
+            return false;
+        }
+        if (!Materialise(m, ParentOf(b.path)))
+            return false;
+        target = ResolveIn(m.writable, b.path, nullptr);
+    }
+    // renameat, not rename(): that one is wrapped in the engine library (wrap.cpp).
+    return ::renameat(AT_FDCWD, source.c_str(), AT_FDCWD, target.c_str()) == 0;
+}
+
 }  // namespace bo1::win32

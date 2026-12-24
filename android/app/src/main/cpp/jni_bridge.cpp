@@ -14,6 +14,7 @@
 #include "bo1/gamepad_map.h"
 #include "bo1/gpu_probe.h"
 #include "bo1/log.h"
+#include "bo1/low_window.h"
 #include "bo1/memory_check.h"
 #include "bo1/touch_input.h"
 #include "engine_entry.h"
@@ -120,7 +121,7 @@ BRIDGE(jstring, gpuMissing)(JNIEnv* env, jclass) {
 }
 
 BRIDGE(jstring, memoryCheck)(JNIEnv* env, jclass) {
-    std::string r = bo1::RunMemoryCheck();
+    std::string r = bo1::RunMemoryCheck() + "\n" + bo1::RunLowWindowCheck("libbo1probe.so");
     BO1_LOGI("memory", "%s", r.c_str());
     return ToJava(env, r);
 }

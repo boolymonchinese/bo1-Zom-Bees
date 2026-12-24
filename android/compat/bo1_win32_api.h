@@ -39,6 +39,7 @@ typedef LONG *PLONG;
 typedef char TCHAR;
 typedef const char *LPCTSTR;
 typedef GUID *LPGUID;
+#define _GUID GUID  // the MSVC struct tag; DXVK names it GUID
 typedef SECURITY_ATTRIBUTES *LPSECURITY_ATTRIBUTES;
 
 struct tagRECT { LONG left, top, right, bottom; };
