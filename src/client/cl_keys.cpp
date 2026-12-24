@@ -1,3 +1,4 @@
+#include <universal/ptr32.h>
 #include <game_sp/g_sp_loadgame.h>
 #include "cl_keys.h"
 #include <gfx_d3d/r_font.h>
@@ -28,7 +29,7 @@
 
 struct keyname_t // sizeof=0x8
 {
-    const char *name;
+    Ptr32<const char> name;
     int keynum;
 };
 

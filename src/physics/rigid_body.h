@@ -12,9 +12,9 @@ struct pulse_sum_cache // sizeof=0x4
 
 struct rigid_body_constraint // sizeof=0xC
 {                                                                             // XREF: rigid_body_constraint_point/r
-        struct rigid_body *b1;
-        struct rigid_body *b2;
-        struct rigid_body_constraint *m_next;
+        Ptr32<struct rigid_body> b1;
+        Ptr32<struct rigid_body> b2;
+        Ptr32<struct rigid_body_constraint> m_next;
 };
 
 struct    rigid_body_constraint_point : rigid_body_constraint // sizeof=0x50
@@ -538,10 +538,10 @@ struct rigid_body_pair_key // sizeof=0x8
 struct broad_phase_info;
 struct phys_collision_pair : phys_link_list_base<phys_collision_pair> // sizeof=0x14
 {                                                                             // XREF: ?do_initial_tunnel_test@@YAXPAVbroad_phase_group@@ABVbroad_phase_environement_query_results@@@Z/r
-    broad_phase_info *m_bpi1;
-    broad_phase_info *m_bpi2;
+    Ptr32<broad_phase_info> m_bpi1;
+    Ptr32<broad_phase_info> m_bpi2;
     float m_hit_time;
-    struct phys_gjk_cache_info *m_gjk_ci;
+    Ptr32<struct phys_gjk_cache_info> m_gjk_ci;
 };
 #if !defined(__SIZEOF_POINTER__) || __SIZEOF_POINTER__ == 4 // runtime-only struct: 32-bit size check
 static_assert(sizeof(phys_collision_pair) == 20);
@@ -560,14 +560,14 @@ public:
     float m_max_restitution_vel;
     int m_flags;
     int m_point_pair_count;
-    phys_vec3 *m_list_b1_r_loc;
-    phys_vec3 *m_list_b2_r_loc;
-    contact_point_info::pulse_sum_cache_info *m_list_pulse_sum_cache_info;
-    contact_point_info *m_next_link;
-    const void *m_rb2_entity;
+    Ptr32<phys_vec3> m_list_b1_r_loc;
+    Ptr32<phys_vec3> m_list_b2_r_loc;
+    Ptr32<contact_point_info::pulse_sum_cache_info> m_list_pulse_sum_cache_info;
+    Ptr32<contact_point_info> m_next_link;
+    Ptr32<const void> m_rb2_entity;
     float m_translation_lambda;
-    phys_collision_pair *m_pcp;
-    struct rigid_body_constraint_contact *m_rbc_contact;
+    Ptr32<phys_collision_pair> m_pcp;
+    Ptr32<struct rigid_body_constraint_contact> m_rbc_contact;
     // padding byte
     // padding byte
     // padding byte

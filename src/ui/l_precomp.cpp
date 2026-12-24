@@ -1,3 +1,4 @@
+#include <universal/ptr32.h>
 #include "l_precomp.h"
 #include <qcommon/common.h>
 #include "l_memory.h"
@@ -5,7 +6,7 @@
 
 struct directive_s // sizeof=0x8
 {                                       // XREF: .rdata:directives/r
-    const char *name;                         // XREF: PC_ReadDirective(source_s *)+92/r
+    Ptr32<const char> name;                         // XREF: PC_ReadDirective(source_s *)+92/r
     int (__cdecl *func)(source_s *);    // XREF: PC_ReadDirective(source_s *)+141/r
 };
 

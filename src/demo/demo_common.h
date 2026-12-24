@@ -1,4 +1,5 @@
 #pragma once
+#include <universal/ptr32.h>
 #include <qcommon/msg_mp.h>
 #include <ddl/ddl_api.h>
 #include <DemonWare/bdCore/bdMemory/bdMemory.h>
@@ -377,9 +378,9 @@ struct demoKeyboardData // sizeof=0x14
 {                                                                             // XREF: demoMain/r
         int mode;                                                     // XREF: Demo_Keyboard_f(void)+6B/w
                                                                                 // Demo_Keyboard_f(void):loc_9BAE82/r ...
-        const char *title;                                    // XREF: Demo_Keyboard_f(void)+118/w
+        Ptr32<const char> title;                                    // XREF: Demo_Keyboard_f(void)+118/w
                                                                                 // Demo_Keyboard_f(void)+154/w ...
-        const char *defaultText;                        // XREF: Demo_Keyboard_f(void)+11D/w
+        Ptr32<const char> defaultText;                        // XREF: Demo_Keyboard_f(void)+11D/w
                                                                                 // Demo_Keyboard_f(void)+159/w ...
         int textSize;                                             // XREF: Demo_Keyboard_f(void)+127/w
                                                                                 // Demo_Keyboard_f(void)+163/w ...
@@ -853,12 +854,12 @@ struct dwFileShareReadFileTask // sizeof=0x878
         // padding byte
         // padding byte
         bdFileMetaData descriptor;
-        const char *menuDef;
-        void *buffer;
-        void *cacheBuffer;
+        Ptr32<const char> menuDef;
+        Ptr32<void> buffer;
+        Ptr32<void> cacheBuffer;
         unsigned int bufferSize;
         unsigned int bytesDownloaded;
-        bdDownloadInterceptor *downloadHandler;
+        Ptr32<bdDownloadInterceptor> downloadHandler;
         bool loadedFromCache;
         // padding byte
         // padding byte

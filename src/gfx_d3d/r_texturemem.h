@@ -1,4 +1,5 @@
 #pragma once
+#include <universal/ptr32.h>
 
 #include <ddraw.h>
 
@@ -7,8 +8,8 @@ struct __declspec(align(4)) DDraw // sizeof=0x14
 {                    
     HRESULT (__stdcall *pDirectDrawCreateEx)(_GUID *, void **, const _GUID *, IUnknown *);
     HRESULT (__stdcall *pDirectDrawEnumerateEx)(int (__stdcall *)(_GUID *, char *, char *, void *, HMONITOR__ *), void *, unsigned int);
-    HINSTANCE__ *hDDraw;                // XREF: `DDraw::Instance(void)'::`2'::`dynamic atexit destructor for 'ddraw''(void)+17/r
-    _GUID *lpGUID;
+    Ptr32<HINSTANCE__> hDDraw;                // XREF: `DDraw::Instance(void)'::`2'::`dynamic atexit destructor for 'ddraw''(void)+17/r
+    Ptr32<GUID> lpGUID;
     bool Initialized;
     // padding byte
     // padding byte

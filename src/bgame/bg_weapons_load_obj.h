@@ -1,4 +1,5 @@
 #pragma once
+#include <universal/ptr32.h>
 
 #include "bg_weapons.h"
 #include "bg_weapons_attachment.h"
@@ -18,12 +19,12 @@ struct WeaponFullDef // sizeof=0xC48
     WeaponVariantDef weapVariantDef;
     WeaponDef weapDef;                  // XREF: BG_WeaponUpdateField(char const *,char const *)+58/o
                                         // BG_WeaponUpdateField(char const *,char const *)+AC/o
-    XModel *gunXModel[16];
-    const char *szXAnims[66];
+    Ptr32<XModel> gunXModel[16];
+    Ptr32<const char> szXAnims[66];
     unsigned __int16 hideTags[32];
     unsigned __int16 notetrackSoundMapKeys[20];
     unsigned __int16 notetrackSoundMapValues[20];
-    XModel *worldModel[16];
+    Ptr32<XModel> worldModel[16];
     float parallelBounce[31];
     float perpendicularBounce[31];
     float locationDamageMultipliers[19];
@@ -53,9 +54,9 @@ struct WeaponComponentList // sizeof=0x138
 
 struct SurfaceTypeSoundList // sizeof=0x8
 {                                       // XREF: .data:SurfaceTypeSoundList * surfaceTypeSoundLists/r
-    char *surfaceSoundBase;             // XREF: BG_RegisterSurfaceTypeSounds+74/r
+    Ptr32<char> surfaceSoundBase;             // XREF: BG_RegisterSurfaceTypeSounds+74/r
                                         // BG_RegisterSurfaceTypeSounds+25E/w ...
-    char **soundAliasList;              // XREF: BG_RegisterSurfaceTypeSounds+8B/r
+    Ptr32<Ptr32<char>> soundAliasList;              // XREF: BG_RegisterSurfaceTypeSounds+8B/r
                                         // BG_RegisterSurfaceTypeSounds+2DC/w
 };
 

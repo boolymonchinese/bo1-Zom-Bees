@@ -1,4 +1,5 @@
 #pragma once
+#include <universal/ptr32.h>
 #include <universal/assertive.h>
 #include <cstring>
 
@@ -240,12 +241,12 @@ struct chull_t // sizeof=0x20
 {
     unsigned int key;
     int nverts;
-    phys_vec3 *verts;
+    Ptr32<phys_vec3> verts;
     int ninds;
-    unsigned __int16 *inds;
-    chull_t *next;
+    Ptr32<unsigned short> inds;
+    Ptr32<chull_t> next;
     int touched;
-    chull_t *next_list;
+    Ptr32<chull_t> next_list;
 };
 #if !defined(__SIZEOF_POINTER__) || __SIZEOF_POINTER__ == 4 // runtime-only struct: 32-bit size check
 static_assert(sizeof(chull_t) == 0x20);
@@ -765,10 +766,10 @@ struct phys_simple_allocator//<phys_heap_gjk_cache_system_avl_tree::phys_gjk_cac
 
 struct phys_memory_heap // sizeof=0x10
 {                                                                             // XREF: phys_contact_manifold_process/r
-        char *m_buffer_start;
-        char *m_buffer_end;
-        char *m_buffer_cur;
-        char *m_user_start;
+        Ptr32<char> m_buffer_start;
+        Ptr32<char> m_buffer_end;
+        Ptr32<char> m_buffer_cur;
+        Ptr32<char> m_user_start;
 
         //char *phys_memory_heap::fast_allocate(phys_memory_heap *this, int size, const char *error_msg);
         char *fast_allocate(int size, const char *error_msg);

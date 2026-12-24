@@ -147,7 +147,7 @@ struct PhysGlob // sizeof=0x480
 
     phys_free_list<PhysObjUserData> objects;
     phys_link_list1<PhysObjUserData> objects_by_world[3];
-    PhysObjUserData *userRigidBodies[16];
+    Ptr32<PhysObjUserData> userRigidBodies[16];
     int timeLastSnapshot;               // XREF: Phys_Init(void)+6/w
     int timeLastUpdate;                 // XREF: Phys_ObjCreateNitrousVehicle(float const * const,float const * const,float const * const,float const * const,PhysPreset const *,gjk_geom_list_t *)+2B6/r
 };

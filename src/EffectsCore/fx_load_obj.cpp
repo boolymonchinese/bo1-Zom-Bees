@@ -1,3 +1,4 @@
+#include <universal/ptr32.h>
 #include "fx_load_obj.h"
 #include <universal/com_memory.h>
 #include <gfx_d3d/r_model.h>
@@ -174,11 +175,11 @@ const FxEffectField s_effectFields[4] =
 struct// $5F2A149FFFCA11AA1F641100FCD058F6 // sizeof=0xA08
 {                                       // XREF: .data:fx_load/r
     int effectDefCount;
-    const FxEffectDef *effectDefs[512]; // XREF: FX_Register_LoadObj+48/w
+    Ptr32<const FxEffectDef> effectDefs[512]; // XREF: FX_Register_LoadObj+48/w
                                         // FX_Register_LoadObj+9B/r ...
     unsigned __int8 effectStatus[512];  // XREF: FX_Register_LoadObj+24/r
                                         // FX_Register_LoadObj+32/w ...
-    const FxEffectDef *defaultEffect;   // XREF: FX_LoadFailed+6/r
+    Ptr32<const FxEffectDef> defaultEffect;   // XREF: FX_LoadFailed+6/r
                                         // FX_LoadFailed+3C/r ...
 } fx_load;
 

@@ -17,7 +17,7 @@ struct SavedDObjModel // sizeof=0x2
 struct SavedDObj // sizeof=0x68
 {                                       // XREF: ?DObjArchive@@YAXPAUDObj@@@Z/r
     SavedDObjModel dobjModels[32];
-    struct XModel **models;                    // XREF: DObjArchive(DObj *)+43/w
+    Ptr32<Ptr32<struct XModel>> models;                    // XREF: DObjArchive(DObj *)+43/w
                                         // DObjUnarchive(DObj *)+8A/r ...
     unsigned int ignoreCollision;       // XREF: DObjArchive(DObj *)+33/w
                                         // DObjArchive(DObj *)+111/r ...
@@ -31,7 +31,7 @@ struct SavedDObj // sizeof=0x68
                                         // DObjUnarchive(DObj *)+D8/r
     // padding byte
     // padding byte
-    struct XAnimTree_s *tree;                  // XREF: DObjArchive(DObj *)+12/o
+    Ptr32<struct XAnimTree_s> tree;                  // XREF: DObjArchive(DObj *)+12/o
                                         // DObjUnarchive(DObj *)+10E/r
     unsigned int hidePartBits[5];       // XREF: DObjArchive(DObj *)+69/w
                                         // DObjArchive(DObj *)+72/w ...

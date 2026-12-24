@@ -1,3 +1,4 @@
+#include <universal/ptr32.h>
 #include "ui_shared.h"
 #include "ui_shared_obj.h"
 #include "ui_localvars.h"
@@ -89,7 +90,7 @@ int g_debugMode;
 
 struct commandDef_t // sizeof=0x8
 {                                       // XREF: .rdata:commandList/r
-    const char *name;                   // XREF: Item_RunScript+AC/r
+    Ptr32<const char> name;                   // XREF: Item_RunScript+AC/r
     void (__cdecl *handler)(int, UiContext *, itemDef_s *, const char **);
 };
 
@@ -10656,7 +10657,7 @@ void __cdecl Menu_PaintAll_AppendToVisibleList(char *stringBegin, unsigned int s
 
     if (!lastNewline)
     {
-        // No newline in string — treat start as line beginning
+        // No newline in string ï¿½ treat start as line beginning
         lastNewline = stringBegin - 1;
     }
 

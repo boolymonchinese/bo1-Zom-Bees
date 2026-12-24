@@ -1,3 +1,4 @@
+#include <universal/ptr32.h>
 #include "r_init.h"
 #include <win32/win_main.h>
 #include <qcommon/common.h>
@@ -1518,7 +1519,7 @@ unsigned int __cdecl R_ChooseAdapter()
 struct GfxEnumMonitors // sizeof=0x8
 {                                       // XREF: R_ChooseMonitor/r
     int monitorIndex;                   // XREF: R_ChooseMonitor+23/w
-    HMONITOR__ *foundMonitor;           // XREF: R_ChooseMonitor+26/w
+    Ptr32<HMONITOR__> foundMonitor;           // XREF: R_ChooseMonitor+26/w
 };
 
 HMONITOR__ *__cdecl R_ChooseMonitor()

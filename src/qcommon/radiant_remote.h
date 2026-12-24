@@ -1,4 +1,5 @@
 #pragma once
+#include <universal/ptr32.h>
 #include "common.h"
 
 /* 596 */
@@ -41,7 +42,7 @@ struct RadiantCommandProcessor // sizeof=0x10
     void (__cdecl *processorFunc)(const RadiantCommand *, SpawnVar *);
     void (__cdecl *clearSelectionFunc)();
     bool (__cdecl *conditionFunc)(const SpawnVar *);
-    const char *classname;
+    Ptr32<const char> classname;
 };
 
 char *__cdecl GetPairValue(const SpawnVar *spawnVar, const char *key);

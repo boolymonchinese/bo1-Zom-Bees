@@ -1,4 +1,5 @@
 #pragma once
+#include <universal/ptr32.h>
 
 #include <gfx_d3d/r_material.h>
 #include <gfx_d3d/r_bsp.h>
@@ -31,8 +32,8 @@ struct __declspec(align(4)) CompositeJob // sizeof=0x19C
                                         // CL_CompositeIsComplete(int)+57/r ...
     int layerCount;
     CompositeEmblemLayer layers[12];
-    GfxImage *renderImage;              // XREF: CL_CompositeEmblemCallback(GfxImage *)+94/w
-    GfxImage *resultImage;              // XREF: CL_CompositePopImage(int)+90/r
+    Ptr32<GfxImage> renderImage;              // XREF: CL_CompositeEmblemCallback(GfxImage *)+94/w
+    Ptr32<GfxImage> resultImage;              // XREF: CL_CompositePopImage(int)+90/r
     bool cancel;                        // XREF: CL_CompositePushCancel(int)+6B/w
     // padding byte
     // padding byte

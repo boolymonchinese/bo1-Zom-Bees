@@ -22,6 +22,7 @@ Needs: pip install libclang
 import argparse
 import collections
 import json
+import multiprocessing
 import os
 import re
 import shlex
@@ -120,28 +121,11 @@ def array_dims(t):
     return dims, t
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--resource-dir", default="/usr/lib/llvm-18/lib/clang/18",
-                    help="clang resource dir (clang -print-resource-dir) matching the flags")
-    ap.add_argument("--flags-file", required=True, help="file with the clang flags to use (one line)")
-    ap.add_argument("--tu", default="src/database/db_load.cpp", help="translation unit that sees the asset headers")
-    ap.add_argument("--apply", action="store_true")
-    ap.add_argument("--roots", default=",".join(ROOT_NAMES), help="comma-separated struct names to start from")
-    ap.add_argument("--report", default="ptr32-report.json")
-    ap.add_argument("--libclang", default="")
-    args = ap.parse_args()
-
-    if args.libclang:
-        ci.Config.set_library_file(args.libclang)
-
-    flags = shlex.split(open(args.flags_file).read())
-    flags = [f for f in flags if f not in ("-fsyntax-only", "-w", "-ferror-limit=0")]
-    flags += ["-resource-dir=" + args.resource_dir, "-ferror-limit=0", "-w"]
+def collect_unit(job):
+    """Pointer members to rewrite, as seen by one translation unit."""
+    unit, flags, roots = job
     index = ci.Index.create()
-    tu = index.parse(os.path.join(REPO, args.tu), args=flags, options=ci.TranslationUnit.PARSE_SKIP_FUNCTION_BODIES)
-    nerr = sum(1 for d in tu.diagnostics if d.severity >= ci.Diagnostic.Error)
-    print("parsed %s (%d diagnostics >= error; incomplete types are tolerated)" % (args.tu, nerr))
+    tu = index.parse(os.path.join(REPO, unit), args=flags, options=ci.TranslationUnit.PARSE_SKIP_FUNCTION_BODIES)
 
     # Index every record definition by canonical USR.
     records = {}
@@ -166,10 +150,7 @@ def main():
         if c.spelling:
             by_name.setdefault(c.spelling, c)
 
-    roots = [n for n in args.roots.split(",") if n]
     missing_roots = [n for n in roots if n not in by_name]
-    if missing_roots:
-        print("warning: root types not visible in this TU: %s" % missing_roots)
 
     # Closure over members.
     in_set = collections.OrderedDict()
@@ -190,7 +171,7 @@ def main():
                 if is_engine_file(loc):
                     work.append(rec)
 
-    edits = collections.defaultdict(list)  # path -> [(start, end, newtext)]
+    edits = []  # (path, start, end, newtext)
     skipped = []
     converted = []
     d3d = []
@@ -220,12 +201,70 @@ def main():
             if "," in text.replace("<", "").split("[")[0] and text.count(",") and "(" not in text:
                 skipped.append({"record": r.spelling, "field": f.spelling, "why": "multiple declarators", "file": rel(floc), "line": f.location.line})
                 continue
+            # Error recovery turns an unknown type into int: never write that back.
+            if "<int>" in spelled and not re.search(r"\b(int|__int32|_DWORD|DWORD|LONG|BOOL|_BOOL4|__int64|unsigned|signed)\b", text):
+                skipped.append({"record": r.spelling, "field": f.spelling, "why": "unresolved type", "file": rel(floc), "line": f.location.line})
+                continue
             new = "%s %s%s" % (spelled, f.spelling, "".join("[%d]" % d for d in dims))
-            edits[ext.start.file.name].append((ext.start.offset, ext.end.offset, new, text))
+            edits.append((ext.start.file.name, ext.start.offset, ext.end.offset, new))
             (d3d if handle else converted).append({"record": r.spelling, "field": f.spelling, "old": text, "new": new,
                                                     "file": rel(floc), "line": f.location.line})
 
     structs = sorted(set(c.spelling for c in in_set.values() if is_engine_file(c.location.file.name if c.location.file else "")))
+    names = set(c.spelling for c in in_set.values() if is_engine_file(c.location.file.name if c.location.file else ""))
+    missing = [n for n in roots if n not in by_name]
+    return {"edits": edits, "converted": converted, "d3d": d3d, "skipped": skipped, "structs": names, "missing": missing}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--resource-dir", default="/usr/lib/llvm-18/lib/clang/18",
+                    help="clang resource dir (clang -print-resource-dir) matching the flags")
+    ap.add_argument("--flags-file", required=True, help="file with the clang flags to use (one line)")
+    ap.add_argument("--tu", default="src/database/db_load.cpp", help="translation unit that sees the asset headers")
+    ap.add_argument("--all-units", action="store_true", help="collect from every engine .cpp, not just --tu")
+    ap.add_argument("--jobs", type=int, default=2)
+    ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--roots", default=",".join(ROOT_NAMES), help="comma-separated struct names to start from")
+    ap.add_argument("--report", default="ptr32-report.json")
+    ap.add_argument("--libclang", default="")
+    args = ap.parse_args()
+
+    if args.libclang:
+        ci.Config.set_library_file(args.libclang)
+
+    flags = shlex.split(open(args.flags_file).read())
+    flags = [f for f in flags if f not in ("-fsyntax-only", "-w", "-ferror-limit=0")]
+    flags += ["-resource-dir=" + args.resource_dir, "-ferror-limit=0", "-w"]
+    roots = [n for n in args.roots.split(",") if n]
+    if args.all_units:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from engine_probe import read_units
+        units = [u for u in read_units() if u.endswith(".cpp") and not u.startswith(
+            ("src/libs/", "src/jpeg", "src/zlib", "src/groupvoice", "src/tracy"))]
+        with multiprocessing.Pool(args.jobs) as pool:
+            parts = list(pool.imap_unordered(collect_unit, [(u, flags, roots) for u in units]))
+    else:
+        parts = [collect_unit((args.tu, flags, roots))]
+
+    # Merge: the same declaration is seen by many units; take the spelling most of them agree on.
+    votes = collections.defaultdict(collections.Counter)
+    for part in parts:
+        for path, a, b, new in part["edits"]:
+            votes[(os.path.abspath(path), a, b)][new] += 1
+    edits = collections.defaultdict(list)
+    for (path, a, b), counter in votes.items():
+        edits[path].append((a, b, counter.most_common(1)[0][0]))
+
+    def unique(key):
+        return list({(x["record"], x["field"], x["file"], x["line"]): x for p in parts for x in p[key]}.values())
+
+    converted, d3d, skipped = unique("converted"), unique("d3d"), unique("skipped")
+    structs = sorted(set().union(*(p["structs"] for p in parts)))
+    never_seen = sorted(set(roots).intersection(*(set(p["missing"]) for p in parts)))
+    if never_seen:
+        print("warning: root types not visible anywhere: %s" % never_seen)
+
     rep = {
         "structs_in_closure": len(structs),
         "pointer_fields_converted": len(converted),
@@ -245,7 +284,7 @@ def main():
     if args.apply:
         for path, lst in edits.items():
             src = open(path, "rb").read()
-            lst = sorted(set((a, b, n) for a, b, n, _ in lst), reverse=True)
+            lst = sorted(lst, reverse=True)
             for a, b, n in lst:
                 src = src[:a] + n.encode() + src[b:]
             text = src.decode("utf-8", "replace")

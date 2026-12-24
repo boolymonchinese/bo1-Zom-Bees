@@ -1,3 +1,4 @@
+#include <universal/ptr32.h>
 #include <game_sp/g_sp_client.h>
 #include <cgame/cg_sp_nettrace.h>
 #include "sv_client_mp.h"
@@ -47,7 +48,7 @@
 
 struct ucmd_t // sizeof=0xC
 {                                       // XREF: .data:ucmds/r
-    const char *name;
+    Ptr32<const char> name;
     void (__cdecl *func)(client_t *);
     int allowFromOldServer;
 };

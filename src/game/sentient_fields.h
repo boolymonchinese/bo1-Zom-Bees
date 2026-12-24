@@ -1,4 +1,5 @@
 #pragma once
+#include <universal/ptr32.h>
 #include "enthandle.h"
 
 enum fieldtype_t : __int32
@@ -36,7 +37,7 @@ enum fieldtype_t : __int32
 
 struct sentient_fields_s // sizeof=0x18
 {                                       // XREF: .rdata:fields_2/r
-    const char *name;
+    Ptr32<const char> name;
     int ofs;
     int size[1];
     fieldtype_t type;

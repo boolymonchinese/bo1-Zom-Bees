@@ -1,10 +1,11 @@
 #pragma once
+#include <universal/ptr32.h>
 #include <game_mp/g_main_mp.h>
 
 struct client_fields_s // sizeof=0x1C
 {                                       // XREF: .rdata:fields/r
                                         // client_fields_t/r
-    const char *name;
+    Ptr32<const char> name;
     int ofs;
     int size[1];
     fieldtype_t type;

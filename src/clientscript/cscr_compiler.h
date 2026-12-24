@@ -1,4 +1,5 @@
 #pragma once
+#include <universal/ptr32.h>
 #include "cscr_main.h"
 #include "cscr_debugger.h"
 #include "cscr_variable.h"
@@ -28,9 +29,9 @@ struct scrCompilePub_t // sizeof=0x21038
     unsigned __int16 canonicalStrings[65536];
                                         // XREF: Scr_ArchiveCanonicalStrings(scriptInstance_t)+35/r
                                         // Scr_ArchiveCanonicalStrings(scriptInstance_t)+155/r ...
-    const char *in_ptr;                 // XREF: Scr_CompileTextInternal+A2/w
+    Ptr32<const char> in_ptr;                 // XREF: Scr_CompileTextInternal+A2/w
                                         // Scr_ScanFile(scriptInstance_t,char *,int)+2D/r ...
-    const char *parseBuf;               // XREF: Scr_CompileTextInternal+B8/w
+    Ptr32<const char> parseBuf;               // XREF: Scr_CompileTextInternal+B8/w
                                         // Scr_ScanFile(scriptInstance_t,char *,int)+A7/r ...
     bool script_loading;                // XREF: EmitVariableExpression+D0/r
                                         // EmitObject+F/r ...
@@ -40,7 +41,7 @@ struct scrCompilePub_t // sizeof=0x21038
     // padding byte
     int developer_statement;            // XREF: Scr_GetBuiltin(scriptInstance_t,sval_u)+4B/r
                                         // ScriptCompile(scriptInstance_t,sval_u,uint,uint,uint,PrecacheEntry *,int)+59/w ...
-    unsigned __int8 *opcodePos;         // XREF: EmitPreAssignmentPos+33/r
+    Ptr32<unsigned char> opcodePos;         // XREF: EmitPreAssignmentPos+33/r
                                         // EmitOpcode+1E3/r ...
     unsigned int programLen;            // XREF: ScriptCompile(scriptInstance_t,sval_u,uint,uint,uint,PrecacheEntry *,int)+11C/w
                                         // Scr_FindBreakpointInfo+4E/r ...
@@ -53,23 +54,23 @@ struct scrCompilePub_t // sizeof=0x21038
 struct CaseStatementInfo // sizeof=0x10
 {
     unsigned int name;
-    const char *codePos;
+    Ptr32<const char> codePos;
     unsigned int sourcePos;
-    CaseStatementInfo *next;
+    Ptr32<CaseStatementInfo> next;
 };
 
 struct BreakStatementInfo // sizeof=0xC
 {
-    const char *codePos;
-    const char *nextCodePos;
-    BreakStatementInfo *next;
+    Ptr32<const char> codePos;
+    Ptr32<const char> nextCodePos;
+    Ptr32<BreakStatementInfo> next;
 };
 
 struct ContinueStatementInfo // sizeof=0xC
 {
-    const char *codePos;
-    const char *nextCodePos;
-    ContinueStatementInfo *next;
+    Ptr32<const char> codePos;
+    Ptr32<const char> nextCodePos;
+    Ptr32<ContinueStatementInfo> next;
 };
 
 struct scrCompileGlob_t

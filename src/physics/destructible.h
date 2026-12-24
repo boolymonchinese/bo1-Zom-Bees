@@ -139,8 +139,8 @@ struct destructible_event_t // sizeof=0x34
         //destructible_event_t::<unnamed_tag>::<unnamed_type_ed> ed;
         struct //destructible_event_t::<unnamed_tag>::<unnamed_type_ed> // sizeof=0x30
         {                                       // XREF: $A8A2FEC27949F333955875D6EDC89019/r
-            centity_s *self;
-            const centity_s *attacker;
+            Ptr32<centity_s> self;
+            Ptr32<const centity_s> attacker;
             float dir[3];
             float point[3];
             int damage;
@@ -152,7 +152,7 @@ struct destructible_event_t // sizeof=0x34
         //destructible_event_t::<unnamed_tag>::<unnamed_type_erd> erd;
         struct //destructible_event_t::<unnamed_tag>::<unnamed_type_erd> // sizeof=0x20
         {                                       // XREF: $A8A2FEC27949F333955875D6EDC89019/r
-            centity_s *self;
+            Ptr32<centity_s> self;
             float point[3];
             float damgeInner;
             float damgeOuter;
@@ -165,7 +165,7 @@ struct destructible_event_t // sizeof=0x34
         {                                       // XREF: $A8A2FEC27949F333955875D6EDC89019/r
             int localClientNum;
             int event;
-            const entityState_s *es;
+            Ptr32<const entityState_s> es;
         } ehe;
     };
 };

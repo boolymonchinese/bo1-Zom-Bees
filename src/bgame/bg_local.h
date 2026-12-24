@@ -744,7 +744,7 @@ struct lerpFrame_t // sizeof=0x34
         float pitchAngle;
         int pitching;
         int animationNumber;
-        struct animation_s *animation;
+        Ptr32<struct animation_s> animation;
         int animationTime;
         float oldFramePos[3];
         float oldFrameYaw;
@@ -773,8 +773,8 @@ struct __declspec(align(4)) clientInfo_t // sizeof=0x5C8
         unsigned __int64 xuid;
         char clanAbbrev[8];
         score_s score;
-        Material *hStatusIcon;
-        Material *hRankIcon;
+        Ptr32<Material> hStatusIcon;
+        Ptr32<Material> hRankIcon;
         int location;
         int health;
         char model[64];
@@ -793,7 +793,7 @@ struct __declspec(align(4)) clientInfo_t // sizeof=0x5C8
         __int64 moveType;
         __int64 eventType;
         unsigned int clientConditions[23];
-        XAnimTree_s *pXAnimTree;                        // XREF: G_FreeAnimTreeInstances+2D/r
+        Ptr32<XAnimTree_s> pXAnimTree;                        // XREF: G_FreeAnimTreeInstances+2D/r
                                                                                 // G_FreeAnimTreeInstances+43/r ...
         unsigned int iDObjWeapon;
         unsigned __int8 weaponModel;
@@ -877,7 +877,7 @@ struct actorInfo_t // sizeof=0x54
         int entityNum;
         animInfo_t animInfo;
         int dobjDirty;
-        XAnimTree_s *pXAnimTree;
+        Ptr32<XAnimTree_s> pXAnimTree;
 };
 
 struct pml_t // sizeof=0x8C
@@ -911,7 +911,7 @@ struct bgsAnim_s;
 struct bgs_t // sizeof=0xBF00
 {                                       // XREF: .data:bgs_t level_bgs/r
                                         // cg_s/r ...
-    bgsAnim_s *animData;                // XREF: G_PlayerVehiclePositionAndBlend(gentity_s *,gentity_s *)+4F2/r
+    Ptr32<bgsAnim_s> animData;                // XREF: G_PlayerVehiclePositionAndBlend(gentity_s *,gentity_s *)+4F2/r
                                         // G_InitGame(int,int,int,int,int)+127/w ...
     int time;                           // XREF: G_RunFrame(int)+5A/w
     int latestSnapshotTime;             // XREF: G_RunFrame(int)+66/w

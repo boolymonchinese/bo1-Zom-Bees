@@ -1,11 +1,12 @@
 #pragma once
+#include <universal/ptr32.h>
 #include <xanim/dobj.h>
 #include "ragdoll.h"
 
 struct RagdollSortStruct // sizeof=0x8
 {                                       // XREF: ?Ragdoll_ExplosionEvent@@YAXH_NQBMMM1M@Z/r
     float distSq;                       // XREF: Ragdoll_ExplosionEvent(int,bool,float const * const,float,float,float const * const,float)+1DB/w
-    RagdollBody *body;                  // XREF: Ragdoll_ExplosionEvent(int,bool,float const * const,float,float,float const * const,float)+1EE/w
+    Ptr32<RagdollBody> body;                  // XREF: Ragdoll_ExplosionEvent(int,bool,float const * const,float,float,float const * const,float)+1EE/w
 };
 
 struct StateEnt // sizeof=0xC

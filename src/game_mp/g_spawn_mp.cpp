@@ -1,3 +1,4 @@
+#include <universal/ptr32.h>
 #include "g_spawn_mp.h"
 #include <game/g_load_utils.h>
 #include <clientscript/cscr_vm.h>
@@ -27,7 +28,7 @@
 
 struct ent_field_t // sizeof=0x14
 {                                       // XREF: .rdata:fields_1/r
-    const char *name;
+    Ptr32<const char> name;
     int ofs;
     int size[1];
     fieldtype_t type;

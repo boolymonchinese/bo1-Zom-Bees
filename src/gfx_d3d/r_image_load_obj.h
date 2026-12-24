@@ -1,9 +1,10 @@
 #pragma once
+#include <universal/ptr32.h>
 #include "r_material.h"
 
 struct BuiltinImageConstructorTable // sizeof=0x8
 {                                       // XREF: .rdata:constructorTable/r
-    const char *name;                   // XREF: Image_LoadBuiltin+2B/r
+    Ptr32<const char> name;                   // XREF: Image_LoadBuiltin+2B/r
     void (__cdecl *LoadCallback)(GfxImage *);
 };
 

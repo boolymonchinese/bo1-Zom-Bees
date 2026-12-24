@@ -1,12 +1,13 @@
 #pragma once
+#include <universal/ptr32.h>
 
 #include <Windows.h>
 #include <dsound.h>
 
 struct __declspec(align(4)) dsound_sample_t // sizeof=0x48
 {                                       // XREF: .data:s_recordingSamples/r
-    IDirectSoundCaptureBuffer *DSCB;
-    IDirectSoundBuffer *DSB;
+    Handle32<IDirectSoundCaptureBuffer> DSCB;
+    Handle32<IDirectSoundBuffer> DSB;
     unsigned int dwBufferSize;
     unsigned int dwCaptureOffset;
     unsigned int currentOffset;

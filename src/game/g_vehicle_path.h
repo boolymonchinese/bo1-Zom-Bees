@@ -88,7 +88,7 @@ struct vehicle_pathpos_t // sizeof=0xDC
 
 struct __declspec(align(4)) vn_field_t // sizeof=0x14
 {                                       // XREF: .data:vn_fields/r
-    const char *name;
+    Ptr32<const char> name;
     int ofs;
     int size[1];
     fieldtype_t type;

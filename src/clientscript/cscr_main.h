@@ -1,4 +1,5 @@
 #pragma once
+#include <universal/ptr32.h>
 
 #undef GetObject
 
@@ -19,7 +20,7 @@ struct ScriptFunctions // sizeof=0xC
                                                                                 // CGScr_LoadClientScriptsAndAnims(void)+43/w ...
         int count;                                                    // XREF: CGScr_LoadClientScriptsAndAnims(void)+10/w
                                                                                 // CGScr_LoadClientScriptsAndAnims(void)+40/r ...
-        int *address;                                             // XREF: CGScr_LoadClientScriptsAndAnims(void)+1D/w
+        Ptr32<int> address;                                             // XREF: CGScr_LoadClientScriptsAndAnims(void)+1D/w
                                                                                 // CGScr_LoadScriptsAndAnims+1D/w
 };
 
@@ -125,7 +126,7 @@ struct ParseValue;
 struct ExpressionOperatorData // sizeof=0x14
 {                                       // XREF: .rdata:g_ExprOperatorList/r
     int iArity;
-    const char *strValue;               // XREF: DetermineParseType+76/r
+    Ptr32<const char> strValue;               // XREF: DetermineParseType+76/r
     // ConvertParseTypeToStr+10/r
     bool isFunction;                    // XREF: ParseBottomRankExpr+B5/r
     // padding byte

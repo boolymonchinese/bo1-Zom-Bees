@@ -1,4 +1,5 @@
 #pragma once
+#include <universal/ptr32.h>
 #include <tl/tl_system.h>
 
 #include <Windows.h>
@@ -22,7 +23,7 @@ struct tlAtomicMutex // sizeof=0x10
 {                                       // XREF: .data:tlAtomicMutex g_prolog_task_mutex/r
     volatile LONG64 ThreadId;          // XREF: jqInit(void)+58/w
     int LockCount;                      // XREF: jqInit(void)+64/w
-    tlAtomicMutex *ThisPtr;             // XREF: jqInit(void)+4E/w
+    Ptr32<tlAtomicMutex> ThisPtr;             // XREF: jqInit(void)+4E/w
 
     tlAtomicMutex()
     {

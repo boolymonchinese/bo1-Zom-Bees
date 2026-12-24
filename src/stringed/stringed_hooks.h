@@ -134,8 +134,8 @@ public:
 
 struct languageInfo_t // sizeof=0xC
 {                                       // XREF: .data:g_languages/r
-    const char *pszName;                // XREF: SEH_UpdateCurrentLanguage+62/r
-    const char *pszNameAbbr;            // XREF: SEH_GetLanguageNameAbbr(int):loc_72500F/r
+    Ptr32<const char> pszName;                // XREF: SEH_UpdateCurrentLanguage+62/r
+    Ptr32<const char> pszNameAbbr;            // XREF: SEH_GetLanguageNameAbbr(int):loc_72500F/r
     int bPresent;                       // XREF: SEH_UpdateLanguageInfo(void)+77/w
 };
 

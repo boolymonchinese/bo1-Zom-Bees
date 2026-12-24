@@ -1,12 +1,13 @@
 #pragma once
+#include <universal/ptr32.h>
 
 #include <list>
 #include "glass_client.h"
 
 struct SmallAllocator // sizeof=0x18
 {                                       // XREF: GlassRenderer/r
-    void *memory;
-    void *freeHead;
+    Ptr32<void> memory;
+    Ptr32<void> freeHead;
     unsigned int blockSize;
     unsigned int numBlocks;
     unsigned int numUsed;
@@ -115,19 +116,19 @@ struct Allocator // sizeof=0x14
 {                                       // XREF: GlassRenderer/r
     struct Memory // sizeof=0x14
     {
-        Allocator::Memory *next;
-        Allocator::Memory *prev;
-        void *userData;
-        Allocator::Memory *nextFree;
-        Allocator::Memory *prevFree;
+        Ptr32<Allocator::Memory> next;
+        Ptr32<Allocator::Memory> prev;
+        Ptr32<void> userData;
+        Ptr32<Allocator::Memory> nextFree;
+        Ptr32<Allocator::Memory> prevFree;
 
         void __thiscall Init();
         char __thiscall MakeFree();
     };
-    void *buffer;
-    Allocator::Memory *head;
-    Allocator::Memory *tail;
-    Allocator::Memory *freeHead;
+    Ptr32<void> buffer;
+    Ptr32<Allocator::Memory> head;
+    Ptr32<Allocator::Memory> tail;
+    Ptr32<Allocator::Memory> freeHead;
     int maxUsed;
 
 

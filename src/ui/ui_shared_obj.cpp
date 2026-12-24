@@ -1,3 +1,4 @@
+#include <universal/ptr32.h>
 #include "ui_shared_obj.h"
 #include <universal/com_files.h>
 #include <universal/q_parse.h>
@@ -336,11 +337,11 @@ struct// $CD64A558AFC89A5F4974E935559855BB // sizeof=0x141C
                                         // Asset_Parse+13E/o ...
     MenuList menuList;                  // XREF: UI_LoadMenu_LoadObj+17/w
                                         // UI_LoadMenu_LoadObj:loc_77E012/o ...
-    itemDef_s *items[512];              // XREF: Menu_Init+7C/o
+    Ptr32<itemDef_s> items[512];              // XREF: Menu_Init+7C/o
                                         // Menu_PostParse+5A/o
-    animParamsDef_t *animStates[256];   // XREF: Item_Init+72/o
+    Ptr32<animParamsDef_t> animStates[256];   // XREF: Item_Init+72/o
                                         // Item_PostParse+6B/o ...
-    menuDef_t *menus[512];              // XREF: UI_LoadMenu_LoadObj+17/o
+    Ptr32<menuDef_t> menus[512];              // XREF: UI_LoadMenu_LoadObj+17/o
                                         // UI_LoadMenus_LoadObj+1A/o
 } g_load_0;
 

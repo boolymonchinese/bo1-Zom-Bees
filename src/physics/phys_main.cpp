@@ -1,3 +1,4 @@
+#include <universal/ptr32.h>
 #include "phys_main.h"
 #include "phys_effects.h"
 #include <tl/tl_system.h>
@@ -122,7 +123,7 @@ const dvar_t *phys_fluid;
 
 struct smodel_debug_info_t // sizeof=0x8
 {                                       // XREF: .data:smodel_debug_info_t * smodel_debug_infos/r
-    cStaticModel_s *smodel;             // XREF: draw_static_models_bounds(void)+DE/w
+    Ptr32<cStaticModel_s> smodel;             // XREF: draw_static_models_bounds(void)+DE/w
     float dist2;                        // XREF: draw_static_models_bounds(void)+ED/w
 };
 
