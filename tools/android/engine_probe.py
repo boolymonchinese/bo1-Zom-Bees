@@ -96,7 +96,9 @@ def compile_flags(args, is_c):
                 "-I" + os.path.join(d, "dxvk", "include", "native", "windows"),
                 "-I" + os.path.join(d, "dhdr" if os.path.isdir(os.path.join(d, "dhdr")) else "dxhdr"),
                 "-I" + os.path.join(d, "sse2neon"),
-                "-Wno-c++11-narrowing", "-fpermissive", "-fsigned-char"]
+                "-Wno-c++11-narrowing", "-fpermissive", "-fsigned-char",
+                # x86 `volatile` loads/stores have acquire/release ordering; the engine relies on it (ARM64 does not).
+                "-fms-volatile"]
         if not is_c:
             cmd += ["-include", os.path.join(REPO, "android", "compat", "bo1_prelude.h")]
     elif args.stubs:

@@ -4022,7 +4022,7 @@ static volatile unsigned char s_svPcCat[SVPROF_SAMPLE_SLOTS];
 static void G_ModSvProfSamplePc(int cat)
 {
     static HANDLE thread;
-    static unsigned long threadId;
+    static bo1_ulong threadId;
     if (threadId != g_svProfThread)
     {
         if (thread)
@@ -4277,7 +4277,7 @@ void G_ModSvProfEnd(long long frameQpcTicks)
     for (int c = 0; c < SVPROF_COUNT; ++c)
         len += _snprintf(cats + len, sizeof(cats) - len, "\"%s\":%.2f,", s_svProfNames[c], (double)winTicks[c] * msPerTick / frames);
     Com_Printf(15, "BO1_SVPROF {\"level_time\":%d,\"wall_ms\":%.0f,\"frames\":%d,\"actors\":%d,\"ms_mean\":%.2f,\"ms_p50\":%.2f,"
-        "\"ms_p99\":%.2f,\"ms_max\":%.2f,%s\"path_n\":%.1f,\"trace_n\":%.0f,\"va_mb\":%d,\"rw_consts\":%ld,\"rw_skin\":%ld,\"rw_gfxents\":%ld,\"ge_peak\":%ld,\"ge_over256\":%ld,\"snap_ents\":%d,\"snap_bytes\":%d,\"pcore_pct\":%d}\n",
+        "\"ms_p99\":%.2f,\"ms_max\":%.2f,%s\"path_n\":%.1f,\"trace_n\":%.0f,\"va_mb\":%d,\"rw_consts\":%d,\"rw_skin\":%d,\"rw_gfxents\":%d,\"ge_peak\":%d,\"ge_over256\":%d,\"snap_ents\":%d,\"snap_bytes\":%d,\"pcore_pct\":%d}\n",
         level.time, winMs, frames, actors, sumMs / frames, frameMs[n / 2], frameMs[(n * 99) / 100 < n ? (n * 99) / 100 : n - 1],
         frameMs[n - 1], cats, (double)winCalls[SVPROF_PATH] / frames, (double)winCalls[SVPROF_TRACE] / frames,
         (int)((mem.ullTotalVirtual - mem.ullAvailVirtual) >> 20), g_modRendWarn[0], g_modRendWarn[1], g_modRendWarn[2],

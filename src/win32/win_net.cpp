@@ -78,7 +78,7 @@ unsigned int __cdecl NET_IPSocket(const char *net_interface, int port)
         }
         return 0;
     }
-    else if (ioctlsocket(newsocket, 0x8004667E, (unsigned long *)&_true) == -1)
+    else if (ioctlsocket(newsocket, 0x8004667E, (bo1_ulong *)&_true) == -1)
     {
         v4 = NET_ErrorString();
         Com_PrintWarning(16, "WARNING: UDP_OpenSocket: ioctl FIONBIO: %s\n", v4);
@@ -1027,7 +1027,7 @@ unsigned int __cdecl NET_TCPIPSocket(char *net_interface, int port, int type)
         if ( net_interface && *net_interface && I_stricmp(net_interface, "localhost") )
             Sys_StringToSockaddr(net_interface, (sockaddr *)&address);
         else
-            address.sin_addr.S_un.S_addr = 0;
+            address.sin_addr.s_addr = 0;
         if ( port == -1 )
             address.sin_port = 0;
         else

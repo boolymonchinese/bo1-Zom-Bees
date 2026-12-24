@@ -24,7 +24,7 @@ struct bdHashTiger192
 
         if (tiger_process(&md,
             static_cast<const unsigned char *>(data),
-            static_cast<unsigned long>(length)) != 0)
+            static_cast<bo1_ulong>(length)) != 0)
             return false;
 
         if (tiger_done(&md, out) != 0)

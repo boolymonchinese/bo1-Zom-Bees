@@ -50,6 +50,8 @@ public:
     // pread semantics. Returns bytes read (0 at EOF) or a negative value on error.
     int64_t read(int handle, void* buf, size_t count, int64_t offset);
     int64_t handleSize(int handle) const;
+    // A second descriptor for an open handle; the caller closes it. -1 if the handle is unknown.
+    int duplicateDescriptor(int handle) const;
     void close(int handle);
     size_t openHandleCount() const;
 

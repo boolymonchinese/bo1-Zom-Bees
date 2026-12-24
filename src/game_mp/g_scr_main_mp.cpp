@@ -1097,7 +1097,7 @@ int __cdecl Scr_GetArrayValues_Vector(
     script_array_size = GetArraySize(SCRIPTINSTANCE_SERVER, parent_id);
     if ( script_array_size > vector_array_size )
     {
-        v6 = va("contents of vector array are too large (must be <= %ld) (%s)", vector_array_size, array_type_description);
+        v6 = va("contents of vector array are too large (must be <= %d) (%s)", vector_array_size, array_type_description);
         Scr_ParamError(parameter_index, v6, SCRIPTINSTANCE_SERVER);
     }
     else

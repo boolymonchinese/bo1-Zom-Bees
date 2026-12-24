@@ -757,8 +757,8 @@ std::vector<double> s_fpIntervals;
 long long s_fpReportStart;
 unsigned int s_fpOver16, s_fpOver33, s_fpOverHitch, s_fpHitchLines;
 double s_fpTscPerMs;
-volatile long s_fpSvFrames, s_fpSvMaxUs, s_fpSvOver25; // server thread writes, main thread reads and clears
-long s_fpFirst[BO1_FIRST_KINDS], s_fpFirstPrev[BO1_FIRST_KINDS], s_fpFirstWindow[BO1_FIRST_KINDS]; // first-use counts
+volatile bo1_long s_fpSvFrames, s_fpSvMaxUs, s_fpSvOver25; // server thread writes, main thread reads and clears
+bo1_long s_fpFirst[BO1_FIRST_KINDS], s_fpFirstPrev[BO1_FIRST_KINDS], s_fpFirstWindow[BO1_FIRST_KINDS]; // first-use counts
 char s_fpFirstNames[512], s_fpFirstNamesPrev[512];
 int s_fpFirstDropped, s_fpFirstDroppedPrev;
 
@@ -780,20 +780,20 @@ void FramePerfFirstUse()
 // time is known. A frame with a long swap interval, Present or GPU time gets a BO1_RENDERFRAME line with the two
 // frames before it; every frame feeds the 5 s window totals of BO1_FRAMEPERF.
 std::string FramePerfJsonText(const char *s);
-long s_fpRenderNext = 1;
+bo1_long s_fpRenderNext = 1;
 std::vector<double> s_fpGpuMs;
 double s_fpPresentMax, s_fpGpuMax;
-long s_fpRcWindow[BO1_RC_KINDS];
+bo1_long s_fpRcWindow[BO1_RC_KINDS];
 unsigned int s_fpAvailMin = 0xFFFFFFFF, s_fpAvailMax;
 unsigned int s_fpRenderLines;
 
-std::string FramePerfRenderBrief(long f)
+std::string FramePerfRenderBrief(bo1_long f)
 {
     const BO1RenderFrame &e = g_bo1RenderRing[f % BO1_RENDER_RING];
     char item[160];
     if (f <= 0 || e.frame != f)
         return "null";
-    sprintf_s(item, "[%.1f,%.1f,%.1f,%.1f,%ld,%ld,%ld,%ld,%ld,%ld,%ld,%ld]", e.swapMs, e.presentMs, e.gpuMs, e.gpuEndDeltaMs,
+    sprintf_s(item, "[%.1f,%.1f,%.1f,%.1f,%d,%d,%d,%d,%d,%d,%d,%d]", e.swapMs, e.presentMs, e.gpuMs, e.gpuEndDeltaMs,
         e.counts[BO1_RC_TEX_CREATE], e.counts[BO1_RC_TEX_UPLOAD_KB], e.counts[BO1_RC_TEX_RELEASE],
         e.counts[BO1_RC_STREAM_DONE], e.counts[BO1_RC_BUF_CREATE], e.counts[BO1_RC_BUF_LOCK], e.first[BO1_FIRST_PS],
         e.first[BO1_FIRST_COMBO]);
@@ -804,9 +804,9 @@ void FramePerfRender(unsigned int hitchMs)
 {
     for (;;)
     {
-        const long f = s_fpRenderNext;
+        const bo1_long f = s_fpRenderNext;
         BO1RenderFrame &e = g_bo1RenderRing[f % BO1_RENDER_RING];
-        const long have = e.frame;
+        const bo1_long have = e.frame;
         if (have > f || (have && have < f - BO1_RENDER_RING)) // overwritten before it was read
         {
             ++s_fpRenderNext;
@@ -838,10 +838,10 @@ void FramePerfRender(unsigned int hitchMs)
         // buf create, buf lock, buf lock KB]; prev: [swap, present, gpu, gpu_end_delta, tex create, upload KB,
         // tex release, stream done, buf create, buf lock, first ps, first combo] of frames f-1, f-2 (and next: f+1);
         // first: first uses [vs, ps, pair, pass, texture, combo] drawn in frame f
-        const long *c = e.counts;
-        Com_Printf(16, "BO1_RENDERFRAME {\"level_time\":%d,\"frame\":%ld,\"swap_ms\":%.1f,\"present_ms\":%.1f,\"gpu_ms\":%.1f,"
-            "\"gpu_end_delta_ms\":%.1f,\"present_cpu_ms\":%.1f,\"present_proc_ms\":%.1f,\"present_main_ms\":%.1f,\"gpu_state\":%ld,\"avail_mb\":%u,\"counts\":[%ld,%ld,%ld,%ld,%ld,%ld,%ld,%ld,%ld,%ld],"
-            "\"threads\":\"%s\",\"first\":[%ld,%ld,%ld,%ld,%ld,%ld],\"gpu_seg\":[%.1f,%.1f,%.1f,%.1f,%.1f,%.1f,%.1f,%.1f],\"prev\":[%s,%s],\"next\":%s}\n",
+        const bo1_long *c = e.counts;
+        Com_Printf(16, "BO1_RENDERFRAME {\"level_time\":%d,\"frame\":%d,\"swap_ms\":%.1f,\"present_ms\":%.1f,\"gpu_ms\":%.1f,"
+            "\"gpu_end_delta_ms\":%.1f,\"present_cpu_ms\":%.1f,\"present_proc_ms\":%.1f,\"present_main_ms\":%.1f,\"gpu_state\":%d,\"avail_mb\":%u,\"counts\":[%d,%d,%d,%d,%d,%d,%d,%d,%d,%d],"
+            "\"threads\":\"%s\",\"first\":[%d,%d,%d,%d,%d,%d],\"gpu_seg\":[%.1f,%.1f,%.1f,%.1f,%.1f,%.1f,%.1f,%.1f],\"prev\":[%s,%s],\"next\":%s}\n",
             level.time, f, e.swapMs, e.presentMs, e.gpuMs, e.gpuEndDeltaMs, e.presentCpuMs, e.presentProcMs, e.presentMainMs, e.state, e.availMB, c[0], c[1], c[2], c[3], c[4],
             c[5], c[6], c[7], c[8], c[9], FramePerfJsonText(e.threads).c_str(), e.first[0], e.first[1], e.first[2], e.first[3], e.first[4], e.first[5],
             e.gpuSeg[0], e.gpuSeg[1], e.gpuSeg[2], e.gpuSeg[3], e.gpuSeg[4], e.gpuSeg[5],
@@ -984,8 +984,8 @@ void G_SP_FramePerfMark(int mark)
             // first / first_prev: [vs, ps, vs+ps pair, material pass, texture] first bound in this interval / the one before
             // (the render thread draws a frame while the main thread builds the next); names = material:technique
             Com_Printf(16, "BO1_FRAMEHITCH {\"level_time\":%d,\"interval_ms\":%.1f,\"sv_ms\":%.1f,\"pre_ms\":%.1f,\"cl_ms\":%.1f,"
-                "\"scr_ms\":%.1f,\"spin_ms\":%.1f,\"rest_ms\":%.1f,\"first\":[%ld,%ld,%ld,%ld,%ld],\"first_prev\":[%ld,%ld,%ld,%ld,%ld],"
-                "\"first_names\":\"%s\",\"first_names_prev\":\"%s\",\"names_dropped\":%d,\"combo\":[%ld,%ld]%s}\n",
+                "\"scr_ms\":%.1f,\"spin_ms\":%.1f,\"rest_ms\":%.1f,\"first\":[%d,%d,%d,%d,%d],\"first_prev\":[%d,%d,%d,%d,%d],"
+                "\"first_names\":\"%s\",\"first_names_prev\":\"%s\",\"names_dropped\":%d,\"combo\":[%d,%d]%s}\n",
                 level.time, interval, (double)(p[FRAMEPERF_SV] - p[FRAMEPERF_BEGIN]) * toMs,
                 (double)(p[FRAMEPERF_PRE] - p[FRAMEPERF_SV]) * toMs, (double)(p[FRAMEPERF_CL] - p[FRAMEPERF_PRE]) * toMs,
                 (double)(p[FRAMEPERF_SCR] - p[FRAMEPERF_CL]) * toMs, (double)(p[FRAMEPERF_END] - p[FRAMEPERF_SCR]) * toMs,
@@ -1019,9 +1019,9 @@ void G_SP_FramePerfMark(int mark)
     s_total = total;
     s_proc = proc;
     Com_Printf(16, "BO1_FRAMEPERF {\"level_time\":%d,\"frames\":%u,\"fps\":%.1f,\"ms_p50\":%.2f,\"ms_p99\":%.2f,\"ms_max\":%.1f,"
-        "\"over16\":%u,\"over33\":%u,\"hitches\":%u,\"sv_frames\":%ld,\"sv_ms_max\":%.1f,\"sv_over25\":%ld,"
-        "\"sys_busy_pct\":%.0f,\"proc_pct\":%.0f,\"first\":[%ld,%ld,%ld,%ld,%ld,%ld],\"gpu_ms_p50\":%.2f,\"gpu_ms_p99\":%.2f,"
-        "\"gpu_ms_max\":%.1f,\"present_ms_max\":%.1f,\"avail_mb\":[%u,%u],\"rc\":[%ld,%ld,%ld,%ld,%ld,%ld,%ld,%ld,%ld,%ld]}\n",
+        "\"over16\":%u,\"over33\":%u,\"hitches\":%u,\"sv_frames\":%d,\"sv_ms_max\":%.1f,\"sv_over25\":%d,"
+        "\"sys_busy_pct\":%.0f,\"proc_pct\":%.0f,\"first\":[%d,%d,%d,%d,%d,%d],\"gpu_ms_p50\":%.2f,\"gpu_ms_p99\":%.2f,"
+        "\"gpu_ms_max\":%.1f,\"present_ms_max\":%.1f,\"avail_mb\":[%u,%u],\"rc\":[%d,%d,%d,%d,%d,%d,%d,%d,%d,%d]}\n",
         level.time, (unsigned int)frames, frames * 1000.0 / elapsedMs, Percentile(s_fpIntervals, 0.5),
         Percentile(s_fpIntervals, 0.99), Percentile(s_fpIntervals, 1.0), s_fpOver16, s_fpOver33, s_fpOverHitch,
         _InterlockedExchange(&s_fpSvFrames, 0), _InterlockedExchange(&s_fpSvMaxUs, 0) * 0.001, _InterlockedExchange(&s_fpSvOver25, 0),
@@ -1060,8 +1060,8 @@ void G_SP_FramePerfServer(long long ticks)
         return;
     const double ms = (double)ticks * 1000.0 / (double)Frequency();
     _InterlockedIncrement(&s_fpSvFrames);
-    const long us = (long)(ms * 1000.0);
-    long old;
+    const bo1_long us = (bo1_long)(ms * 1000.0);
+    bo1_long old;
     while (us > (old = s_fpSvMaxUs) && _InterlockedCompareExchange(&s_fpSvMaxUs, us, old) != old)
         ;
     if (ms >= 25.0)

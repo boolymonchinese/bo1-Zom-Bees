@@ -436,7 +436,7 @@ void __cdecl Image_Create2DTexture_PC(
                  (IDirect3DTexture9 **)image,
                  0);
     BO1_RenderCount(BO1_RC_TEX_CREATE, 1); // p1: bo1_frameperf (measurement only)
-    BO1_RenderCount(BO1_RC_TEX_CREATE_KT, (long)((unsigned int)width * height >> 10));
+    BO1_RenderCount(BO1_RC_TEX_CREATE_KT, (bo1_long)((unsigned int)width * height >> 10));
     if ( hr < 0 )
     {
         ++g_disableRendering;
@@ -527,7 +527,7 @@ void __cdecl Image_Create3DTexture_PC(
                  (IDirect3DVolumeTexture9 **)image,
                  0);
     BO1_RenderCount(BO1_RC_TEX_CREATE, 1); // p1: bo1_frameperf (measurement only)
-    BO1_RenderCount(BO1_RC_TEX_CREATE_KT, (long)((unsigned int)width * height * depth >> 10));
+    BO1_RenderCount(BO1_RC_TEX_CREATE_KT, (bo1_long)((unsigned int)width * height * depth >> 10));
     if ( hr < 0 )
     {
         ++g_disableRendering;
@@ -595,7 +595,7 @@ void __cdecl Image_CreateCubeTexture_PC(
                  (IDirect3DCubeTexture9 **)image,
                  0);
     BO1_RenderCount(BO1_RC_TEX_CREATE, 1); // p1: bo1_frameperf (measurement only)
-    BO1_RenderCount(BO1_RC_TEX_CREATE_KT, (long)((unsigned int)edgeLen * edgeLen * 6 >> 10));
+    BO1_RenderCount(BO1_RC_TEX_CREATE_KT, (bo1_long)((unsigned int)edgeLen * edgeLen * 6 >> 10));
     if ( hr < 0 )
     {
         ++g_disableRendering;

@@ -1,10 +1,10 @@
 // MSVC <intrin.h> replacement for the Android (ARM64) build.
 //
-// clang with -fms-extensions already provides the MSVC intrinsics as compiler builtins (_Interlocked*, _BitScan*,
-// _byteswap_*, _rotl, __debugbreak, _ReadWriteBarrier ...), so they are NOT redefined here. This header adds only
+// clang with -fms-extensions already provides most MSVC intrinsics as compiler builtins (_BitScan*, _byteswap_*,
+// _rotl, __debugbreak, _ReadWriteBarrier ...), so those are NOT redefined here. This header adds only
 // what is still missing:
 //   * SSE/SSE2/SSSE3/SSE4.1 intrinsics on ARM64 -> sse2neon (a NEON implementation of the same API)
-//   * Win32 names for the interlocked builtins (InterlockedIncrement -> _InterlockedIncrement ...)
+//   * the Interlocked family for any 4/8-byte integer (bo1_interlocked.h; the builtins are too strict on LP64)
 //   * MemoryBarrier, __rdtsc on ARM64
 #pragma once
 
@@ -19,15 +19,7 @@
 
 #ifdef __cplusplus
 
-#define InterlockedExchangeAdd _InterlockedExchangeAdd
-#define InterlockedExchange _InterlockedExchange
-#define InterlockedIncrement _InterlockedIncrement
-#define InterlockedDecrement _InterlockedDecrement
-#define InterlockedCompareExchange _InterlockedCompareExchange
-#define InterlockedCompareExchange64 _InterlockedCompareExchange64
-#define InterlockedOr _InterlockedOr
-#define InterlockedAnd _InterlockedAnd
-#define InterlockedXor _InterlockedXor
+#include "bo1_interlocked.h"
 
 static inline void MemoryBarrier() { __atomic_thread_fence(__ATOMIC_SEQ_CST); }
 

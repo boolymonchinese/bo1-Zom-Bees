@@ -4706,16 +4706,16 @@ struct BO1GpuQuerySet
     IDirect3DQuery9 *end;
     IDirect3DQuery9 *mark[BO1_GPU_SEGS - 1];
     unsigned int markMask; // marks issued this frame
-    long frame; // frame the set measures, 0 = free
+    bo1_long frame; // frame the set measures, 0 = free
 };
 const int BO1_GPU_SETS = 8;
 BO1GpuQuerySet s_kgq[BO1_GPU_SETS];
 bool s_kgqInit, s_kgqFailed;
 int s_kgqOpen = -1;
-long s_kgFrame, s_kgResolveNext = 1;
+bo1_long s_kgFrame, s_kgResolveNext = 1;
 long long s_kgLastSwapEnd;
 unsigned long long s_kgLastEndTs;
-long s_kgLastEndFrame;
+bo1_long s_kgLastEndFrame;
 
 void RB_BO1GpuInit()
 {
@@ -4741,7 +4741,7 @@ void RB_BO1GpuInit()
     }
 }
 
-BO1RenderFrame *RB_BO1RingEntry(long frame)
+BO1RenderFrame *RB_BO1RingEntry(bo1_long frame)
 {
     BO1RenderFrame *e = &g_bo1RenderRing[frame % BO1_RENDER_RING];
     return e->frame == frame ? e : 0;
@@ -4752,7 +4752,7 @@ void RB_BO1GpuPoll()
 {
     while (s_kgResolveNext <= s_kgFrame)
     {
-        const long f = s_kgResolveNext;
+        const bo1_long f = s_kgResolveNext;
         BO1GpuQuerySet *q = 0;
         for (BO1GpuQuerySet &s : s_kgq)
         {
@@ -4816,7 +4816,7 @@ void RB_BO1GpuFrameBegin()
 {
     if (s_kgqFailed)
         return;
-    const long next = s_kgFrame + 1;
+    const bo1_long next = s_kgFrame + 1;
     BO1GpuQuerySet &q = s_kgq[next % BO1_GPU_SETS];
     if (q.frame)
         q.frame = 0; // still pending after 8 frames: that frame gets no GPU time (state 2 in RB_BO1GpuPoll)
@@ -4826,7 +4826,7 @@ void RB_BO1GpuFrameBegin()
     s_kgqOpen = next % BO1_GPU_SETS;
 }
 
-void RB_BO1GpuFrameEnd(long frame)
+void RB_BO1GpuFrameEnd(bo1_long frame)
 {
     if (s_kgqOpen < 0)
         return;
@@ -5037,7 +5037,7 @@ void RB_BO1PresentEnd(long long presentStart)
     {
         s_kgCyclesPerMs = (double)(__rdtsc() - s_kgCalTsc) / ((double)(now - s_kgCalQpc) * toMs);
     }
-    const long f = ++s_kgFrame;
+    const bo1_long f = ++s_kgFrame;
     BO1RenderFrame *e = &g_bo1RenderRing[f % BO1_RENDER_RING];
     _InterlockedExchange(&e->frame, 0);
     e->state = s_kgqFailed ? 2 : 0;

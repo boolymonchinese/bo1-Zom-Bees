@@ -30,29 +30,29 @@ typedef struct tm_unz_s
    These data comes from the end of central dir */
 typedef struct unz_global_info_s
 {
-	unsigned long number_entry;         /* total number of entries in the central dir on this disk */
-	unsigned long size_comment;         /* size of the global comment of the zipfile */
+	bo1_ulong number_entry;         /* total number of entries in the central dir on this disk */
+	bo1_ulong size_comment;         /* size of the global comment of the zipfile */
 } unz_global_info;
 
 
 /* unz_file_info contain information about a file in the zipfile */
 typedef struct unz_file_info_s
 {
-    unsigned long version;              /* version made by                 2 unsigned chars */
-    unsigned long version_needed;       /* version needed to extract       2 unsigned chars */
-    unsigned long flag;                 /* general purpose bit flag        2 unsigned chars */
-    unsigned long compression_method;   /* compression method              2 unsigned chars */
-    unsigned long dosDate;              /* last mod file date in Dos fmt   4 unsigned chars */
-    unsigned long crc;                  /* crc-32                          4 unsigned chars */
-    unsigned long compressed_size;      /* compressed size                 4 unsigned chars */ 
-    unsigned long uncompressed_size;    /* uncompressed size               4 unsigned chars */ 
-    unsigned long size_filename;        /* filename length                 2 unsigned chars */
-    unsigned long size_file_extra;      /* extra field length              2 unsigned chars */
-    unsigned long size_file_comment;    /* file comment length             2 unsigned chars */
+    bo1_ulong version;              /* version made by                 2 unsigned chars */
+    bo1_ulong version_needed;       /* version needed to extract       2 unsigned chars */
+    bo1_ulong flag;                 /* general purpose bit flag        2 unsigned chars */
+    bo1_ulong compression_method;   /* compression method              2 unsigned chars */
+    bo1_ulong dosDate;              /* last mod file date in Dos fmt   4 unsigned chars */
+    bo1_ulong crc;                  /* crc-32                          4 unsigned chars */
+    bo1_ulong compressed_size;      /* compressed size                 4 unsigned chars */ 
+    bo1_ulong uncompressed_size;    /* uncompressed size               4 unsigned chars */ 
+    bo1_ulong size_filename;        /* filename length                 2 unsigned chars */
+    bo1_ulong size_file_extra;      /* extra field length              2 unsigned chars */
+    bo1_ulong size_file_comment;    /* file comment length             2 unsigned chars */
 
-    unsigned long disk_num_start;       /* disk number start               2 unsigned chars */
-    unsigned long internal_fa;          /* internal file attributes        2 unsigned chars */
-    unsigned long external_fa;          /* external file attributes        4 unsigned chars */
+    bo1_ulong disk_num_start;       /* disk number start               2 unsigned chars */
+    bo1_ulong internal_fa;          /* internal file attributes        2 unsigned chars */
+    bo1_ulong external_fa;          /* external file attributes        4 unsigned chars */
 
     tm_unz tmu_date;
 } unz_file_info;
@@ -60,7 +60,7 @@ typedef struct unz_file_info_s
 /* unz_file_info_interntal contain internal info about a file in zipfile*/
 typedef struct unz_file_info_internal_s
 {
-    unsigned long offset_curfile;/* relative offset of static header 4 unsigned chars */
+    bo1_ulong offset_curfile;/* relative offset of static header 4 unsigned chars */
 } unz_file_info_internal;
 
 /* file_in_zip_read_info_s contain internal information about a file in zipfile,
@@ -70,20 +70,20 @@ typedef struct
 	char  *read_buffer;         /* internal buffer for compressed data */
 	z_stream stream;            /* zLib stream structure for inflate */
 
-	unsigned long pos_in_zipfile;       /* position in unsigned char on the zipfile, for fseek*/
-	unsigned long stream_initialised;   /* flag set if stream structure is initialised*/
+	bo1_ulong pos_in_zipfile;       /* position in unsigned char on the zipfile, for fseek*/
+	bo1_ulong stream_initialised;   /* flag set if stream structure is initialised*/
 
-	unsigned long offset_local_extrafield;/* offset of the static extra field */
+	bo1_ulong offset_local_extrafield;/* offset of the static extra field */
 	unsigned int  size_local_extrafield;/* size of the static extra field */
-	unsigned long pos_local_extrafield;   /* position in the static extra field in read*/
+	bo1_ulong pos_local_extrafield;   /* position in the static extra field in read*/
 
 //	unsigned long crc32;                /* crc32 of all data uncompressed */
 //	unsigned long crc32_wait;           /* crc32 we must obtain after decompress all */
-	unsigned long rest_read_compressed; /* number of unsigned char to be decompressed */
-	unsigned long rest_read_uncompressed;/*number of unsigned char to be obtained after decomp*/
+	bo1_ulong rest_read_compressed; /* number of unsigned char to be decompressed */
+	bo1_ulong rest_read_uncompressed;/*number of unsigned char to be obtained after decomp*/
 	ZIP_FILE *file;                 /* io structore of the zipfile */
-	unsigned long compression_method;   /* compression method (0==store) */
-	unsigned long byte_before_the_zipfile;/* unsigned char before the zipfile, (>0 for sfx)*/
+	bo1_ulong compression_method;   /* compression method (0==store) */
+	bo1_ulong byte_before_the_zipfile;/* unsigned char before the zipfile, (>0 for sfx)*/
 } file_in_zip_read_info_s;
 
 
@@ -93,14 +93,14 @@ typedef struct
 {
 	ZIP_FILE* file;                 /* io structore of the zipfile */
 	unz_global_info gi;       /* public global information */
-	unsigned long byte_before_the_zipfile;/* unsigned char before the zipfile, (>0 for sfx)*/
-	unsigned long num_file;             /* number of the current file in the zipfile*/
-	unsigned long pos_in_central_dir;   /* pos of the current file in the central dir*/
-	unsigned long current_file_ok;      /* flag about the usability of the current file*/
-	unsigned long central_pos;          /* position of the beginning of the central dir*/
+	bo1_ulong byte_before_the_zipfile;/* unsigned char before the zipfile, (>0 for sfx)*/
+	bo1_ulong num_file;             /* number of the current file in the zipfile*/
+	bo1_ulong pos_in_central_dir;   /* pos of the current file in the central dir*/
+	bo1_ulong current_file_ok;      /* flag about the usability of the current file*/
+	bo1_ulong central_pos;          /* position of the beginning of the central dir*/
 
-	unsigned long size_central_dir;     /* size of the central directory  */
-	unsigned long offset_central_dir;   /* offset of start of central directory with
+	bo1_ulong size_central_dir;     /* size of the central directory  */
+	bo1_ulong offset_central_dir;   /* offset of start of central directory with
 								   respect to the starting disk number */
 
 	unz_file_info cur_file_info; /* public info about the current file in zip*/
@@ -191,14 +191,14 @@ extern int unzGoToNextFile (unzFile file);
   return UNZ_END_OF_LIST_OF_FILE if the actual file was the latest.
 */
 
-extern int unzGetCurrentFileInfoPosition (unzFile file, unsigned long *pos );
+extern int unzGetCurrentFileInfoPosition (unzFile file, bo1_ulong *pos );
 
 /*
   Get the position of the info of the current file in the zip.
   return UNZ_OK if there is no problem
 */
 
-extern int unzSetCurrentFileInfoPosition (unzFile file, unsigned long pos );
+extern int unzSetCurrentFileInfoPosition (unzFile file, bo1_ulong pos );
 
 /*
   Set the position of the info of the current file in the zip.
@@ -217,7 +217,7 @@ extern int unzSetCurrentFileInfoPosition (unzFile file, unsigned long pos );
 */
 
 
-extern int unzGetCurrentFileInfo (unzFile file, unz_file_info *pfile_info, char *szFileName, unsigned long fileNameBufferSize, void *extraField, unsigned long extraFieldBufferSize, char *szComment, unsigned long commentBufferSize);
+extern int unzGetCurrentFileInfo (unzFile file, unz_file_info *pfile_info, char *szFileName, bo1_ulong fileNameBufferSize, void *extraField, bo1_ulong extraFieldBufferSize, char *szComment, bo1_ulong commentBufferSize);
 
 /*
   Get Info about the current file
@@ -265,7 +265,7 @@ extern int unzReadCurrentFile (unzFile file, void* buf, unsigned len);
     (UNZ_ERRNO for IO error, or zLib error for uncompress error)
 */
 
-extern long unztell(unzFile file);
+extern bo1_long unztell(unzFile file);
 
 /*
   Give the current position in uncompressed data

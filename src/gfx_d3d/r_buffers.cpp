@@ -28,7 +28,7 @@ void *__cdecl R_LockVertexBuffer(
     if ( !handle && !Assert_MyHandler("C:\\projects_pc\\cod\\codsrc\\src\\gfx_d3d\\r_buffers.cpp", 134, 0, "%s", "handle") )
         __debugbreak();
     BO1_RenderCount(BO1_RC_BUF_LOCK, 1); // p1: bo1_frameperf (measurement only)
-    BO1_RenderCount(BO1_RC_BUF_LOCK_KB, (long)(bytes >> 10));
+    BO1_RenderCount(BO1_RC_BUF_LOCK_KB, (bo1_long)(bytes >> 10));
     hr = handle->Lock(offset, bytes, &bufferData, lockFlags);
     if ( hr < 0 )
         R_FatalLockError(hr);
@@ -56,7 +56,7 @@ void *__cdecl R_LockIndexBuffer(
     if ( !handle && !Assert_MyHandler("C:\\projects_pc\\cod\\codsrc\\src\\gfx_d3d\\r_buffers.cpp", 157, 0, "%s", "handle") )
         __debugbreak();
     BO1_RenderCount(BO1_RC_BUF_LOCK, 1); // p1: bo1_frameperf (measurement only)
-    BO1_RenderCount(BO1_RC_BUF_LOCK_KB, (long)(bytes >> 10));
+    BO1_RenderCount(BO1_RC_BUF_LOCK_KB, (bo1_long)(bytes >> 10));
     hr = handle->Lock(offset, bytes, &bufferData, lockFlags);
     if ( hr < 0 )
         R_FatalLockError(hr);

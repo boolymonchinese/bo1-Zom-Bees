@@ -597,7 +597,7 @@ static void Sys_HeadlessClientCommandsFrame(int elapsed)
     for (int i = 0; *p; ++i)
     {
         char *end;
-        const long at = strtol(p, &end, 10);
+        const bo1_long at = strtol(p, &end, 10);
         if (end == p || *end != ':' || at < 0)
             return;
         p = end + 1;

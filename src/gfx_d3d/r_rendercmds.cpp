@@ -870,7 +870,7 @@ void R_ToggleSmpFrame()
     {
         // mod (L43): per-frame special-model slot counter for BO1_SVPROF: slots this buffer's last frame wanted =
         // the ones it got + the ones refused at the limit; [3] = the window's peak ("ge_peak"), [5] = frames over 256
-        const long wanted = (long)frontEndDataOut->gfxEntCount + _InterlockedExchange(&g_modRendWarn[4], 0);
+        const bo1_long wanted = (bo1_long)frontEndDataOut->gfxEntCount + _InterlockedExchange(&g_modRendWarn[4], 0);
         if ( wanted > g_modRendWarn[3] )
             g_modRendWarn[3] = wanted;
         if ( wanted > 256 )
@@ -880,7 +880,7 @@ void R_ToggleSmpFrame()
     frontEndDataOut->textureOverrideCount = 0;
     frontEndDataOut->cloudCount = 0;
     frontEndDataOut->shaderConstantSetCount = 1;
-    extern volatile long g_scsFrameStamp;
+    extern volatile bo1_long g_scsFrameStamp;
     ++g_scsFrameStamp; // mod (L43): r_mod_scsShare: slots copied before this reset are stale
     frontEndDataOut->codeMeshPtr = &g_codeMesh[g_currCodeMesh];
     g_currCodeMesh = (g_currCodeMesh + 1) % 2;

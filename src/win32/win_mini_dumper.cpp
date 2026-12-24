@@ -71,7 +71,7 @@ void miniDumper::setMiniDumpFileName()
     _time64(&currentTime);
     sprintf(
         this->m_szMiniDumpPath,
-        "%s%s.%s.#%d.CL#%d.%ld.dmp",
+        "%s%s.%s.#%d.CL#%d.%d.dmp",
         this->m_szAppPath,
         this->m_szAppBaseName,
         BUILD_MACHINE,
@@ -103,7 +103,7 @@ bool miniDumper::enablePrivilege(
                 void *hToken,
                 _TOKEN_PRIVILEGES *ptpOld)
 {
-    unsigned long cbOld; // [esp+8h] [ebp-18h] BYREF
+    bo1_ulong cbOld; // [esp+8h] [ebp-18h] BYREF
     _TOKEN_PRIVILEGES tp; // [esp+Ch] [ebp-14h] BYREF
     int bOk; // [esp+1Ch] [ebp-4h]
 

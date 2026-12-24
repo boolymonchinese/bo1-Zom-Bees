@@ -22,6 +22,20 @@ $CXX $FLAGS -I$APP -Isrc/universal android/tests/test_platform.cpp \
     src/universal/ptr32_arena.cpp -lpthread -o "$OUT/platform"
 "$OUT/platform"
 
+echo "== Win32 / MSVC CRT layer"
+# Needs DXVK-native's Windows headers: BO1_DXVK_DIR=<checkout of doitsujin/dxvk>. Fetched (headers only) if unset.
+DXVK_COMMIT="104cf5c72298db77b12e86bb5159b1b6c077c1dc"
+DXVK="${BO1_DXVK_DIR:-}"
+if [ -z "$DXVK" ]; then
+    DXVK="$OUT/dxvk"
+    git init -q "$DXVK"
+    git -C "$DXVK" fetch -q --depth 1 https://github.com/doitsujin/dxvk "$DXVK_COMMIT"
+    git -C "$DXVK" checkout -q FETCH_HEAD
+fi
+$CXX $FLAGS -Wno-missing-field-initializers -Iandroid/compat -I"$DXVK/include/native/windows" -I$APP -Iandroid/tests \
+    android/tests/test_win32.cpp $APP/bo1/win32/*.cpp $APP/bo1/game_fs.cpp $APP/bo1/log.cpp -lpthread -o "$OUT/win32"
+"$OUT/win32"
+
 echo "== fastfile inspector"
 $CXX $FLAGS -I$APP -DBO1_ENGINE_ASSETNAMES="\"$PWD/src/database/db_assetnames.cpp\"" \
     android/tests/test_ff_inspect.cpp $APP/bo1/ff_inspect.cpp -lz -o "$OUT/ff"

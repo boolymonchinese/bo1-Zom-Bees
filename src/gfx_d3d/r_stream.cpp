@@ -318,7 +318,7 @@ bool __cdecl R_StreamUpdate_ProcessFileCallbacks()
             {
                 workDone = 1;
                 BO1_RenderCount(BO1_RC_STREAM_DONE, 1); // p1: bo1_frameperf (measurement only)
-                BO1_RenderCount(BO1_RC_STREAM_KB, (long)(request->bufferSize >> 10));
+                BO1_RenderCount(BO1_RC_STREAM_KB, (bo1_long)(request->bufferSize >> 10));
                 if (request->status != STREAM_STATUS_FINISHED
                     && !Assert_MyHandler(
                         "C:\\projects_pc\\cod\\codsrc\\src\\gfx_d3d\\r_stream.cpp",

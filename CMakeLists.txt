@@ -28,6 +28,11 @@ target_compile_definitions(BO1Zombies PUBLIC
     _CRT_SECURE_NO_WARNINGS
     _WINSOCK_NO_DEPRECATED_NO_WARNINGS
 )
+# bo1_long / bo1_ulong (MSVC 32-bit long; engine sources use them so that LP64 builds keep the same layout)
+if (MSVC)
+    target_compile_options(BO1Zombies PRIVATE "/FI${SRC_DIR}/universal/bo1_types.h")
+endif()
+
 # Debug-only
 target_compile_definitions(BO1Zombies PUBLIC
     $<$<CONFIG:Debug>:_DEBUG>

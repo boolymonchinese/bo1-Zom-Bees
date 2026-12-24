@@ -2189,7 +2189,7 @@ iwd_t *__cdecl FS_LoadZipFile(char *zipfile, const char *basename)
         }
         while ( v3 );
         namePtr += &filename_inzip[strlen(filename_inzip) + 1] - &filename_inzip[1] + 1;
-        unzGetCurrentFileInfoPosition(uf, (unsigned long*)&buildBuffer[i].pos);
+        unzGetCurrentFileInfoPosition(uf, (bo1_ulong*)&buildBuffer[i].pos);
         buildBuffer[i].next = *(fileInIwd_s **)(iwd[199] + 4 * hash);
         *(unsigned int *)(iwd[199] + 4 * hash) = (unsigned int)&buildBuffer[i];
         unzGoToNextFile(uf);

@@ -1,0 +1,82 @@
+// The Microsoft C runtime functions the engine calls, with MSVC behaviour (implemented in bo1/win32/crt.cpp).
+// Like MSVC's default "invalid parameter handler", the *_s functions terminate the process on a buffer that is too
+// small; _snprintf/_vsnprintf keep MSVC's "no terminator, return -1" truncation.
+#pragma once
+
+#include <stdarg.h>
+#include <stddef.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <time.h>
+
+typedef int errno_t;
+typedef int64_t __time64_t;
+
+#define _TRUNCATE ((size_t)-1)
+#ifndef _countof
+template <class T, size_t N>
+constexpr size_t bo1_countof(T (&)[N]) { return N; }
+#define _countof(a) bo1_countof(a)
+#endif
+
+int _snprintf(char* buffer, size_t count, const char* format, ...);
+int _vsnprintf(char* buffer, size_t count, const char* format, va_list args);
+int sprintf_s(char* buffer, size_t size, const char* format, ...);
+int vsprintf_s(char* buffer, size_t size, const char* format, va_list args);
+int _snprintf_s(char* buffer, size_t size, size_t count, const char* format, ...);
+int _vsnprintf_s(char* buffer, size_t size, size_t count, const char* format, va_list args);
+
+int _stricmp(const char* a, const char* b);
+int _strnicmp(const char* a, const char* b, size_t n);
+char* _strlwr(char* s);
+char* _strupr(char* s);
+char* _strdup(const char* s);
+char* _itoa(int value, char* buffer, int radix);
+char* _ltoa(int value, char* buffer, int radix);  // MSVC long is 32 bits
+char* _i64toa(int64_t value, char* buffer, int radix);
+
+errno_t strcpy_s(char* destination, size_t size, const char* source);
+errno_t strncpy_s(char* destination, size_t size, const char* source, size_t count);
+errno_t strcat_s(char* destination, size_t size, const char* source);
+errno_t memcpy_s(void* destination, size_t size, const void* source, size_t count);
+
+__time64_t _time64(__time64_t* out);
+struct tm* _localtime64(const __time64_t* time);
+struct tm* _gmtime64(const __time64_t* time);
+
+// Windows paths (see bo1/win32/paths.h). Text mode does not translate CR LF.
+FILE* bo1_fopen(const char* path, const char* mode);
+errno_t fopen_s(FILE** file, const char* path, const char* mode);
+int _mkdir(const char* path);
+int _access(const char* path, int mode);
+
+void* _aligned_malloc(size_t size, size_t alignment);
+void _aligned_free(void* p);
+
+#if !defined(__has_builtin) || !__has_builtin(_byteswap_ulong)
+inline unsigned short _byteswap_ushort(unsigned short v) { return __builtin_bswap16(v); }
+inline unsigned int _byteswap_ulong(unsigned int v) { return __builtin_bswap32(v); }
+inline unsigned long long _byteswap_uint64(unsigned long long v) { return __builtin_bswap64(v); }
+#endif
+
+// MSVC's array overloads.
+template <size_t N>
+inline int sprintf_s(char (&buffer)[N], const char* format, ...) {
+    va_list args;
+    va_start(args, format);
+    const int n = vsprintf_s(buffer, N, format, args);
+    va_end(args);
+    return n;
+}
+template <size_t N>
+inline int vsprintf_s(char (&buffer)[N], const char* format, va_list args) {
+    return vsprintf_s(buffer, N, format, args);
+}
+template <size_t N>
+inline errno_t strcpy_s(char (&destination)[N], const char* source) { return strcpy_s(destination, N, source); }
+template <size_t N>
+inline errno_t strcat_s(char (&destination)[N], const char* source) { return strcat_s(destination, N, source); }
+template <size_t N>
+inline errno_t strncpy_s(char (&destination)[N], const char* source, size_t count) {
+    return strncpy_s(destination, N, source, count);
+}

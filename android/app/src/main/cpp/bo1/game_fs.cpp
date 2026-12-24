@@ -1,6 +1,7 @@
 #include "game_fs.h"
 
 #include <cerrno>
+#include <fcntl.h>
 #include <unistd.h>
 
 #include <algorithm>
@@ -192,6 +193,12 @@ int64_t GameFileSystem::handleSize(int handle) const {
     std::lock_guard<std::mutex> lock(mu_);
     auto it = handles_.find(handle);
     return it == handles_.end() ? -1 : it->second.size;
+}
+
+int GameFileSystem::duplicateDescriptor(int handle) const {
+    std::lock_guard<std::mutex> lock(mu_);
+    auto it = handles_.find(handle);
+    return it == handles_.end() ? -1 : ::fcntl(it->second.fd, F_DUPFD_CLOEXEC, 0);
 }
 
 void GameFileSystem::close(int handle) {

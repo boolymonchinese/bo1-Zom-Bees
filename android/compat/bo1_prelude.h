@@ -27,6 +27,9 @@
 // Rename the engine's symbol so both can coexist. Must come after the system headers above.
 #define random bo1_random
 
+// MSVC `long` is 32 bits (see the header).
+#include <universal/bo1_types.h>
+
 // Win32 types/functions and the MSVC intrinsics the decompiled code expects to find without including them.
 // libstdc++'s <math.h> wrapper does `using std::lerp;` (C++20) which conflicts with the engine's `double lerp(float,float,float)`
 // (r_scene.h). MSVC's headers don't. Rename the engine's symbol after the standard headers are in.

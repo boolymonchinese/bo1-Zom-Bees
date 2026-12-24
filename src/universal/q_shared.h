@@ -170,7 +170,11 @@ typedef unsigned __int64 ull;
 typedef unsigned int uint;
 typedef unsigned char uchar;
 typedef unsigned short ushort;
-typedef unsigned long ulong;
+#if defined(__SIZEOF_LONG__) && __SIZEOF_LONG__ == 8
+#define ulong bo1_ulong // <sys/types.h> already declares a 64-bit `ulong`; the engine's must stay 32-bit
+#else
+typedef bo1_ulong ulong;
+#endif
 
 typedef     signed char     int8; // slight changes here made to conform with steam api...
 typedef     signed char     sint8;
@@ -180,7 +184,7 @@ typedef     signed short    sint16;
 typedef unsigned short    uint16;
 typedef __int32				int32;
 typedef unsigned __int32 uint32;
-typedef signed long			sint32;
+typedef bo1_long			sint32;
 typedef ll                            int64;
 typedef ll                            sint64;
 typedef ull                         uint64;

@@ -219,7 +219,7 @@ namespace
         if (n->type == MKJ_ARR)
         {
             char *end = 0;
-            long idx = strtol(key, &end, 10);
+            bo1_long idx = strtol(key, &end, 10);
             if (end == key)
                 return -1;
             int c = n->first;
