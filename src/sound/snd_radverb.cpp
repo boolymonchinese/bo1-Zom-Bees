@@ -391,9 +391,9 @@ void __cdecl SND_RvFrame(
         v38 = (char *)inRF - (char *)outLS;
         v40 = (char *)outRF - (char *)outLS;
         v37 = (char *)inRS - (char *)outLS;
-        inRSa = (const float *)((char *)outRS - (char *)outLS);
-        outRSa = (float *)((char *)inLF - (char *)outLS);
-        outRFa = (float *)((char *)outLF - (char *)outLS);
+        inRSa = (const float *)(unsigned int)((char *)outRS - (char *)outLS);
+        outRSa = (float *)(unsigned int)((char *)inLF - (char *)outLS);
+        outRFa = (float *)(unsigned int)((char *)outLF - (char *)outLS);
         inRFa = count;
         do
         {

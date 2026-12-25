@@ -363,7 +363,7 @@ void __cdecl DB_ImageSetName(XAssetHeader *header, const char *name)
 
 const char *__cdecl DB_LocalizeEntryGetName(const XAssetHeader *header)
 {
-    return (const char *)header->xmodelPieces->numpieces;
+    return (const char *)(unsigned int)header->xmodelPieces->numpieces;
 }
 
 void __cdecl DB_LocalizeEntrySetName(XAssetHeader *header, const char *name)

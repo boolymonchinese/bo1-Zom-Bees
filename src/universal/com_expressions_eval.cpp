@@ -1692,7 +1692,7 @@ char *__cdecl GetSourceString(Operand operand)
     char *result; // [esp+8h] [ebp-4h]
 
     if ( operand.dataType == VAL_STRING )
-        return (char *)operand.internals.intVal;
+        return (char *)(unsigned int)operand.internals.intVal;
     if ( (unsigned int)currentTempOperand >= 0x20
         && !Assert_MyHandler(
                     "C:\\projects_pc\\cod\\codsrc\\src\\universal\\com_expressions_eval.cpp",
@@ -4907,7 +4907,7 @@ void __cdecl GetPlaylistName(int localClientNum, itemDef_s *item, OperandStack *
     result.dataType = VAL_STRING;
     PlaylistIdForNum = Playlist_GetPlaylistIdForNum(controllerIndex, playlist->current.integer);
     result.internals.intVal = (int)Playlist_GetPlaylistName(controllerIndex, PlaylistIdForNum);
-    if ( !result.internals.intVal || !*(_BYTE *)result.internals.intVal )
+    if ( !result.internals.intVal || !*(_BYTE *)(unsigned int)result.internals.intVal )
         result.internals.intVal = (int)"";
     if ( uiscript_debug && uiscript_debug->current.integer )
         Expression_TraceInternal("getPlaylistName() = %s\n", result.internals.string);
@@ -11882,7 +11882,7 @@ void __cdecl GetFeederData(int localClientNum, itemDef_s *item, OperandStack *da
                 {
                     Operand tmp;
                     tmp.dataType = VAL_STRING;
-                    tmp.internals.string = (char*)list.operands[1].internals.intVal;
+                    tmp.internals.string = (char*)(unsigned int)list.operands[1].internals.intVal;
                     //v5 = GetSourceString((Operand)__PAIR64__(list.operands[1].internals.intVal, 2));
                     v5 = GetSourceString(tmp);
                     actualItem = Menu_GetMatchingItemByNumber(menu, 0, v5);
@@ -13694,12 +13694,12 @@ void __cdecl RPN_OP_AND(int localClientNum, itemDef_s *item, OperandStack *dataS
     if ( data1.dataType == VAL_STRING )
     {
         data1.dataType = VAL_INT;
-        data1.internals.intVal = *(char *)data1.internals.intVal;
+        data1.internals.intVal = *(char *)(unsigned int)data1.internals.intVal;
     }
     if ( data2.dataType == VAL_STRING )
     {
         data2.dataType = VAL_INT;
-        data2.internals.intVal = *(char *)data2.internals.intVal;
+        data2.internals.intVal = *(char *)(unsigned int)data2.internals.intVal;
     }
     switch ( data1.dataType | (4 * data2.dataType) )
     {
@@ -13743,12 +13743,12 @@ void __cdecl RPN_OP_OR(int localClientNum, itemDef_s *item, OperandStack *dataSt
     if ( data1.dataType == VAL_STRING )
     {
         data1.dataType = VAL_INT;
-        data1.internals.intVal = *(char *)data1.internals.intVal;
+        data1.internals.intVal = *(char *)(unsigned int)data1.internals.intVal;
     }
     if ( data2.dataType == VAL_STRING )
     {
         data2.dataType = VAL_INT;
-        data2.internals.intVal = *(char *)data2.internals.intVal;
+        data2.internals.intVal = *(char *)(unsigned int)data2.internals.intVal;
     }
     switch ( data1.dataType | (4 * data2.dataType) )
     {

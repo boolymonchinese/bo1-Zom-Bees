@@ -4565,7 +4565,7 @@ char __cdecl Scr_CastString(scriptInstance_t inst, VariableValue *value)
         return 1;
     case 4:
         value->type = 2;
-        constTempVector = (const float *)value->u.intValue;
+        constTempVector = (const float *)(unsigned int)value->u.intValue;
         value->u.intValue = SL_GetStringForVector(inst, value->u.vectorValue);
         RemoveRefToVector(inst, constTempVector);
         return 1;
@@ -4842,9 +4842,9 @@ void __cdecl Scr_EvalEquality(scriptInstance_t inst, VariableValue *value1, Vari
             break;
         case 4:
             value1->type = 6;
-            v3 = *(float *)value1->u.intValue == *(float *)value2->u.intValue
-                && *(float *)(value1->u.intValue + 4) == *(float *)(value2->u.intValue + 4)
-                && *(float *)(value1->u.intValue + 8) == *(float *)(value2->u.intValue + 8);
+            v3 = *(float *)(unsigned int)value1->u.intValue == *(float *)(unsigned int)value2->u.intValue
+                && *(float *)(unsigned int)(value1->u.intValue + 4) == *(float *)(unsigned int)(value2->u.intValue + 4)
+                && *(float *)(unsigned int)(value1->u.intValue + 8) == *(float *)(unsigned int)(value2->u.intValue + 8);
             RemoveRefToVector(inst, value1->u.vectorValue);
             RemoveRefToVector(inst, value2->u.vectorValue);
             value1->u.intValue = v3;
@@ -5147,9 +5147,9 @@ void __cdecl Scr_EvalPlus(scriptInstance_t inst, VariableValue *value1, Variable
             break;
         case 4:
             v12 = Scr_AllocVector(inst);
-            *v12 = *(float *)value1->u.intValue + *(float *)value2->u.intValue;
-            v12[1] = *(float *)(value1->u.intValue + 4) + *(float *)(value2->u.intValue + 4);
-            v12[2] = *(float *)(value1->u.intValue + 8) + *(float *)(value2->u.intValue + 8);
+            *v12 = *(float *)(unsigned int)value1->u.intValue + *(float *)(unsigned int)value2->u.intValue;
+            v12[1] = *(float *)(unsigned int)(value1->u.intValue + 4) + *(float *)(unsigned int)(value2->u.intValue + 4);
+            v12[2] = *(float *)(unsigned int)(value1->u.intValue + 8) + *(float *)(unsigned int)(value2->u.intValue + 8);
             RemoveRefToVector(inst, value1->u.vectorValue);
             RemoveRefToVector(inst, value2->u.vectorValue);
             value1->u.intValue = (int)v12;
@@ -5185,7 +5185,7 @@ void __cdecl Scr_CastWeakerStringPair(scriptInstance_t inst, VariableValue *valu
                 {
                     case 4:
                         value2->type = 2;
-                        constTempVector = (const float *)value2->u.intValue;
+                        constTempVector = (const float *)(unsigned int)value2->u.intValue;
                         value2->u.intValue = SL_GetStringForVector(inst, value2->u.vectorValue);
                         RemoveRefToVector(inst, constTempVector);
                         return;
@@ -5219,7 +5219,7 @@ LABEL_28:
             {
                 case 4:
                     value1->type = 2;
-                    constTempVectora = (const float *)value1->u.intValue;
+                    constTempVectora = (const float *)(unsigned int)value1->u.intValue;
                     value1->u.intValue = SL_GetStringForVector(inst, value1->u.vectorValue);
                     RemoveRefToVector(inst, constTempVectora);
                     return;
@@ -5268,9 +5268,9 @@ void __cdecl Scr_EvalMinus(scriptInstance_t inst, VariableValue *value1, Variabl
     {
         case 4:
             tempVector = Scr_AllocVector(inst);
-            *tempVector = *(float *)value1->u.intValue - *(float *)value2->u.intValue;
-            tempVector[1] = *(float *)(value1->u.intValue + 4) - *(float *)(value2->u.intValue + 4);
-            tempVector[2] = *(float *)(value1->u.intValue + 8) - *(float *)(value2->u.intValue + 8);
+            *tempVector = *(float *)(unsigned int)value1->u.intValue - *(float *)(unsigned int)value2->u.intValue;
+            tempVector[1] = *(float *)(unsigned int)(value1->u.intValue + 4) - *(float *)(unsigned int)(value2->u.intValue + 4);
+            tempVector[2] = *(float *)(unsigned int)(value1->u.intValue + 8) - *(float *)(unsigned int)(value2->u.intValue + 8);
             RemoveRefToVector(inst, value1->u.vectorValue);
             RemoveRefToVector(inst, value2->u.vectorValue);
             value1->u.intValue = (int)tempVector;
@@ -5308,9 +5308,9 @@ void __cdecl Scr_EvalMultiply(scriptInstance_t inst, VariableValue *value1, Vari
     {
         case 4:
             tempVector = Scr_AllocVector(inst);
-            *tempVector = *(float *)value1->u.intValue * *(float *)value2->u.intValue;
-            tempVector[1] = *(float *)(value1->u.intValue + 4) * *(float *)(value2->u.intValue + 4);
-            tempVector[2] = *(float *)(value1->u.intValue + 8) * *(float *)(value2->u.intValue + 8);
+            *tempVector = *(float *)(unsigned int)value1->u.intValue * *(float *)(unsigned int)value2->u.intValue;
+            tempVector[1] = *(float *)(unsigned int)(value1->u.intValue + 4) * *(float *)(unsigned int)(value2->u.intValue + 4);
+            tempVector[2] = *(float *)(unsigned int)(value1->u.intValue + 8) * *(float *)(unsigned int)(value2->u.intValue + 8);
             RemoveRefToVector(inst, value1->u.vectorValue);
             RemoveRefToVector(inst, value2->u.vectorValue);
             value1->u.intValue = (int)tempVector;
@@ -5348,9 +5348,9 @@ void __cdecl Scr_EvalDivide(scriptInstance_t inst, VariableValue *value1, Variab
     {
         case 4:
             tempVector = Scr_AllocVector(inst);
-            if ( *(float *)value2->u.intValue == 0.0
-                || *(float *)(value2->u.intValue + 4) == 0.0
-                || *(float *)(value2->u.intValue + 8) == 0.0 )
+            if ( *(float *)(unsigned int)value2->u.intValue == 0.0
+                || *(float *)(unsigned int)(value2->u.intValue + 4) == 0.0
+                || *(float *)(unsigned int)(value2->u.intValue + 8) == 0.0 )
             {
                 *tempVector = 0.0f;
                 tempVector[1] = 0.0f;
@@ -5362,9 +5362,9 @@ void __cdecl Scr_EvalDivide(scriptInstance_t inst, VariableValue *value1, Variab
             }
             else
             {
-                *tempVector = *(float *)value1->u.intValue / *(float *)value2->u.intValue;
-                tempVector[1] = *(float *)(value1->u.intValue + 4) / *(float *)(value2->u.intValue + 4);
-                tempVector[2] = *(float *)(value1->u.intValue + 8) / *(float *)(value2->u.intValue + 8);
+                *tempVector = *(float *)(unsigned int)value1->u.intValue / *(float *)(unsigned int)value2->u.intValue;
+                tempVector[1] = *(float *)(unsigned int)(value1->u.intValue + 4) / *(float *)(unsigned int)(value2->u.intValue + 4);
+                tempVector[2] = *(float *)(unsigned int)(value1->u.intValue + 8) / *(float *)(unsigned int)(value2->u.intValue + 8);
                 RemoveRefToVector(inst, value1->u.vectorValue);
                 RemoveRefToVector(inst, value2->u.vectorValue);
                 value1->u.intValue = (int)tempVector;
@@ -6054,7 +6054,7 @@ void __cdecl Scr_EvalArray(scriptInstance_t inst, VariableValue *value, Variable
             else
             {
                 index->type = 5;
-                index->u.floatValue = *(float *)(value->u.intValue + 4 * index->u.intValue);
+                index->u.floatValue = *(float *)(unsigned int)(value->u.intValue + 4 * index->u.intValue);
                 RemoveRefToVector(inst, value->u.vectorValue);
             }
         }

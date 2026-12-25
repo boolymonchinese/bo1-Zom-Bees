@@ -804,7 +804,7 @@ void __cdecl R_ResizeWindow()
     SetWindowLongA(hwnd, -16, style);
     SetWindowPos(
         hwnd,
-        (HWND)(wndParms.fullscreen - 2),
+        (HWND)(unsigned int)(wndParms.fullscreen - 2),
         wndParms.x,
         wndParms.y,
         rc.right - rc.left,
@@ -997,7 +997,7 @@ const char *__cdecl R_ClosestRefreshRateForMode(unsigned int width, unsigned int
             {
                 comparison = &dx.resolutionNameTable[4 * mid - 1022][-refreshRate];
                 if ( !comparison )
-                    return (const char *)refreshRate;
+                    return (const char *)(unsigned int)refreshRate;
             }
         }
         if ( (int)comparison >= 0 )
@@ -2190,7 +2190,7 @@ char __cdecl R_ResetDevice()
         return 0;
     if (wndParms.fullscreen)
     {
-        SetWindowPos(wndParms.hwnd, (HWND)(/*HWND_MESSAGE*/-3 | 0x2), 0, 0, 0, 0, 3u);
+        SetWindowPos(wndParms.hwnd, (HWND)(unsigned int)(/*HWND_MESSAGE*/-3 | 0x2), 0, 0, 0, 0, 3u);
     }
     else if (wndParms.borderless)
     {

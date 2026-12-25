@@ -4468,7 +4468,7 @@ void __thiscall pulse_sum_constraint_solver::execute_constraint_solver(rigid_bod
     int v24; // eax
     rigid_body *v25; // ebx
     pulse_sum_node *v26; // edi
-    pulse_sum_node **m_last_next_ptr; // edx
+    Ptr32<pulse_sum_node> *m_last_next_ptr; // edx
     rigid_body_constraint_point *i2; // edi
     rigid_body_constraint_hinge *i3; // edi
     rigid_body_constraint_distance *i4; // edi

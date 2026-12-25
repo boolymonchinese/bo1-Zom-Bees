@@ -550,7 +550,7 @@ LABEL_13:
         if ( lineBuffer[i] == 10 )
             break;
     }
-    if ( (unsigned __int8 *)(i + 1) == lineBufferEndPos )
+    if ( (unsigned __int8 *)(unsigned int)(i + 1) == lineBufferEndPos )
         goto LABEL_13;
     lineBuffer[i] = 0;
     if (lineBuffer[i + 1] == 13)

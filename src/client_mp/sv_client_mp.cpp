@@ -878,7 +878,7 @@ void __cdecl SV_DirectConnect(netadr_t from)
         svs.challenges[i].connected = 1;
         if (g_password)
         {
-            if (*(_BYTE *)g_password->current.integer)
+            if (*(_BYTE *)(unsigned int)g_password->current.integer)
             {
                 string = g_password->current.string;
                 if (I_strcmp(Info_ValueForKey(userinfo, "password"), string))

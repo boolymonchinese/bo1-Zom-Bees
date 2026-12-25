@@ -4609,7 +4609,7 @@ void    CG_DrawPlayerStance(
     v19 = hud_fade_stance->current.value * 1000.0;
     //fadeAlpha = DOUBLE_9_313225746154785eN10;
     fadeAlpha = 9.313225746154785e-10;
-    cgs = (const cgs_t *)(int)(v19 + 9.313225746154785e-10);
+    cgs = (const cgs_t *)(unsigned int)(int)(v19 + 9.313225746154785e-10);
     x = cgs;
     y = CG_FadeHudMenu(localClientNum, hud_fade_stance, cgameGlob->stanceFadeTime, (int)cgs);
     if ( y != 0.0 )

@@ -6887,7 +6887,7 @@ void    VEH_UpdatePath(gentity_s *ent)
             }
             G_VehUpdatePathPos(&nextVpp, -1);
         }
-        if (*(_BYTE *)g_vehicleDrawPath->current.integer && *(_BYTE *)g_vehicleDrawPath->current.integer == 49)
+        if (*(_BYTE *)(unsigned int)g_vehicleDrawPath->current.integer && *(_BYTE *)(unsigned int)g_vehicleDrawPath->current.integer == 49)
             VP_DrawPath(&nextVpp);
         if (veh->pathPos.endOfPath && (veh->flags & 0x100) == 0)
             veh->speed = 0.0f;
@@ -10069,8 +10069,8 @@ void __cdecl CMD_VEH_SetGunnerTargetEnt(scr_entref_t entref)
     v3[2] = targetOffset[2];
     veh->gunnerTargets[gunnerIndex].targetOrigin[0] = 0.0f;
     targetOrigin = (int)veh->gunnerTargets[gunnerIndex].targetOrigin;
-    *(unsigned int *)(targetOrigin + 4) = 0;
-    *(unsigned int *)(targetOrigin + 8) = 0;
+    *(unsigned int *)(unsigned int)(targetOrigin + 4) = 0;
+    *(unsigned int *)(unsigned int)(targetOrigin + 8) = 0;
 }
 
 void __cdecl CMD_VEH_ClearGunnerTarget(scr_entref_t entref)

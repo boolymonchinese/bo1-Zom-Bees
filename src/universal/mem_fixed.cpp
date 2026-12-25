@@ -54,7 +54,7 @@ _fixed_heapnode *__cdecl Hunk_FixedInit(
         v8 = 4;
     else
         v8 = *scheme_specific_data;
-    buffer[5].next = (_fixed_heapnode *)v8;
+    buffer[5].next = (_fixed_heapnode *)(unsigned int)v8;
     count = (size - 28) / (unsigned int)&buffer[5].next[1];
     node = buffer + 7;
     buffer[6].next = buffer + 7;

@@ -4841,7 +4841,7 @@ void __cdecl R_AddWorldSurfacesPortalWalk(int cameraCellIndex)
                         {
                             __debugbreak();
                         }
-                        v6[v5++] = (GfxCell *)j;
+                        v6[v5++] = (GfxCell *)(unsigned int)j;
                     }
                 }
                 dpvsGlob.farPlaneEnabled = 0;

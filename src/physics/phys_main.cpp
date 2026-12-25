@@ -1065,7 +1065,7 @@ PhysObjUserData * Phys_CreateUserBody(float *position, int id, PhysicsGeomType g
                 }
             }
             Sys_LeaveCriticalSection(CRITSECT_PHYSICS);
-            return (PhysObjUserData *)bodyId;
+            return (PhysObjUserData *)(unsigned int)bodyId;
         }
         else
         {
@@ -1158,7 +1158,7 @@ PhysObjUserData * Phys_CreateBodyFromState(
             if (&physGlob == (PhysGlob *)i.m_ptr)
                 break;
             userData = (PhysObjUserData *)&i.m_ptr[2];
-            if (i.m_ptr[29].m_next_T_internal == (phys_free_list<PhysObjUserData>::T_internal_base *)state->id)
+            if (i.m_ptr[29].m_next_T_internal == (phys_free_list<PhysObjUserData>::T_internal_base *)(unsigned int)state->id)
             {
                 destroy_gjk_geom(gjk_geom_list);
                 ++userData->refcount;
@@ -1325,7 +1325,7 @@ PhysObjUserData * Phys_CreateBodyFromState(
 
     Sys_LeaveCriticalSection(CRITSECT_PHYSICS);
 
-    return (PhysObjUserData *)bodyId;
+    return (PhysObjUserData *)(unsigned int)bodyId;
 }
 
 void    phys_full_inverse(phys_mat44 *dest, const phys_mat44 *source)

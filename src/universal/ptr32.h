@@ -67,7 +67,7 @@ inline void *Ptr32Decode(uint32_t off)
     if (!off)
         return nullptr;
     if (off >= kPtr32Sentinel)
-        return reinterpret_cast<void *>(static_cast<intptr_t>(static_cast<int32_t>(off)));
+        return reinterpret_cast<void *>((unsigned int)static_cast<intptr_t>(static_cast<int32_t>(off)));
     return reinterpret_cast<void *>(g_ptr32Base + off);
 }
 } // namespace bo1

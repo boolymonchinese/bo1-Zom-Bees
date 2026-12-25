@@ -1010,7 +1010,7 @@ LABEL_8:
             }
         }
         v9 = &v11 + 4 * v21 - 4;
-        if ( v9[1] != (const SimplePlaneIntersection *)v19
+        if ( v9[1] != (const SimplePlaneIntersection *)(unsigned int)v19
             && !Assert_MyHandler(
                         "c:\\projects_pc\\cod\\codsrc\\src\\qcommon\\../../common/brush_edges.cpp",
                         314,

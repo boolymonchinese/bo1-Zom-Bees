@@ -1542,7 +1542,7 @@ PhysObjUserData *__cdecl Phys_GetUserData(int id)
 {
     iassert(id);
 
-    return (PhysObjUserData *)id;
+    return (PhysObjUserData *)(unsigned int)id;
 }
 
 int __cdecl get_physics_contents_mask(char phys_env_collision_flags)
@@ -1577,12 +1577,12 @@ broad_phase_info *__cdecl allocate_bpi_env()
     do
     {
         first = G_BPM->m_list_bpi_env;
-        *(_DWORD *)(v1 + 56) = (DWORD)first;
+        *(_DWORD *)(unsigned int)(v1 + 56) = (DWORD)first;
     } while ((broad_phase_info *)_InterlockedCompareExchange(
         (volatile unsigned __int32 *)&G_BPM->m_list_bpi_env,
         v1,
         (signed __int32)first) != first);
-    return (broad_phase_info *)v1;
+    return (broad_phase_info *)(unsigned int)v1;
 }
 
 char are_intersecting(

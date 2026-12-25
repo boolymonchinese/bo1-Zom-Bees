@@ -1819,7 +1819,7 @@ void    RB_GenericFilterFX(const GfxViewInfo *viewInfo)
 LABEL_18:
             v108 = 0;
             v107 = 0;
-            imageSurface = (IDirect3DSurface9 *)p_genericFilter->passSampler0[i][j];
+            imageSurface = (IDirect3DSurface9 *)(unsigned int)p_genericFilter->passSampler0[i][j];
             imageSurface = (IDirect3DSurface9 *)((char *)imageSurface - 1);
             switch ( (unsigned int)imageSurface )
             {

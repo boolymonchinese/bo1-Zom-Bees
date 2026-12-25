@@ -451,7 +451,7 @@ void __cdecl FX_SpriteAdd(FxSprite *sprite)
     if ( count != (int)arr_cnt(g_sprites) )
     {
         memcpy(&g_sprites[count], sprite, sizeof(FxSprite));
-        g_spriteInfo.indices = (r_double_index_t *)(count + 1);
+        g_spriteInfo.indices = (r_double_index_t *)(unsigned int)(count + 1);
     }
 }
 

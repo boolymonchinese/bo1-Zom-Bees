@@ -971,8 +971,8 @@ XAnimParts *__cdecl XAnimLoadFile(char *name, void *(__cdecl *Alloc)(int), bool 
                             {
                                 v18 = v85[2 * animPartIndex];
                                 v19 = dataShort;
-                                *(unsigned int *)dataShort = *(unsigned int *)(v18 + 4);
-                                *((unsigned int *)v19 + 1) = *(unsigned int *)(v18 + 8);
+                                *(unsigned int *)dataShort = *(unsigned int *)(unsigned int)(v18 + 4);
+                                *((unsigned int *)v19 + 1) = *(unsigned int *)(unsigned int)(v18 + 8);
                                 ++animPartIndex;
                                 dataShort += 4;
                             }

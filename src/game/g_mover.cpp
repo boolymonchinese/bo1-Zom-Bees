@@ -321,7 +321,7 @@ void __cdecl DeleteConstraint(int rope_index)
             && constraint->rope_index == rope_index
             && constraint->constraintHandle )
         {
-            phys_sys::destroy((rigid_body_constraint_distance *const)constraint->constraintHandle);
+            phys_sys::destroy((rigid_body_constraint_distance *const)(unsigned int)constraint->constraintHandle);
             constraint->constraintHandle = 0;
             break;
         }
@@ -641,7 +641,7 @@ void __cdecl G_CreatePhysicsObject(gentity_s *ent)
         ent->physObjId = physObjId;
         if ( physObjId )
         {
-            userData = (PhysObjUserData *)physObjId;
+            userData = (PhysObjUserData *)(unsigned int)physObjId;
             if ( userData->refcount == 1 )
             {
                 direction[0] = ent->s.lerp.apos.trDelta[0];

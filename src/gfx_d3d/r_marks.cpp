@@ -77,7 +77,7 @@ void __cdecl R_BoxSurfaces_r(
         cellIndex = node->cellIndex;
         if ( cellIndex - cellCount < 0 )
             break;
-        side = (const cplane_s *)BoxOnPlaneSide(
+        side = (const cplane_s *)(unsigned int)BoxOnPlaneSide(
                                                              mins,
                                                              maxs,
                                                              &rgp.world->dpvsPlanes.planes[cellIndex - cellCount]);
@@ -505,7 +505,7 @@ void __cdecl R_BoxStaticModels_r(
         cellIndex = node->cellIndex;
         if ( cellIndex - cellCount < 0 )
             break;
-        side = (const cplane_s *)BoxOnPlaneSide(
+        side = (const cplane_s *)(unsigned int)BoxOnPlaneSide(
                                                              mins,
                                                              maxs,
                                                              &rgp.world->dpvsPlanes.planes[cellIndex - cellCount]);

@@ -183,7 +183,7 @@ char *__cdecl UILocalVar_GetString(const UILocalVar *var, char *stringBuf, unsig
             {
                 __debugbreak();
             }
-            return (char *)var->u.integer;
+            return (char *)(unsigned int)var->u.integer;
         }
     }
     else

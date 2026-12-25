@@ -75,21 +75,21 @@ double __thiscall phys_contact_manifold::compute_convex_poly_area()
     v2 = *m_list_contact_point;
     v3 = (int *)(m_list_contact_point + 1);
     v4 = (int)&m_list_contact_point[this->m_list_contact_point_count - 1];
-    if ( m_list_contact_point + 1 != (Ptr32<contact_manifold_mesh_point> *)v4 )
+    if ( m_list_contact_point + 1 != (Ptr32<contact_manifold_mesh_point> *)(unsigned int)v4 )
     {
         do
         {
             v5 = v3[1];
             v6 = *v3;
-            v7 = *(float *)(v5 + 16) - *(float *)(*v3++ + 16);
+            v7 = *(float *)(unsigned int)(v5 + 16) - *(float *)(unsigned int)(*v3++ + 16);
             v9 = v7;
-            v10 = *(float *)(v5 + 20) - *(float *)(v6 + 20);
-            v11 = *(float *)(v6 + 16) - v2->m_contact_p.x;
-            v12 = *(float *)(v6 + 20) - v2->m_contact_p.y;
+            v10 = *(float *)(unsigned int)(v5 + 20) - *(float *)(unsigned int)(v6 + 20);
+            v11 = *(float *)(unsigned int)(v6 + 16) - v2->m_contact_p.x;
+            v12 = *(float *)(unsigned int)(v6 + 20) - v2->m_contact_p.y;
             v13 = v11 * v10 - v12 * v9;
             area = v13 + area;
         }
-        while ( v3 != (int *)v4 );
+        while ( v3 != (int *)(unsigned int)v4 );
     }
     areaa = area * 0.5;
     result = areaa;
@@ -407,10 +407,10 @@ void __thiscall phys_contact_manifold::generate_convex_poly_internal()
                     v7 = (int)*(m_list_contact_point - 1);
                     v8 = (unsigned int)(m_list_contact_point - 1);
                     p_x = &(*(m_list_contact_point - 2))->m_contact_p.x;
-                    e2.x = v6->m_contact_p.x - *(float *)(v7 + 16);
-                    e2.y = v6->m_contact_p.y - *(float *)(v7 + 20);
-                    e1.x = *(float *)(v7 + 16) - *p_x;
-                    e1.y = *(float *)(v7 + 20) - p_x[1];
+                    e2.x = v6->m_contact_p.x - *(float *)(unsigned int)(v7 + 16);
+                    e2.y = v6->m_contact_p.y - *(float *)(unsigned int)(v7 + 20);
+                    e1.x = *(float *)(unsigned int)(v7 + 16) - *p_x;
+                    e1.y = *(float *)(unsigned int)(v7 + 20) - p_x[1];
                     if ( phys_contact_manifold::rht(&e1, &e2, 0.1156, 0.00030458649) )
                         break;
                     --m_list_contact_point;
@@ -453,10 +453,10 @@ void __thiscall phys_contact_manifold::generate_convex_poly_internal()
                     v14 = (int)*(m_list_contact_point - 1);
                     v15 = (unsigned int)(m_list_contact_point - 1);
                     v16 = &(*(m_list_contact_point - 2))->m_contact_p.x;
-                    e1.x = v13->m_contact_p.x - *(float *)(v14 + 16);
-                    e1.y = v13->m_contact_p.y - *(float *)(v14 + 20);
-                    e2.x = *(float *)(v14 + 16) - *v16;
-                    e2.y = *(float *)(v14 + 20) - v16[1];
+                    e1.x = v13->m_contact_p.x - *(float *)(unsigned int)(v14 + 16);
+                    e1.y = v13->m_contact_p.y - *(float *)(unsigned int)(v14 + 20);
+                    e2.x = *(float *)(unsigned int)(v14 + 16) - *v16;
+                    e2.y = *(float *)(unsigned int)(v14 + 20) - v16[1];
                     if ( phys_contact_manifold::rht(&e2, &e1, 0.1156, 0.00030458649) )
                         break;
                     --m_list_contact_point;
@@ -627,9 +627,9 @@ void __thiscall phys_contact_manifold_process::intersect_poly_segment(
     v31 = t_exit * dir_4;
     v34 = p0->x + v28;
     v24 = v31 + p0->y;
-    *(float *)(v23 + 16) = v34;
+    *(float *)(unsigned int)(v23 + 16) = v34;
     v37 = v24;
-    *(float *)(v23 + 20) = v37;
+    *(float *)(unsigned int)(v23 + 20) = v37;
 }
 
 // aislop
@@ -1621,7 +1621,7 @@ char *__thiscall phys_memory_heap::fast_align_start(int alignment, const char *e
 {
     char *result; // eax
 
-    result = (char *)(~(alignment - 1) & (int)&this->m_buffer_cur[alignment - 1]);
+    result = (char *)(unsigned int)(~(alignment - 1) & (int)&this->m_buffer_cur[alignment - 1]);
     this->m_buffer_cur = result;
     if ( result >= this->m_buffer_end )
     {

@@ -2878,9 +2878,9 @@ void    R_WaterSimulationSkinMesh(const WaterSimulationCmd *cmd)
             maxBox.u[3] = (unsigned int)R_LockVertexBuffer(data.vertexBuffer, 0, 0, 0x1000u);
             if ( !maxBox.u[3] )
                 return;
-            maxBox.u[3] += 16 * *(unsigned int *)(tilev + 24);
-            maxBox.u[2] = *(unsigned int *)tilev;
-            maxBox.u[1] = *(unsigned int *)(tilev + 4);
+            maxBox.u[3] += 16 * *(unsigned int *)(unsigned int)(tilev + 24);
+            maxBox.u[2] = *(unsigned int *)(unsigned int)tilev;
+            maxBox.u[1] = *(unsigned int *)(unsigned int)(tilev + 4);
             minBox.v[2] = -FLT_MAX;
             minBox.v[3] = -FLT_MAX;
             maxBox.v[0] = -FLT_MAX;
@@ -2900,8 +2900,8 @@ void    R_WaterSimulationSkinMesh(const WaterSimulationCmd *cmd)
                 {
                     worldV = worldU + maxBox.u[2];
                     worldUV.u[3] = v + maxBox.u[1];
-                    worldUV.u[2] = worldU + *(unsigned int *)(tilev + 8);
-                    worldUV.u[1] = v + *(unsigned int *)(tilev + 12);
+                    worldUV.u[2] = worldU + *(unsigned int *)(unsigned int)(tilev + 8);
+                    worldUV.u[1] = v + *(unsigned int *)(unsigned int)(tilev + 12);
                     Float4LoadFloats(
                         ((float)(int)worldUV.u[2]),
                         ((float)(int)worldUV.u[1]),
@@ -3102,7 +3102,7 @@ void    R_WaterSimulationSkinMesh(const WaterSimulationCmd *cmd)
                     Float4LoadFloats(
                         (0.0),
                         (0.0),
-                        ((float)((float)*(__int16 *)&avgpos[8] / config.gridScale) - (float)*(int *)(tilev + 16)),
+                        ((float)((float)*(__int16 *)&avgpos[8] / config.gridScale) - (float)*(int *)(unsigned int)(tilev + 16)),
                         (0.0),
                         (float4 *)&finalPos.unitVec[1]);
                     v93 = (float)((float)(zoffset.v[1] + finalPos.v[1]) * posOffset.v[1]) + normalScale.v[1];

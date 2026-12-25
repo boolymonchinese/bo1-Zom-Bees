@@ -97,10 +97,10 @@ void *__thiscall phys_transient_allocator::allocate(
 
     transient_allocator_update_largest_size();
     v8 = ~(alignment - 1) & (int)&this->m_cur[alignment - 1];
-    if ((char *)(size + v8) <= this->m_end)
+    if ((char *)(unsigned int)(size + v8) <= this->m_end)
     {
-        this->m_cur = (char *)(size + v8);
-        ptr = (void *)v8;
+        this->m_cur = (char *)(unsigned int)(size + v8);
+        ptr = (void *)(unsigned int)v8;
     }
     else
     {
@@ -111,10 +111,10 @@ void *__thiscall phys_transient_allocator::allocate(
         //phys_transient_allocator::resize();
         this->resize();
         v7 = ~(alignment - 1) & (int)&this->m_cur[alignment - 1];
-        if ((char *)(size + v7) <= this->m_end)
+        if ((char *)(unsigned int)(size + v7) <= this->m_end)
         {
-            this->m_cur = (char *)(size + v7);
-            ptr = (void *)v7;
+            this->m_cur = (char *)(unsigned int)(size + v7);
+            ptr = (void *)(unsigned int)v7;
         }
         else
         {
@@ -156,7 +156,7 @@ void *__thiscall phys_transient_allocator::mt_allocate(
     transient_allocator_update_largest_size();
     //minspec_read_write_mutex::ReadLock(&this->m_mutex);
     this->m_mutex.ReadLock();
-    ptr = (void *)phys_transient_allocator::mt_allocate_internal(size, alignment);
+    ptr = (void *)(unsigned int)phys_transient_allocator::mt_allocate_internal(size, alignment);
     //minspec_read_write_mutex::ReadUnlock(&this->m_mutex);
     this->m_mutex.ReadUnlock();
     if (!ptr)
@@ -164,10 +164,10 @@ void *__thiscall phys_transient_allocator::mt_allocate(
         //minspec_read_write_mutex::WriteLock(&this->m_mutex);
         this->m_mutex.WriteLock();
         v8 = ~(alignment - 1) & (int)&this->m_cur[alignment - 1];
-        if ((char *)(size + v8) <= this->m_end)
+        if ((char *)(unsigned int)(size + v8) <= this->m_end)
         {
-            this->m_cur = (char *)(size + v8);
-            ptr = (void *)v8;
+            this->m_cur = (char *)(unsigned int)(size + v8);
+            ptr = (void *)(unsigned int)v8;
         }
         else
         {
@@ -177,10 +177,10 @@ void *__thiscall phys_transient_allocator::mt_allocate(
         {
             phys_transient_allocator::resize();
             v7 = ~(alignment - 1) & (int)&this->m_cur[alignment - 1];
-            if ((char *)(size + v7) <= this->m_end)
+            if ((char *)(unsigned int)(size + v7) <= this->m_end)
             {
-                this->m_cur = (char *)(size + v7);
-                ptr = (void *)v7;
+                this->m_cur = (char *)(unsigned int)(size + v7);
+                ptr = (void *)(unsigned int)v7;
             }
             else
             {

@@ -903,7 +903,7 @@ void __cdecl DynEnt_UpdateConstraints(int localClientNum, DynEntityClient *dynEn
                     switch ( c->type )
                     {
                         case CONSTRAINT_POINT:
-                            phys_sys::destroy((rigid_body_constraint_point *const)c->constraintHandle);
+                            phys_sys::destroy((rigid_body_constraint_point *const)(unsigned int)c->constraintHandle);
                             break;
                         case CONSTRAINT_DISTANCE:
                         case CONSTRAINT_ROPE:
@@ -915,10 +915,10 @@ void __cdecl DynEnt_UpdateConstraints(int localClientNum, DynEntityClient *dynEn
                                     Rope_RemoveAnchor(c->rope_index, 0);
                             }
                             c->rope_index = -1;
-                            phys_sys::destroy((rigid_body_constraint_distance *const)c->constraintHandle);
+                            phys_sys::destroy((rigid_body_constraint_distance *const)(unsigned int)c->constraintHandle);
                             break;
                         case CONSTRAINT_HINGE:
-                            phys_sys::destroy((rigid_body_constraint_hinge *const)c->constraintHandle);
+                            phys_sys::destroy((rigid_body_constraint_hinge *const)(unsigned int)c->constraintHandle);
                             break;
                         case CONSTRAINT_LIGHT:
                             for ( clientindex = 0; clientindex < 1; ++clientindex )
@@ -1044,7 +1044,7 @@ void    DynEnt_SetupConstraints(const DynEntityDef *dynEntDef)
                     }
                     if (!dynEnt1->physObjId)
                         continue;
-                    userData1 = (PhysObjUserData *)dynEnt1->physObjId;
+                    userData1 = (PhysObjUserData *)(unsigned int)dynEnt1->physObjId;
                     rb1 = userData1->body;
                     damage1 = DynEnt_GetDamage(dynEnt1, dedef1);
                     if (c->min_health && c->min_health < damage1)
@@ -1185,7 +1185,7 @@ void    DynEnt_SetupConstraints(const DynEntityDef *dynEntDef)
                 }
                 if (dynEnt2->physObjId)
                 {
-                    userData2 = (PhysObjUserData *)dynEnt2->physObjId;
+                    userData2 = (PhysObjUserData *)(unsigned int)dynEnt2->physObjId;
                     rb2 = userData2->body;
                     damage2 = DynEnt_GetDamage(dynEnt2, dedef2);
                     if (c->min_health && c->min_health < damage2)
@@ -1306,7 +1306,7 @@ int __cdecl DynEntCl_CreatePhysObj(
     dynEntClient->physObjId = physId;
     if ( physId )
     {
-        phys_user_data = (PhysObjUserData *)dynEntClient->physObjId;
+        phys_user_data = (PhysObjUserData *)(unsigned int)dynEntClient->physObjId;
         if ( phys_user_data->m_bpb->is_bpi() )
         {
             //bpi = broad_phase_base::get_bpi(phys_user_data->m_bpb);

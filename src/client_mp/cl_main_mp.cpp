@@ -373,22 +373,22 @@ void __cdecl CL_WriteDemoFromContinuousStateBuffer(int localClientNum, int conti
     v4 = (int)&LocalClientConnection->demoContinuousStateBuffer[continuousStateBufferIndex];
     MSG_Init(&buf, data, 4096);
     count = 48;
-    index = *(unsigned int *)(v4 + 16);
-    while ( index != *(unsigned int *)(v4 + 20) )
+    index = *(unsigned int *)(unsigned int)(v4 + 16);
+    while ( index != *(unsigned int *)(unsigned int)(v4 + 20) )
     {
         //BLOPS_NULLSUB();
-        memcpy((unsigned __int8 *)&dst, (unsigned __int8 *)(*(unsigned int *)(v4 + 12) + count * v8), count);
+        memcpy((unsigned __int8 *)&dst, (unsigned __int8 *)(*(unsigned int *)(unsigned int)(v4 + 12) + count * v8), count);
         CL_WriteDemoClientArchive(LocalClientConnection->demofile, 1u, &dst, index);
         index = (index + 1) % 256;
         ++v8;
     }
     buffer = 0;
     FS_WriteToDemo(&buffer, 1u, LocalClientConnection->demofile);
-    v6 = *(unsigned int *)v4;
+    v6 = *(unsigned int *)(unsigned int)v4;
     FS_WriteToDemo((char *)&v6, 4u, LocalClientConnection->demofile);
-    v6 = *(unsigned int *)(v4 + 8);
+    v6 = *(unsigned int *)(unsigned int)(v4 + 8);
     FS_WriteToDemo((char *)&v6, 4u, LocalClientConnection->demofile);
-    FS_WriteToDemo(*(Ptr32<char> *)(v4 + 4), *(unsigned int *)(v4 + 8), LocalClientConnection->demofile);
+    FS_WriteToDemo(*(Ptr32<char> *)(unsigned int)(v4 + 4), *(unsigned int *)(unsigned int)(v4 + 8), LocalClientConnection->demofile);
 }
 
 void __cdecl CL_StopRecord_f()
@@ -1763,7 +1763,7 @@ void __cdecl CL_DownloadsComplete(int localClientNum)
     else
     {
         Com_SyncThreads();
-        if ( fs_gameDirVar && *(_BYTE *)fs_gameDirVar->current.integer )
+        if ( fs_gameDirVar && *(_BYTE *)(unsigned int)fs_gameDirVar->current.integer )
         {
             v1 = va("%s/%s", fs_homepath->current.string, fs_gameDirVar->current.string);
             Sys_Mkdir(v1);

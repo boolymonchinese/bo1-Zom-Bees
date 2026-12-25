@@ -282,7 +282,7 @@ char *__cdecl Scr_GetNextCodepos(
                 if (top->type != 9 || gScrVmPub[inst].function_count >= 32)
                     goto LABEL_23;
                 *localId = 0;
-                result = (char *)top->u.intValue;
+                result = (char *)(unsigned int)top->u.intValue;
                 break;
             default:
                 goto LABEL_23;
@@ -859,7 +859,7 @@ const char *__cdecl Scr_GetStackThreadPos(
             {
                 __debugbreak();
             }
-            pos = (const char *)u.intValue;
+            pos = (const char *)(unsigned int)u.intValue;
         }
     }
     if (killThread)
@@ -1129,9 +1129,9 @@ void __cdecl VM_Notify(
                     }
                     tempValue = (VariableUnion *)GetVariableValueAddress(inst, notifyListEntry);
                     stackValue.intValue = tempValue->intValue;
-                    if (*(_BYTE *)(*(_DWORD *)tempValue->intValue - 1) == 119)
+                    if (*(_BYTE *)(*(_DWORD *)(unsigned int)tempValue->intValue - 1) == 119)
                     {
-                        size = **(Ptr32<char> *)stackValue.intValue;
+                        size = **(Ptr32<char> *)(unsigned int)stackValue.intValue;
                         if (size < 0
                             && !Assert_MyHandler(
                                 "C:\\projects_pc\\cod\\codsrc\\src\\clientscript\\cscr_vm.cpp",
@@ -1142,18 +1142,18 @@ void __cdecl VM_Notify(
                         {
                             __debugbreak();
                         }
-                        if (size > *(unsigned __int16 *)(stackValue.intValue + 4)
+                        if (size > *(unsigned __int16 *)(unsigned int)(stackValue.intValue + 4)
                             && !Assert_MyHandler(
                                 "C:\\projects_pc\\cod\\codsrc\\src\\clientscript\\cscr_vm.cpp",
                                 4084,
                                 0,
                                 "size <= stackValue->size\n\t%i, %i",
                                 size,
-                                *(unsigned __int16 *)(stackValue.intValue + 4)))
+                                *(unsigned __int16 *)(unsigned int)(stackValue.intValue + 4)))
                         {
                             __debugbreak();
                         }
-                        buf = (char *)(stackValue.intValue + 5 * (*(unsigned __int16 *)(stackValue.intValue + 4) - size) + 13);
+                        buf = (char *)(unsigned int)(stackValue.intValue + 5 * (*(unsigned __int16 *)(unsigned int)(stackValue.intValue + 4) - size) + 13);
                         for (currentValue = top; size; --currentValue)
                         {
                             if (currentValue->type == 7
@@ -1197,8 +1197,8 @@ void __cdecl VM_Notify(
                             {
                                 RuntimeError(
                                     inst,
-                                    *(Ptr32<char> *)stackValue.intValue,
-                                    **(Ptr32<char> *)stackValue.intValue - size + 3,
+                                    *(Ptr32<char> *)(unsigned int)stackValue.intValue,
+                                    **(Ptr32<char> *)(unsigned int)stackValue.intValue - size + 3,
                                     gScrVarPub[inst].error_message,
                                     gScrVmGlob[inst].dialog_error_message);
                                 Scr_ClearErrorMessage(inst);
@@ -1221,7 +1221,7 @@ void __cdecl VM_Notify(
                                 goto next;
                             }
                         }
-                        ++ * (_DWORD *)stackValue.intValue;
+                        ++ * (_DWORD *)(unsigned int)stackValue.intValue;
                         bNoStack = 1;
                     }
                     else
@@ -1279,7 +1279,7 @@ void __cdecl VM_Notify(
                         {
                             __debugbreak();
                         }
-                        size = *(unsigned __int16 *)(stackValue.intValue + 4);
+                        size = *(unsigned __int16 *)(unsigned int)(stackValue.intValue + 4);
                         newSize = size;
                         currentValue = top;
                         do
@@ -1310,19 +1310,19 @@ void __cdecl VM_Notify(
                         }
                         len = 5 * size;
                         bufLen = 5 * newSize + 13;
-                        if (!MT_Realloc(inst, *(unsigned __int16 *)(stackValue.intValue + 6), bufLen))
+                        if (!MT_Realloc(inst, *(unsigned __int16 *)(unsigned int)(stackValue.intValue + 6), bufLen))
                         {
                             newStackValue = (VariableStackBuffer *)MT_Alloc(bufLen, 1, inst);
                             newStackValue->bufLen = bufLen;
-                            newStackValue->pos = *(Ptr32<const char> *)stackValue.intValue;
-                            newStackValue->localId = *(_DWORD *)(stackValue.intValue + 8);
-                            memcpy((unsigned __int8 *)newStackValue->buf, (unsigned __int8 *)(stackValue.intValue + 13), len);
-                            MT_Free((uint8*)stackValue.intValue, *(unsigned __int16 *)(stackValue.intValue + 6), inst);
+                            newStackValue->pos = *(Ptr32<const char> *)(unsigned int)stackValue.intValue;
+                            newStackValue->localId = *(_DWORD *)(unsigned int)(stackValue.intValue + 8);
+                            memcpy((unsigned __int8 *)newStackValue->buf, (unsigned __int8 *)(unsigned int)(stackValue.intValue + 13), len);
+                            MT_Free((uint8*)(unsigned int)stackValue.intValue, *(unsigned __int16 *)(unsigned int)(stackValue.intValue + 6), inst);
                             stackValue.intValue = (int)newStackValue;
                             tempValue->intValue = (int)newStackValue;
                         }
-                        *(_WORD *)(stackValue.intValue + 4) = newSize;
-                        buf = (char *)(stackValue.intValue + len + 13);
+                        *(_WORD *)(unsigned int)(stackValue.intValue + 4) = newSize;
+                        buf = (char *)(unsigned int)(stackValue.intValue + len + 13);
                         newSize -= size;
                         if (!newSize
                             && !Assert_MyHandler(
@@ -1353,7 +1353,7 @@ void __cdecl VM_Notify(
                             buf += 4;
                             --newSize;
                         } while (newSize);
-                        if (&buf[-stackValue.intValue] != (char *)bufLen
+                        if (&buf[-stackValue.intValue] != (char *)(unsigned int)bufLen
                             && !Assert_MyHandler(
                                 "C:\\projects_pc\\cod\\codsrc\\src\\clientscript\\cscr_vm.cpp",
                                 4217,
@@ -2126,7 +2126,7 @@ const char *__cdecl Scr_ReadCodePos(scriptInstance_t inst, const char **pos)
 
     v3 = *(unsigned int *)*pos;
     *pos += 4;
-    return (const char *)v3;
+    return (const char *)(unsigned int)v3;
 }
 
 unsigned int __cdecl GetDummyObject(scriptInstance_t inst)
@@ -3122,8 +3122,8 @@ void __cdecl Scr_GetVector(unsigned int index, float *vectorValue, scriptInstanc
         value = &gScrVmPub[inst].top[-(int)index];
         if (value->type == 4)
         {
-            intValue = (float *)value->u.intValue;
-            *vectorValue = *(float *)value->u.intValue;
+            intValue = (float *)(unsigned int)value->u.intValue;
+            *vectorValue = *(float *)(unsigned int)value->u.intValue;
             vectorValue[1] = intValue[1];
             vectorValue[2] = intValue[2];
             return;
@@ -5030,7 +5030,7 @@ thread_return:
             v97 = v3;
             v3.type = (int)localFs.top;
             localFs.top[1].u.intValue = v3.u.intValue;
-            *(_DWORD *)(v3.type + 12) = v97.type;
+            *(_DWORD *)(unsigned int)(v3.type + 12) = v97.type;
             ++localFs.top;
             ++localFs.pos;
             continue;
@@ -5213,7 +5213,7 @@ thread_return:
             v94 = VariableField;
             VariableField.type = (int)localFs.top;
             localFs.top[1].u.intValue = VariableField.u.intValue;
-            *(_DWORD *)(VariableField.type + 12) = v94.type;
+            *(_DWORD *)(unsigned int)(VariableField.type + 12) = v94.type;
             ++localFs.top;
             continue;
         case OP_EvalLevelFieldVariableRef:
@@ -5452,7 +5452,7 @@ CallBuiltin:
             gScrVmPub[inst].top = localFs.top;
             {
                 SvProfBuiltin svProfBuiltin(builtinIndex); // mod (L43): bo1_mod_svprof
-                ((void (*)(void))gScrCompilePub[inst].func_table[builtinIndex])();
+                ((void (*)(void))(unsigned int)gScrCompilePub[inst].func_table[builtinIndex])();
             }
             goto post_builtin;
         case OP_CallBuiltinMethod0:
@@ -5586,7 +5586,7 @@ negWait:
             //((void(__cdecl *)(_DWORD, int))gScrCompilePub[inst].func_table[builtinIndex])(*(_DWORD *)&entref.entnum, entref.client);
             {
                 SvProfBuiltin svProfBuiltin(builtinIndex); // mod (L43): bo1_mod_svprof
-                ((void(*)(scr_entref_t))gScrCompilePub[inst].func_table[builtinIndex]) (entref);
+                ((void(*)(scr_entref_t))(unsigned int)gScrCompilePub[inst].func_table[builtinIndex]) (entref);
             }
 post_builtin:
             localFs.top = gScrVmPub[inst].top;

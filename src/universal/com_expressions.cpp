@@ -1028,7 +1028,7 @@ expressionEntry *__cdecl Expression_StringOperand(const char *str, ExpressionAll
     entry->data.op = OP_MULTIPLY;
     entry->data.operand.internals.intVal = (int)&entry[1];
     v5 = str;
-    intVal = (_BYTE *)entry->data.operand.internals.intVal;
+    intVal = (_BYTE *)(unsigned int)entry->data.operand.internals.intVal;
     do
     {
         v2 = *v5;

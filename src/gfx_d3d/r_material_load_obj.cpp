@@ -2697,12 +2697,12 @@ LABEL_22:
     if ( v22[0] )
     {
         v13 = 0;
-        v6 = (const char *)(*(int (__stdcall **)(unsigned int))(*(unsigned int *)v22[0] + 12))(v22[0]);
+        v6 = (const char *)(unsigned int)(*(int (__stdcall **)(unsigned int))(*(unsigned int *)v22[0] + 12))(v22[0]);
         if ( I_stristr(v6, "error") )
             v12 = Com_ScriptError;
         else
             v12 = Com_ScriptWarning;
-        errorMessage = (char *)(*(int (__stdcall **)(unsigned int))(*(unsigned int *)v22[0] + 12))(v22[0]);
+        errorMessage = (char *)(unsigned int)(*(int (__stdcall **)(unsigned int))(*(unsigned int *)v22[0] + 12))(v22[0]);
         Material_FileIncludeFileAndLineNumber(&prog, errorMessage, &fileName, lineNumber);
         if ( v12 )
         {
@@ -2741,12 +2741,12 @@ LABEL_22:
             Hunk_FreeTempMemory(shaderString);
             return 0;
         }
-        (*(void (__stdcall **)(int))(*(unsigned int *)v18 + 8))(v18);
+        (*(void (__stdcall **)(int))(*(unsigned int *)(unsigned int)v18 + 8))(v18);
         Material_CacheShaderDX(shaderString, shaderTextLen, entryPoint, target, shader, 0);
         goto LABEL_22;
     }
     if ( v18 )
-        (*(void (__stdcall **)(int))(*(unsigned int *)v18 + 8))(v18);
+        (*(void (__stdcall **)(int))(*(unsigned int *)(unsigned int)v18 + 8))(v18);
     Com_ScriptError("%s compilation failed - NULL shader\n", dest);
     Hunk_FreeTempMemory(shaderString);
     return 0;

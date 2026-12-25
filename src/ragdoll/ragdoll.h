@@ -208,7 +208,7 @@ void __cdecl Ragdoll_Shutdown();
 
 inline RagdollBody *__cdecl Ragdoll_HandleBody(int handle)
 {
-    return (RagdollBody *)handle;
+    return (RagdollBody *)(unsigned int)handle;
 }
 
 extern const dvar_t *ragdoll_enable;

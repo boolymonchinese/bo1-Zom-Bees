@@ -371,9 +371,9 @@ void __cdecl Scr_GetValueString(scriptInstance_t inst, unsigned int localId, Var
         sprintf(
             s,
             "(%g, %g, %g)",
-            *(float *)value->u.intValue,
-            *(float *)(value->u.intValue + 4),
-            *(float *)(value->u.intValue + 8));
+            *(float *)(unsigned int)value->u.intValue,
+            *(float *)(unsigned int)(value->u.intValue + 4),
+            *(float *)(unsigned int)(value->u.intValue + 8));
         break;
     case 5:
         Com_sprintf(s, len, "%g", value->u.floatValue);
@@ -382,7 +382,7 @@ void __cdecl Scr_GetValueString(scriptInstance_t inst, unsigned int localId, Var
         Com_sprintf(s, len, "%i", value->u.intValue);
         break;
     case 9:
-        Scr_GetCodePos(inst, (const char *)(value->u.intValue - 1), 1u, s, len);
+        Scr_GetCodePos(inst, (const char *)(unsigned int)(value->u.intValue - 1), 1u, s, len);
         break;
     case 0xB:
         intValue = (unsigned __int16)value->u.intValue;

@@ -2857,7 +2857,7 @@ unsigned int R_CalculateVertexStream2Usage()
     {
         v2 = &s_world.dpvs.surfaces[i];
         if ( v2->tris.stream2ByteOffset )
-            v2->tris.stream2ByteOffset = *(unsigned int *)(v2->tris.stream2ByteOffset + 4);
+            v2->tris.stream2ByteOffset = *(unsigned int *)(unsigned int)(v2->tris.stream2ByteOffset + 4);
         else
             v2->tris.stream2ByteOffset = -1;
     }

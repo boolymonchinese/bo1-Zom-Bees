@@ -1952,7 +1952,7 @@ void    MissileImpact(gentity_s *ent, trace_t *trace, float *dir, float *endpos)
                             szSpawnedGrenadeWeaponName = weapDef->szSpawnedGrenadeWeaponName;
                             v46 = szSpawnedGrenadeWeaponName + 1;
                             szSpawnedGrenadeWeaponName += strlen(szSpawnedGrenadeWeaponName) + 1;
-                            v45 = (const char *)(szSpawnedGrenadeWeaponName - v46);
+                            v45 = (const char *)(unsigned int)(szSpawnedGrenadeWeaponName - v46);
                             v44 = szSpawnedGrenadeWeaponName != v46 && (other->s.number || other->client);
                             isExplodingCrossbowBolt = v44;
                             boneName = 0;

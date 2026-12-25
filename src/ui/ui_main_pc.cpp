@@ -989,7 +989,7 @@ int __cdecl UI_JoinMod_HandleKey(int flags, int key)
     else
     {
         nextJoinModa = ui_browserMod->current.integer + 1;
-        if ( (const char *)nextJoinModa == sharedUiInfo.modList[63].modDescr )
+        if ( (const char *)(unsigned int)nextJoinModa == sharedUiInfo.modList[63].modDescr )
             nextJoinModa = -2;
     }
     if ( (nextJoinModa < -2 || nextJoinModa > 64)
@@ -1271,7 +1271,7 @@ Material *__cdecl UI_GetLevelShot(int index)
         sharedUiInfo.mapList[index].timeToBeat[31] = (int)Material_RegisterHandle(
                                                                                                                 (char *)&sharedUiInfo.mapList[index].mapPackTypeIndex,
                                                                                                                 3);
-    return (Material *)sharedUiInfo.mapList[index].timeToBeat[31];
+    return (Material *)(unsigned int)sharedUiInfo.mapList[index].timeToBeat[31];
 }
 
 void __cdecl UI_DrawMapPreview(int contextIndex, const rectDef_s *rect, const float *color)

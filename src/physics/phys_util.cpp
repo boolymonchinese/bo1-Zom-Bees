@@ -471,14 +471,14 @@ void    nuge::apply_ballistic_target(
                 v24 = *((_DWORD *)v23 - 2);
                 if (v24)
                 {
-                    s_ = *(float *)(v24 + 240);
+                    s_ = *(float *)(unsigned int)(v24 + 240);
                     s1_ = s_ * s_;
                     B = 1.0 / s1_ + B;
                 }
                 v25 = *((_DWORD *)v23 - 1);
                 if (v25)
                 {
-                    s_ = *(float *)(v25 + 240);
+                    s_ = *(float *)(unsigned int)(v25 + 240);
                     s1_ = s_ * s_;
                     B = 1.0 / s1_ + B;
                 }
@@ -491,7 +491,7 @@ void    nuge::apply_ballistic_target(
                 v26 = *((_DWORD *)v23 + 1);
                 if (v26)
                 {
-                    s_ = *(float *)(v26 + 240);
+                    s_ = *(float *)(unsigned int)(v26 + 240);
                     s1_ = s_ * s_;
                     B = 1.0 / s1_ + B;
                 }

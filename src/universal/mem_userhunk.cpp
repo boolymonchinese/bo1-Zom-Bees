@@ -429,7 +429,7 @@ int __cdecl Hunk_UserDefaultAlloc(HunkUserDefault *user, unsigned int size, int 
         {
             __debugbreak();
         }
-        Z_VirtualCommit((char *)current->locked, range, user->hunkUser.type);
+        Z_VirtualCommit((char *)(unsigned int)current->locked, range, user->hunkUser.type);
         current->locked += range;
     }
     if ((user->hunkUser.flags & 8) != 0)

@@ -429,8 +429,8 @@ void __cdecl render_debug_brushes()
                 {
                     RB_CheckTessOverflow(num_indices, 3 * (num_indices - 2));
                     v2 = (int)brush->verts[debug_brush_info->indices[first_vertex_index]];
-                    *(_QWORD *)&verts[0][0] = *(_QWORD *)v2;
-                    verts[0][2] = *(float *)(v2 + 8);
+                    *(_QWORD *)&verts[0][0] = *(_QWORD *)(unsigned int)v2;
+                    verts[0][2] = *(float *)(unsigned int)(v2 + 8);
                     v1 = brush->verts[debug_brush_info->indices[first_vertex_index + 1]];
                     verts[1][0] = *v1;
                     verts[1][1] = v1[1];

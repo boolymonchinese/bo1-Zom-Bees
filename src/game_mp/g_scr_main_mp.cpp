@@ -392,7 +392,7 @@ void __cdecl GScr_SetScriptsForPathNode(scriptInstance_t inst, pathnode_t *loadN
                     Hunk_SetDataForFile(
                         1,
                         animscript,
-                        (void *)loadNode->constant.animscriptfunc,
+                        (void *)(unsigned int)loadNode->constant.animscriptfunc,
                         (void *(__cdecl *)(int))GScr_AnimscriptAlloc);
                 }
                 if ( !loadNode->constant.animscriptfunc )

@@ -1915,7 +1915,7 @@ void __cdecl destroy_broad_phase_info_list(broad_phase_info *list_bpi)
             p_g_list_broad_phase_info->debug_remove((phys_free_list<broad_phase_info>::T_internal *)p_m_gjk_geom);
             v5 = (unsigned int *)*((unsigned int *)p_m_gjk_geom + 1);
             v6 = *(unsigned int *)p_m_gjk_geom;
-            *(unsigned int *)(v6 + 4) = (unsigned int)v5;
+            *(unsigned int *)(unsigned int)(v6 + 4) = (unsigned int)v5;
             *v5 = v6;
             PMM_FREE((unsigned __int8 *)p_m_gjk_geom, 0x90u, 0x10u);
             v1 = m_list_bpb_next;
@@ -2764,12 +2764,12 @@ void    broad_phase_group::collision_prolog()
     m_rbvm = v2->m_rbvm;
     if (m_rbvm)
     {
-        rb_mat = (const phys_mat44 *)m_rbvm->m_wheels.m_alloc_count;
+        rb_mat = (const phys_mat44 *)(unsigned int)m_rbvm->m_wheels.m_alloc_count;
         //v34 = (phys_wheel_collide_info *)phys_transient_allocator::mt_allocate(&G_BPM->g_collision_memory_buffer, m_rbvm->m_wheels.m_alloc_count << 6, 16, 0, "broad phase collision out of memory.");
         v34 = (phys_wheel_collide_info *)G_BPM->g_collision_memory_buffer.mt_allocate(m_rbvm->m_wheels.m_alloc_count << 6, 16, 0, "broad phase collision out of memory.");
         m_buffer = (int)v2->m_rbvm->m_wheels.m_buffer;
         v2->m_list_wci = v34;
-        if (*(int *)(m_buffer + 20) <= 0
+        if (*(int *)(unsigned int)(m_buffer + 20) <= 0
             && _tlAssert(
                 "c:\\projects_pc\\cod\\codsrc\\tl\\physics\\include\\phys_array_base.inc",
                 118,
@@ -2778,7 +2778,7 @@ void    broad_phase_group::collision_prolog()
         {
             __debugbreak();
         }
-        half_dims_12 = (const phys_mat44 *)(***(_DWORD ***)(m_buffer + 16) + 48);
+        half_dims_12 = (const phys_mat44 *)(***(_DWORD ***)(unsigned int)(m_buffer + 16) + 48);
         v36 = 0;
         *(float *)&i = 0.0;
         if ((int)rb_mat > 0)
@@ -2870,7 +2870,7 @@ void    broad_phase_group::collision_prolog()
                     v51 = p1.x;
                 v79 = v51;
                 LODWORD(v80) += 64;
-                v2 = (broad_phase_group *)wheel_count;
+                v2 = (broad_phase_group *)(unsigned int)wheel_count;
                 aabb2_max.x = v79;
                 v52 = i + 1 < (int)rb_mat;
                 aabb2_max.y = v78;
@@ -2939,7 +2939,7 @@ void __thiscall broad_phase_group::collision_epilog()
             {
                 v3 = &v1->m_list_wci[v7];
                 m_buffer = (int)v1->m_rbvm->m_wheels.m_buffer;
-                if ( v2 < 0 || v2 >= *(unsigned int *)(m_buffer + 20) )
+                if ( v2 < 0 || v2 >= *(unsigned int *)(unsigned int)(m_buffer + 20) )
                 {
                     if ( _tlAssert(
                                  "c:\\projects_pc\\cod\\codsrc\\tl\\physics\\include\\phys_array_base.inc",
@@ -2951,7 +2951,7 @@ void __thiscall broad_phase_group::collision_epilog()
                     }
                 }
                 //phys_wheel_collide_info::collision_epilog(v3,(int)&savedregs, *(rigid_body_constraint_wheel **)(*(unsigned int *)(m_buffer + 16) + 4 * v2));
-                v3->collision_epilog(*(rigid_body_constraint_wheel **)(*(unsigned int *)(m_buffer + 16) + 4 * v2));
+                v3->collision_epilog(*(rigid_body_constraint_wheel **)(*(unsigned int *)(unsigned int)(m_buffer + 16) + 4 * v2));
                 ++v7;
                 if ( ++v2 >= wheel_count )
                     break;
@@ -3223,11 +3223,11 @@ void __thiscall axis_aligned_sweep_and_prune::remove(
 
     for ( i = (int)*list_ap; *list_ap; i = (int)*list_ap )
     {
-        if ( *(Ptr32<axis_aligned_sweep_and_prune::sap_node> *)i == node
-            || *(Ptr32<axis_aligned_sweep_and_prune::sap_node> *)(i + 4) == node )
+        if ( *(Ptr32<axis_aligned_sweep_and_prune::sap_node> *)(unsigned int)i == node
+            || *(Ptr32<axis_aligned_sweep_and_prune::sap_node> *)(unsigned int)(i + 4) == node )
         {
-            *list_ap = *(Ptr32<axis_aligned_sweep_and_prune::active_pair> *)(i + 8);
-            v4 = *(char **)(i + 12);
+            *list_ap = *(Ptr32<axis_aligned_sweep_and_prune::active_pair> *)(unsigned int)(i + 8);
+            v4 = *(char **)(unsigned int)(i + 12);
             p_g_phys_gjk_cache_system = &G_BPM->g_phys_gjk_cache_system;
             if ( v4 )
             {
@@ -3235,13 +3235,13 @@ void __thiscall axis_aligned_sweep_and_prune::remove(
                 --p_g_phys_gjk_cache_system->m_list_phys_gjk_cache_info_internal.m_count;
                 PMM_FREE((unsigned __int8 *)v4, 0x90u, 0x10u);
             }
-            PMM_VALIDATE((char *)i, 0x10u, 4u);
+            PMM_VALIDATE((char *)(unsigned int)i, 0x10u, 4u);
             --this->m_active_pair_allocator.m_count;
-            PMM_FREE((unsigned __int8 *)i, 0x10u, 4u);
+            PMM_FREE((unsigned __int8 *)(unsigned int)i, 0x10u, 4u);
         }
         else
         {
-            list_ap = (Ptr32<axis_aligned_sweep_and_prune::active_pair> *)(i + 8);
+            list_ap = (Ptr32<axis_aligned_sweep_and_prune::active_pair> *)(unsigned int)(i + 8);
         }
     }
 }

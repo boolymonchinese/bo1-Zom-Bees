@@ -5847,7 +5847,7 @@ void     RB_RenderThread(unsigned int threadContext)
         // (SP 0x006EBFBB). KB waited 1 ms on the event, slept 0 ms when idle and checked the remote update after every branch.
         if ( Sys_WaitBackendEvent(0) )
         {
-            data = (GfxBackEndData *)Sys_RendererSleep();
+            data = (GfxBackEndData *)(unsigned int)Sys_RendererSleep();
             if (data)
             {
                 RB_UpdateDynamicBuffers((GfxBackEndData*)data);

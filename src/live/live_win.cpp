@@ -612,7 +612,7 @@ int __cdecl Live_GetControllerFromXUID(unsigned __int64 player)
 
 void __cdecl Live_GiveAchievement(int localControllerIndex, const char *achievementName)
 {
-    if ( !fs_gameDirVar || !*(_BYTE *)fs_gameDirVar->current.integer )
+    if ( !fs_gameDirVar || !*(_BYTE *)(unsigned int)fs_gameDirVar->current.integer )
         LiveSteam_GiveAchievement(achievementName);
 }
 
@@ -1720,7 +1720,7 @@ void __cdecl Live_PopulateRecentServers(unsigned __int8 *buf, int bufsize)
     {
         v2 = i;
         LODWORD(s_recentServers[v2].serverID) = *(unsigned int *)ptr;
-        *(unsigned int *)(v2 * 16 + 174315068) = *((unsigned int *)ptr + 1);
+        *(unsigned int *)(unsigned int)(v2 * 16 + 174315068) = *((unsigned int *)ptr + 1);
         s_recentServers[i].joinTime = *((unsigned int *)ptr + 2);
         ptr += 12;
     }

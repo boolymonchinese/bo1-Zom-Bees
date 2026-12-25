@@ -1779,7 +1779,7 @@ void __cdecl EmitGetInteger(scriptInstance_t inst, int value, sval_u sourcePos)
     }
     EmitOpcode(inst, 8u, 1, 0);
     AddOpcodePos(inst, sourcePos.stringValue, 1);
-    EmitCodepos(inst, (const char *)value);
+    EmitCodepos(inst, (const char *)(unsigned int)value);
 }
 
 void __cdecl EmitCodepos(scriptInstance_t inst, const char *pos)
@@ -2369,10 +2369,10 @@ LABEL_17:
         CompileError(inst, sourcePos.stringValue, "argument expressions not supported in statements");
         return;
     }
-    classnum = (const char *)Scr_GetClassnumForCharId(inst, *s);
+    classnum = (const char *)(unsigned int)Scr_GetClassnumForCharId(inst, *s);
     if ( (int)classnum < 0 )
         goto LABEL_17;
-    entnum = (const char *)atoi(s + 1);
+    entnum = (const char *)(unsigned int)atoi(s + 1);
     if ( !entnum && s[1] != 48 )
         goto LABEL_17;
     EmitOpcode(inst, 0x81u, 1, 0);
@@ -2589,7 +2589,7 @@ void __cdecl EmitFunction(scriptInstance_t inst, sval_u func, sval_u sourcePos)
         threadName = *(_DWORD *)(func.stringValue + 4);
         CompileTransferRefToString(inst, threadName, 2u);
     EMIT:
-        EmitCodepos(inst, (const char *)scope);
+        EmitCodepos(inst, (const char *)(unsigned int)scope);
         Variable = GetVariable(inst, fileCountId, threadName);
         threadCountId = GetObject(inst, Variable);
         if (!threadCountId
@@ -2829,7 +2829,7 @@ void __cdecl EmitCall(scriptInstance_t inst, sval_u func_name, sval_u params, bo
         {
             value = Scr_EvalVariable(inst, funcId);
             type = Scr_GetUncacheType(value.type);
-            func = (void (__cdecl *)())value.u.intValue;
+            func = (void (__cdecl *)())(unsigned int)value.u.intValue;
         }
         else
         {
@@ -3073,7 +3073,7 @@ void __cdecl EmitPostScriptThread(scriptInstance_t inst, sval_u func, int param_
         EmitOpcode(inst, 0x54u, 1 - param_count, 2);
     AddOpcodePos(inst, sourcePos.stringValue, 3);
     EmitFunction(inst, func, sourcePos);
-    EmitCodepos(inst, (const char *)param_count);
+    EmitCodepos(inst, (const char *)(unsigned int)param_count);
 }
 
 void __cdecl EmitPostScriptThreadPointer(
@@ -3090,7 +3090,7 @@ void __cdecl EmitPostScriptThreadPointer(
     else
         EmitOpcode(inst, 0x55u, -param_count, 2);
     AddOpcodePos(inst, sourcePos.stringValue, 1);
-    EmitCodepos(inst, (const char *)param_count);
+    EmitCodepos(inst, (const char *)(unsigned int)param_count);
 }
 
 void __cdecl Scr_BeginDevScript(scriptInstance_t inst, int *type, char **savedPos)
@@ -3224,7 +3224,7 @@ void __cdecl EmitMethod(
         {
             value = Scr_EvalVariable(inst, methId);
             type = Scr_GetUncacheType(value.type);
-            meth = (void (__cdecl *)(scr_entref_t))value.u.intValue;
+            meth = (void (__cdecl *)(scr_entref_t))(unsigned int)value.u.intValue;
         }
         else
         {
@@ -3515,7 +3515,7 @@ void __cdecl EmitBoolOrExpression(
     nextPos = TempMallocAlignStrict(0);
     EmitExpression(inst, expr2, block);
     EmitCastBool(inst, expr2sourcePos);
-    offset = (char *)(TempMallocAlignStrict(0) - nextPos);
+    offset = (char *)(unsigned int)(TempMallocAlignStrict(0) - nextPos);
     if ( (unsigned int)offset >= 0x10000
         && !Assert_MyHandler(
                     "C:\\projects_pc\\cod\\codsrc\\src\\clientscript\\cscr_compiler.cpp",
@@ -3555,7 +3555,7 @@ void __cdecl EmitBoolAndExpression(
     nextPos = TempMallocAlignStrict(0);
     EmitExpression(inst, expr2, block);
     EmitCastBool(inst, expr2sourcePos);
-    offset = (char *)(TempMallocAlignStrict(0) - nextPos);
+    offset = (char *)(unsigned int)(TempMallocAlignStrict(0) - nextPos);
     if ( (unsigned int)offset >= 0x10000
         && !Assert_MyHandler(
                     "C:\\projects_pc\\cod\\codsrc\\src\\clientscript\\cscr_compiler.cpp",
@@ -4071,7 +4071,7 @@ void __cdecl EmitIfStatement(
         __debugbreak();
     }
     EmitNOP2(inst, lastStatement, endSourcePos, ifStatBlock->block);
-    offset = (char *)(TempMallocAlignStrict(0) - nextPos);
+    offset = (char *)(unsigned int)(TempMallocAlignStrict(0) - nextPos);
     if ( (unsigned int)offset >= 0x10000
         && !Assert_MyHandler(
                     "C:\\projects_pc\\cod\\codsrc\\src\\clientscript\\cscr_compiler.cpp",
@@ -4265,7 +4265,7 @@ void __cdecl EmitIfElseStatement(
         nextPos2 = TempMallocAlignStrict(0);
     }
     gScrVarPub[inst].checksum = checksum + 1;
-    offset = (char *)(TempMallocAlignStrict(0) - nextPos1);
+    offset = (char *)(unsigned int)(TempMallocAlignStrict(0) - nextPos1);
     if ((unsigned int)offset >= 0x10000
         && !Assert_MyHandler(
             "C:\\projects_pc\\cod\\codsrc\\src\\clientscript\\cscr_compiler.cpp",

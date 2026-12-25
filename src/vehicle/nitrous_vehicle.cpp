@@ -2087,7 +2087,7 @@ NitrousVehicle *__cdecl NitrousVehicle::add_vehicle(int id)
             &g_rb_vehicle_list != i;
             i = (phys_free_list<NitrousVehicle> *)i->m_dummy_head.m_next_T_internal)
         {
-            if (i->m_ptr_list[244] == (NitrousVehicle *)id)
+            if (i->m_ptr_list[244] == (NitrousVehicle *)(unsigned int)id)
             {
                 ++i->m_ptr_list[245];
                 return (NitrousVehicle*)i->m_ptr_list;

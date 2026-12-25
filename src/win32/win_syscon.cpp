@@ -220,7 +220,7 @@ char *__cdecl Conbuf_CleanText(const char *source, char *target, int sizeofTarge
         }
     }
     *target = 0;
-    return (char *)(target - start);
+    return (char *)(unsigned int)(target - start);
 }
 
 void __cdecl Sys_DestroyConsole()

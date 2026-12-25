@@ -96,7 +96,7 @@ phys_slot_pool *phys_memory_manager::allocate_slot_pool()
         //v6 = phys_memory_manager::allocate(this, 0x18u, 8u);
         v6 = this->allocate(24, 8);
         ++this->m_list_slot_pool_count;
-        v4 = (phys_slot_pool *)v6;
+        v4 = (phys_slot_pool *)(unsigned int)v6;
     }
     else
     {
@@ -184,7 +184,7 @@ void *__cdecl PMM_PERM_ALLOCATE(unsigned int size, unsigned int alignment)
     void *result; // eax
 
     //result = (void *)phys_memory_manager::allocate(g_phys_memory_manager, size, alignment);
-    result = (void *)g_phys_memory_manager->allocate(size, alignment);
+    result = (void *)(unsigned int)g_phys_memory_manager->allocate(size, alignment);
     if ( !result )
     {
         if ( _tlAssert("source/phys_mem_new.cpp", 265, "ptr", "physics memory manager error: out of memory.") )
@@ -675,7 +675,7 @@ char * phys_slot_pool::allocate_slot()
     }
 
     // No free slots � allocate fresh from memory manager
-    char *v5 = (char *)g_phys_memory_manager->allocate(
+    char *v5 = (char *)(unsigned int)g_phys_memory_manager->allocate(
         (unsigned __int16)this->m_map_key,
         (unsigned int)this->m_map_key >> 16);
     this->extra_info_init(v5);

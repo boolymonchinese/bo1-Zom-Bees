@@ -2360,12 +2360,12 @@ int __cdecl CompareThreadElements(int *arg1, int *arg2)
 
     elements = *arg1;
     elements_4 = *arg2;
-    if ( gScrParserPub[sortInst].sourceBufferLookup[*(unsigned int *)(*arg1 + 72)].sortedIndex != gScrParserPub[sortInst].sourceBufferLookup[*(unsigned int *)(*arg2 + 72)].sortedIndex )
-        return gScrParserPub[sortInst].sourceBufferLookup[*(unsigned int *)(*arg1 + 72)].sortedIndex
-                 - gScrParserPub[sortInst].sourceBufferLookup[*(unsigned int *)(*arg2 + 72)].sortedIndex;
-    if ( *(unsigned int *)(elements + 76) == *(unsigned int *)(elements_4 + 76) )
-        return *(unsigned int *)(elements + 48) - *(unsigned int *)(elements_4 + 48);
-    return *(unsigned int *)(elements + 76) - *(unsigned int *)(elements_4 + 76);
+    if ( gScrParserPub[sortInst].sourceBufferLookup[*(unsigned int *)(unsigned int)(*arg1 + 72)].sortedIndex != gScrParserPub[sortInst].sourceBufferLookup[*(unsigned int *)(unsigned int)(*arg2 + 72)].sortedIndex )
+        return gScrParserPub[sortInst].sourceBufferLookup[*(unsigned int *)(unsigned int)(*arg1 + 72)].sortedIndex
+                 - gScrParserPub[sortInst].sourceBufferLookup[*(unsigned int *)(unsigned int)(*arg2 + 72)].sortedIndex;
+    if ( *(unsigned int *)(unsigned int)(elements + 76) == *(unsigned int *)(unsigned int)(elements_4 + 76) )
+        return *(unsigned int *)(unsigned int)(elements + 48) - *(unsigned int *)(unsigned int)(elements_4 + 48);
+    return *(unsigned int *)(unsigned int)(elements + 76) - *(unsigned int *)(unsigned int)(elements_4 + 76);
 }
 
 char __thiscall Scr_ScriptWatch::PostEvaluateWatchElement(

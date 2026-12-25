@@ -1204,8 +1204,8 @@ void __cdecl R_Cinematic_HunksAllocate(int activeTexture, char playbackFlags)
         newResidentBufferSize = 0x1680000;
         newBinkBufferSize = 0x180000;
     }
-    binkBufferBase = (char *)CinematicHunk_Alloc(&cinematicGlob.masterHunk, newBinkBufferSize);
-    residentBufferBase = (char *)CinematicHunk_Alloc(&cinematicGlob.masterHunk, newResidentBufferSize);
+    binkBufferBase = (char *)(unsigned int)CinematicHunk_Alloc(&cinematicGlob.masterHunk, newBinkBufferSize);
+    residentBufferBase = (char *)(unsigned int)CinematicHunk_Alloc(&cinematicGlob.masterHunk, newResidentBufferSize);
     CinematicHunk_Open(&cinematicGlob.binkHunk, binkBufferBase, newBinkBufferSize);
     CinematicHunk_Open(&cinematicGlob.residentHunk, residentBufferBase, newResidentBufferSize);
 }

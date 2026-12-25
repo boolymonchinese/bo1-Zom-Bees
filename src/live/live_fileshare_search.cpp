@@ -611,8 +611,8 @@ void __cdecl Live_FileShareSearch_MarkItemCorrupt(int controllerIndex, int itemI
         {
             v2 = 21056 * i;
             v3 = 2104 * (itemIndex - s_fshSearch.pages[i].startIndex);
-            *(unsigned int *)(v2 + v3 + 172815704) = 0;
-            *(unsigned int *)(v2 + v3 + 172815708) = 0;
+            *(unsigned int *)(unsigned int)(v2 + v3 + 172815704) = 0;
+            *(unsigned int *)(unsigned int)(v2 + v3 + 172815708) = 0;
             return;
         }
     }

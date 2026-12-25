@@ -152,7 +152,7 @@ unsigned __int8 *__cdecl DB_LoadXFileDataNullTerminated(unsigned __int8 *pos)
             *pos = g_load.deflateBuffer[g_load.deflateBufferPos++];
     }
     while ( *pos++ );
-    return (unsigned __int8 *)(pos - origPos);
+    return (unsigned __int8 *)(unsigned int)(pos - origPos);
 }
 
 void __cdecl DB_LoadXFileSetSize(int size)

@@ -2690,7 +2690,7 @@ void __cdecl Script_FeederBottom(int localClientNum, UiContext *dc, itemDef_s *i
         {
             max = Item_ListBox_MaxScroll(localClientNum, dc->contextIndex, item);
             viewmax = Item_ListBox_Viewmax(localClientNum, dc->contextIndex, item);
-            v4 = (const char *)UI_FeederCount(localClientNum, dc->contextIndex, listPtr->special, listPtr) - 1;
+            v4 = (const char *)(unsigned int)UI_FeederCount(localClientNum, dc->contextIndex, listPtr->special, listPtr) - 1;
             if ( (int)v4 > 0 )
                 v3 = (int)v4;
             else
@@ -4070,7 +4070,7 @@ const char *__cdecl Item_ListBox_MaxScroll(int localClientNum, int contextIndex,
     v3 = Item_ListBox_Viewmax(localClientNum, contextIndex, item);
     v6 = UI_FeederCount(localClientNum, contextIndex, listPtr->special, listPtr) - v3;
     if (v6 > 0)
-        return (const char *)v6;
+        return (const char *)(unsigned int)v6;
     else
         return 0;
 }
@@ -8129,7 +8129,7 @@ char    Menu_Paint(
 
     ScopedScrPlaceViewStack scopedScrPlaceStack(scrPlaceViewStack, scrPlace); // [esp+B4h] [ebp-138h] BYREF
     //ScopedScrPlaceViewStack::ScopedScrPlaceViewStack(&scopedScrPlaceStack, scrPlaceViewStack, scrPlace);
-    if (*(_BYTE *)ui_showMenuOnly->current.integer
+    if (*(_BYTE *)(unsigned int)ui_showMenuOnly->current.integer
         && menu->window.name
         && I_stricmp(menu->window.name, ui_showMenuOnly->current.string))
     {
@@ -10862,7 +10862,7 @@ void __cdecl Menu_PaintAll(int localClientNum, UiContext *dc)
                 dc,
                 scrPlaceStackPtr,
                 menuc,
-                (const ScreenPlacement *)UI3DOverrideId);
+                (const ScreenPlacement *)(unsigned int)UI3DOverrideId);
             if (drewa && showVisibleList)
                 Menu_PaintAll_AppendToVisibleList(visibleList, 0x400u, menuc->window.name);
             if (drewa && g_debugMode && menuIndexc == dc->openMenuCount - 1)

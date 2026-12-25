@@ -1505,7 +1505,7 @@ void __cdecl Dvar_UpdateResetValue(dvar_s *dvar, DvarValue value)
                 shouldFree = Dvar_ShouldFreeResetString(dvar);
                 if ( shouldFree )
                     oldString.integer = dvar->reset.integer;
-                Dvar_AssignResetStringValue(dvar, &resetString, (char *)value.integer);
+                Dvar_AssignResetStringValue(dvar, &resetString, (char *)(unsigned int)value.integer);
                 dvar->reset.integer = resetString.integer;
                 if ( shouldFree )
                     Dvar_FreeString(&oldString);
@@ -1521,11 +1521,11 @@ void __cdecl Dvar_AssignResetStringValue(dvar_s *dvar, DvarValue *dest, char *st
 {
     if ( !string && !Assert_MyHandler("C:\\projects_pc\\cod\\codsrc\\src\\universal\\dvar.cpp", 226, 0, "%s", "string") )
         __debugbreak();
-    if ( dvar->current.integer && (string == (char *)dvar->current.integer || !strcmp(string, dvar->current.string)) )
+    if ( dvar->current.integer && (string == (char *)(unsigned int)dvar->current.integer || !strcmp(string, dvar->current.string)) )
     {
         Dvar_WeakCopyString(dvar->current.string, dest);
     }
-    else if ( dvar->latched.integer && (string == (char *)dvar->latched.integer || !strcmp(string, dvar->latched.string)) )
+    else if ( dvar->latched.integer && (string == (char *)(unsigned int)dvar->latched.integer || !strcmp(string, dvar->latched.string)) )
     {
         Dvar_WeakCopyString(dvar->latched.string, dest);
     }
@@ -1672,11 +1672,11 @@ void __cdecl Dvar_AssignCurrentStringValue(dvar_s *dvar, DvarValue *dest, char *
 {
     if ( !string && !Assert_MyHandler("C:\\projects_pc\\cod\\codsrc\\src\\universal\\dvar.cpp", 202, 0, "%s", "string") )
         __debugbreak();
-    if ( dvar->latched.integer && (string == (char *)dvar->latched.integer || !strcmp(string, dvar->latched.string)) )
+    if ( dvar->latched.integer && (string == (char *)(unsigned int)dvar->latched.integer || !strcmp(string, dvar->latched.string)) )
     {
         Dvar_WeakCopyString(dvar->latched.string, dest);
     }
-    else if ( dvar->reset.integer && (string == (char *)dvar->reset.integer || !strcmp(string, dvar->reset.string)) )
+    else if ( dvar->reset.integer && (string == (char *)(unsigned int)dvar->reset.integer || !strcmp(string, dvar->reset.string)) )
     {
         Dvar_WeakCopyString(dvar->reset.string, dest);
     }
@@ -1712,7 +1712,7 @@ void __cdecl Dvar_SetLatchedValue(dvar_s *dvar, DvarValue value)
                 shouldFree = Dvar_ShouldFreeLatchedString(dvar);
                 if ( shouldFree )
                     oldString.integer = dvar->latched.integer;
-                Dvar_AssignLatchedStringValue(dvar, &latchedString, (char *)value.integer);
+                Dvar_AssignLatchedStringValue(dvar, &latchedString, (char *)(unsigned int)value.integer);
                 dvar->latched.integer = latchedString.integer;
                 if ( shouldFree )
                     Dvar_FreeString(&oldString);
@@ -1728,11 +1728,11 @@ void __cdecl Dvar_AssignLatchedStringValue(dvar_s *dvar, DvarValue *dest, char *
 {
     if ( !string && !Assert_MyHandler("C:\\projects_pc\\cod\\codsrc\\src\\universal\\dvar.cpp", 214, 0, "%s", "string") )
         __debugbreak();
-    if ( dvar->current.integer && (string == (char *)dvar->current.integer || !strcmp(string, dvar->current.string)) )
+    if ( dvar->current.integer && (string == (char *)(unsigned int)dvar->current.integer || !strcmp(string, dvar->current.string)) )
     {
         Dvar_WeakCopyString(dvar->current.string, dest);
     }
-    else if ( dvar->reset.integer && (string == (char *)dvar->reset.integer || !strcmp(string, dvar->reset.string)) )
+    else if ( dvar->reset.integer && (string == (char *)(unsigned int)dvar->reset.integer || !strcmp(string, dvar->reset.string)) )
     {
         Dvar_WeakCopyString(dvar->reset.string, dest);
     }
@@ -1950,7 +1950,7 @@ void __cdecl Dvar_MakeExplicitType(
     v6 = dvar->type == DVAR_TYPE_STRING && castValue.integer;
     wasString = v6;
     if (v6)
-        castValue.integer = (int)CopyString((char *)castValue.integer, "Dvar_MakeExplicitType", 11, SCRIPTINSTANCE_SERVER);
+        castValue.integer = (int)CopyString((char *)(unsigned int)castValue.integer, "Dvar_MakeExplicitType", 11, SCRIPTINSTANCE_SERVER);
     if (dvar->type != DVAR_TYPE_STRING && Dvar_ShouldFreeCurrentString(dvar))
         Dvar_FreeString(&dvar->current);
     dvar->current.integer = 0;
@@ -2066,7 +2066,7 @@ int __cdecl Dvar_StringToEnum(const DvarLimits *domain, const char *string)
         __debugbreak();
     for ( stringIndex = 0; stringIndex < domain->enumeration.stringCount; ++stringIndex )
     {
-        if ( !I_stricmp(string, *(const char **)(domain->integer.max + 4 * stringIndex)) )
+        if ( !I_stricmp(string, *(const char **)(unsigned int)(domain->integer.max + 4 * stringIndex)) )
             return stringIndex;
     }
     stringIndexa = 0;
@@ -2081,7 +2081,7 @@ int __cdecl Dvar_StringToEnum(const DvarLimits *domain, const char *string)
     v3 = strlen(string);
     for ( stringIndexb = 0; stringIndexb < domain->enumeration.stringCount; ++stringIndexb )
     {
-        if ( !I_strnicmp(string, *(const char **)(domain->integer.max + 4 * stringIndexb), v3) )
+        if ( !I_strnicmp(string, *(const char **)(unsigned int)(domain->integer.max + 4 * stringIndexb), v3) )
             return stringIndexb;
     }
     return -1337;
@@ -2119,7 +2119,7 @@ void __cdecl Dvar_UpdateValue(dvar_s *dvar, DvarValue value)
                 shouldFree = Dvar_ShouldFreeCurrentString(dvar);
                 if ( shouldFree )
                     oldString.integer = dvar->current.integer;
-                Dvar_AssignCurrentStringValue(dvar, &currentString, (char *)value.integer);
+                Dvar_AssignCurrentStringValue(dvar, &currentString, (char *)(unsigned int)value.integer);
                 dvar->current.integer = currentString.integer;
                 if ( Dvar_ShouldFreeLatchedString(dvar) )
                     Dvar_FreeString(&dvar->latched);
@@ -2252,7 +2252,7 @@ const dvar_s *__cdecl Dvar_RegisterNew(
             dvar->reset = value;
             break;
         case DVAR_TYPE_STRING:
-            Dvar_CopyString((char *)value.integer, &dvar->current);
+            Dvar_CopyString((char *)(unsigned int)value.integer, &dvar->current);
             Dvar_WeakCopyString(dvar->current.string, &dvar->latched);
             Dvar_WeakCopyString(dvar->current.string, &dvar->reset);
             break;

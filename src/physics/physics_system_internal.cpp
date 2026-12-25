@@ -1328,14 +1328,14 @@ void __thiscall physics_system::generate_partitions_and_stuff(phys_transient_all
         do
         {
             m_list_count = v81->m_list_count;
-            if (m_list_count && (v83 = *(_DWORD *)(m_list_count + 336)) != 0)
+            if (m_list_count && (v83 = *(_DWORD *)(unsigned int)(m_list_count + 336)) != 0)
             {
                 v84 = v83;
             }
             else
             {
                 m_list_count_high_water = v81->m_list_count_high_water;
-                if ((!m_list_count_high_water || !*(_DWORD *)(m_list_count_high_water + 336))
+                if ((!m_list_count_high_water || !*(_DWORD *)(unsigned int)(m_list_count_high_water + 336))
                     && _tlAssert(
                         "source/physics_system_internal.cpp",
                         229,
@@ -1344,9 +1344,9 @@ void __thiscall physics_system::generate_partitions_and_stuff(phys_transient_all
                 {
                     __debugbreak();
                 }
-                v84 = *(_DWORD *)(v81->m_list_count_high_water + 336);
+                v84 = *(_DWORD *)(unsigned int)(v81->m_list_count_high_water + 336);
             }
-            if (*(_DWORD *)(v84 + 336) != v84
+            if (*(_DWORD *)(unsigned int)(v84 + 336) != v84
                 && _tlAssert(
                     "source/physics_system_internal.cpp",
                     163,
@@ -1356,8 +1356,8 @@ void __thiscall physics_system::generate_partitions_and_stuff(phys_transient_all
                 __debugbreak();
             }
             v50 = i;
-            v81->m_ptr_list[0] = *(rigid_body_constraint_custom_orientation **)(v84 + 324);
-            *(_DWORD *)(v84 + 324) = (_DWORD)&v81->m_list_count;
+            v81->m_ptr_list[0] = *(rigid_body_constraint_custom_orientation **)(unsigned int)(v84 + 324);
+            *(_DWORD *)(unsigned int)(v84 + 324) = (_DWORD)&v81->m_list_count;
             v81 = (phys_free_list<rigid_body_constraint_custom_orientation> *)v81->m_dummy_head.m_next_T_internal;
         } while (&i->m_list_rbc_custom_orientation != v81);
     }
@@ -1406,14 +1406,14 @@ void __thiscall physics_system::generate_partitions_and_stuff(phys_transient_all
         do
         {
             v92 = v91->m_list_count;
-            if (v92 && (v93 = *(_DWORD *)(v92 + 336)) != 0)
+            if (v92 && (v93 = *(_DWORD *)(unsigned int)(v92 + 336)) != 0)
             {
                 v94 = v93;
             }
             else
             {
                 v95 = v91->m_list_count_high_water;
-                if ((!v95 || !*(_DWORD *)(v95 + 336))
+                if ((!v95 || !*(_DWORD *)(unsigned int)(v95 + 336))
                     && _tlAssert(
                         "source/physics_system_internal.cpp",
                         229,
@@ -1422,9 +1422,9 @@ void __thiscall physics_system::generate_partitions_and_stuff(phys_transient_all
                 {
                     __debugbreak();
                 }
-                v94 = *(_DWORD *)(v91->m_list_count_high_water + 336);
+                v94 = *(_DWORD *)(unsigned int)(v91->m_list_count_high_water + 336);
             }
-            if (*(_DWORD *)(v94 + 336) != v94
+            if (*(_DWORD *)(unsigned int)(v94 + 336) != v94
                 && _tlAssert(
                     "source/physics_system_internal.cpp",
                     163,
@@ -1433,8 +1433,8 @@ void __thiscall physics_system::generate_partitions_and_stuff(phys_transient_all
             {
                 __debugbreak();
             }
-            v91->m_ptr_list[0] = *(rigid_body_constraint_contact **)(v94 + 332);
-            *(_DWORD *)(v94 + 332) = (_DWORD)&v91->m_list_count;
+            v91->m_ptr_list[0] = *(rigid_body_constraint_contact **)(unsigned int)(v94 + 332);
+            *(_DWORD *)(unsigned int)(v94 + 332) = (_DWORD)&v91->m_list_count;
             v91 = (phys_free_list<rigid_body_constraint_contact> *)v91->m_dummy_head.m_next_T_internal;
         } while (&i->m_list_rbc_contact != v91);
     }
@@ -1473,7 +1473,7 @@ void __thiscall physics_system::generate_partitions_and_stuff(phys_transient_all
                 {
                     __debugbreak();
                 }
-                v97 = (phys_free_list<rigid_body>::T_internal_base *)i7;
+                v97 = (phys_free_list<rigid_body>::T_internal_base *)(unsigned int)i7;
                 i->m_list_island[v98++] = v99;
             }
             v97 = v97->m_next_T_internal;

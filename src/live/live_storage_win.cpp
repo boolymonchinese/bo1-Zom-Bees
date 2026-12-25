@@ -328,7 +328,7 @@ void LiveStorage_InitCustomClassesNames()
         {
             __debugbreak();
         }
-        if ( *(_BYTE *)customclass[i]->current.integer )
+        if ( *(_BYTE *)(unsigned int)customclass[i]->current.integer )
             allUnitialized = 0;
     }
     if ( allUnitialized )
