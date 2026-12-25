@@ -34,6 +34,7 @@ char* _strdup(const char* s);
 char* _itoa(int value, char* buffer, int radix);
 char* _ltoa(int value, char* buffer, int radix);  // MSVC long is 32 bits
 char* _i64toa(int64_t value, char* buffer, int radix);
+int64_t _atoi64(const char* text);
 
 errno_t strcpy_s(char* destination, size_t size, const char* source);
 errno_t strncpy_s(char* destination, size_t size, const char* source, size_t count);

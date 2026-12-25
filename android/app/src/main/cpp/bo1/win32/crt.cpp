@@ -154,6 +154,7 @@ char* _itoa(int value, char* buffer, int radix) {
 }
 
 char* _ltoa(int value, char* buffer, int radix) { return _itoa(value, buffer, radix); }
+int64_t _atoi64(const char* text) { return strtoll(text, nullptr, 10); }
 
 char* _i64toa(int64_t value, char* buffer, int radix) {
     const bool negative = radix == 10 && value < 0;

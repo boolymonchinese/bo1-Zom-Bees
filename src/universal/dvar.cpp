@@ -139,7 +139,7 @@ const char *__cdecl Dvar_EnumToString(const dvar_s *dvar)
     {
         __debugbreak();
     }
-    if ( !dvar->domain.integer.max
+    if ( !dvar->domain.enumeration.strings
         && !Assert_MyHandler(
                     "C:\\projects_pc\\cod\\codsrc\\src\\universal\\dvar.cpp",
                     241,
@@ -163,7 +163,7 @@ const char *__cdecl Dvar_EnumToString(const dvar_s *dvar)
         __debugbreak();
     }
     if ( dvar->domain.enumeration.stringCount )
-        return *(const char **)(dvar->domain.integer.max + 4 * dvar->current.integer);
+        return dvar->domain.enumeration.strings[dvar->current.integer];
     else
         return "";
 }
@@ -192,7 +192,7 @@ const char *__cdecl Dvar_IndexStringToEnumString(const dvar_s *dvar, const char 
     {
         __debugbreak();
     }
-    if ( !dvar->domain.integer.max
+    if ( !dvar->domain.enumeration.strings
         && !Assert_MyHandler(
                     "C:\\projects_pc\\cod\\codsrc\\src\\universal\\dvar.cpp",
                     259,
@@ -224,7 +224,7 @@ const char *__cdecl Dvar_IndexStringToEnumString(const dvar_s *dvar, const char 
     }
     enumIndex = atoi(indexString);
     if ( enumIndex >= 0 && enumIndex < dvar->domain.enumeration.stringCount )
-        return *(const char **)(dvar->domain.integer.max + 4 * enumIndex);
+        return dvar->domain.enumeration.strings[enumIndex];
     else
         return "";
 }
@@ -282,7 +282,7 @@ const char *__cdecl Dvar_ValueToString(const dvar_s *dvar, DvarValue value)
                 __debugbreak();
             }
             if ( dvar->domain.enumeration.stringCount )
-                result = *(const char **)(dvar->domain.integer.max + 4 * value.integer);
+                result = dvar->domain.enumeration.strings[value.integer];
             else
                 result = "";
             break;
@@ -524,7 +524,7 @@ char *__cdecl Dvar_DomainToString_Internal(
                                                         outBufferEnd - outBufferWalk,
                                                         "\n    %2i: %s",
                                                         stringIndex,
-                                                        *(const char **)(domain.integer.max + 4 * stringIndex));
+                                                        domain.enumeration.strings[stringIndex]);
                     if ( charsWrittena < 0 )
                         break;
                     if ( outLineCount )
@@ -815,7 +815,7 @@ void __cdecl Dvar_UpdateEnumDomain(dvar_s *dvar, const char **stringTable)
     }
     malleableDvar = dvar;
     dvar->domain.enumeration.stringCount = stringCount;
-    malleableDvar->domain.integer.max = (int)stringTable;
+    malleableDvar->domain.enumeration.strings = (const char **)stringTable;
     v5 = *Dvar_ClampValueToDomain(&result, dvar->type, dvar->current, dvar->reset, dvar->domain);
     malleableDvar->current = v5;
     malleableDvar->latched = dvar->current;

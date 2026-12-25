@@ -1131,7 +1131,7 @@ void __cdecl VM_Notify(
                     stackValue.intValue = tempValue->intValue;
                     if (*(_BYTE *)(*(_DWORD *)tempValue->intValue - 1) == 119)
                     {
-                        size = **(char **)stackValue.intValue;
+                        size = **(Ptr32<char> *)stackValue.intValue;
                         if (size < 0
                             && !Assert_MyHandler(
                                 "C:\\projects_pc\\cod\\codsrc\\src\\clientscript\\cscr_vm.cpp",
@@ -1197,8 +1197,8 @@ void __cdecl VM_Notify(
                             {
                                 RuntimeError(
                                     inst,
-                                    *(char **)stackValue.intValue,
-                                    **(char **)stackValue.intValue - size + 3,
+                                    *(Ptr32<char> *)stackValue.intValue,
+                                    **(Ptr32<char> *)stackValue.intValue - size + 3,
                                     gScrVarPub[inst].error_message,
                                     gScrVmGlob[inst].dialog_error_message);
                                 Scr_ClearErrorMessage(inst);
@@ -1314,7 +1314,7 @@ void __cdecl VM_Notify(
                         {
                             newStackValue = (VariableStackBuffer *)MT_Alloc(bufLen, 1, inst);
                             newStackValue->bufLen = bufLen;
-                            newStackValue->pos = *(const char **)stackValue.intValue;
+                            newStackValue->pos = *(Ptr32<const char> *)stackValue.intValue;
                             newStackValue->localId = *(_DWORD *)(stackValue.intValue + 8);
                             memcpy((unsigned __int8 *)newStackValue->buf, (unsigned __int8 *)(stackValue.intValue + 13), len);
                             MT_Free((uint8*)stackValue.intValue, *(unsigned __int16 *)(stackValue.intValue + 6), inst);

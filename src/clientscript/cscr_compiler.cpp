@@ -39,7 +39,7 @@ int __cdecl GetExpressionCount(sval_u exprlist)
     int expr_count; // [esp+4h] [ebp-4h]
 
     expr_count = 0;
-    for ( node = *(sval_u **)exprlist.stringValue; node; node = node[1].node )
+    for ( node = *(Ptr32<sval_u> *)exprlist.stringValue; node; node = node[1].node )
         ++expr_count;
     return expr_count;
 }
@@ -382,7 +382,7 @@ void __cdecl EmitThreadList(scriptInstance_t inst, sval_u val)
     sval_u *nodea; // [esp+0h] [ebp-4h]
 
     gScrCompileGlob[inst].in_developer_thread = 0;
-    for ( node = *(sval_u **)(*(unsigned int *)val.stringValue + 4); node; node = node[1].node )
+    for ( node = *(Ptr32<sval_u> *)(*(unsigned int *)val.stringValue + 4); node; node = node[1].node )
         SpecifyThread(inst, *node);
     if ( gScrCompileGlob[inst].in_developer_thread )
         CompileError(inst, gScrCompileGlob[inst].developer_thread_sourcePos, "/# has no matching #/");
@@ -398,7 +398,7 @@ void __cdecl EmitThreadList(scriptInstance_t inst, sval_u val)
     {
         __debugbreak();
     }
-    for ( nodea = *(sval_u **)(*(unsigned int *)val.stringValue + 4); nodea; nodea = nodea[1].node )
+    for ( nodea = *(Ptr32<sval_u> *)(*(unsigned int *)val.stringValue + 4); nodea; nodea = nodea[1].node )
         EmitThread(inst, *nodea);
     if ( gScrCompileGlob[inst].in_developer_thread
         && !Assert_MyHandler(
@@ -568,7 +568,7 @@ void __cdecl Scr_CalcLocalVarsStatementList(scriptInstance_t inst, sval_u val, s
 {
     sval_u *node; // [esp+0h] [ebp-4h]
 
-    for ( node = *(sval_u **)(*(unsigned int *)val.stringValue + 4); node; node = node[1].node )
+    for ( node = *(Ptr32<sval_u> *)(*(unsigned int *)val.stringValue + 4); node; node = node[1].node )
         Scr_CalcLocalVarsStatement(inst, *node, block);
 }
 
@@ -1123,11 +1123,11 @@ char __cdecl EvalPrimitiveExpressionList(
     }
     expr_count = GetExpressionCount(exprlist);
     if ( expr_count == 1 )
-        return EvalExpression(inst, ***(sval_u ***)exprlist.stringValue, constValue);
+        return EvalExpression(inst, ***(Ptr32<Ptr32<sval_u>> *)exprlist.stringValue, constValue);
     if ( expr_count != 3 )
         return 0;
     i = 0;
-    for ( node = *(sval_u **)exprlist.stringValue; node; node = node[1].node )
+    for ( node = *(Ptr32<sval_u> *)exprlist.stringValue; node; node = node[1].node )
     {
         if ( !EvalExpression(inst, *node->node, &constValue2[i]) )
             return 0;
@@ -1280,7 +1280,7 @@ void __cdecl Scr_CalcLocalVarsWaittillStatement(sval_u exprlist, scr_block_s *bl
 {
     sval_u *node; // [esp+0h] [ebp-4h]
 
-    node = *(sval_u **)(*(unsigned int *)exprlist.stringValue + 4);
+    node = *(Ptr32<sval_u> *)(*(unsigned int *)exprlist.stringValue + 4);
     if ( !node
         && !Assert_MyHandler("C:\\projects_pc\\cod\\codsrc\\src\\clientscript\\cscr_compiler.cpp", 3721, 0, "%s", "node") )
     {
@@ -1329,7 +1329,7 @@ void __cdecl Scr_CalcLocalVarsSwitchStatement(scriptInstance_t inst, sval_u stmt
     currentBlock = 0;
     hasDefault = 0;
     childBlocks = (Ptr32<scr_block_s> *)Hunk_AllocateTempMemoryHigh(2048, "Scr_CalcLocalVarsSwitchStatement");
-    for (node = *(sval_u **)(*(_DWORD *)stmtlist.stringValue + 4); node; node = node[1].node)
+    for (node = *(Ptr32<sval_u> *)(*(_DWORD *)stmtlist.stringValue + 4); node; node = node[1].node)
     {
         if (*(_BYTE *)node->stringValue == 63 || *(_BYTE *)node->stringValue == 64)
         {
@@ -1395,7 +1395,7 @@ void __cdecl Scr_CalcLocalVarsDeveloperStatementList(
 
 void __cdecl Scr_CalcLocalVarsFormalParameterList(sval_u exprlist, scr_block_s *block)
 {
-    Scr_CalcLocalVarsFormalParameterListInternal(*(sval_u **)exprlist.stringValue, block);
+    Scr_CalcLocalVarsFormalParameterListInternal(*(Ptr32<sval_u> *)exprlist.stringValue, block);
 }
 
 void __cdecl EmitNormalThread(scriptInstance_t inst, sval_u val, sval_u *stmttblock)
@@ -1844,7 +1844,7 @@ void __cdecl EmitStatementList(
     sval_u *node; // [esp+4h] [ebp-8h]
     sval_u *nextNode; // [esp+8h] [ebp-4h]
 
-    for ( node = *(sval_u **)(*(unsigned int *)val.stringValue + 4); node; node = nextNode )
+    for ( node = *(Ptr32<sval_u> *)(*(unsigned int *)val.stringValue + 4); node; node = nextNode )
     {
         nextNode = node[1].node;
         if ( lastStatement && Scr_IsLastStatement(inst, nextNode) )
@@ -2901,7 +2901,7 @@ int __cdecl EmitExpressionList(scriptInstance_t inst, sval_u exprlist, scr_block
     int expr_count; // [esp+4h] [ebp-4h]
 
     expr_count = 0;
-    for ( node = *(sval_u **)exprlist.stringValue; node; node = node[1].node )
+    for ( node = *(Ptr32<sval_u> *)exprlist.stringValue; node; node = node[1].node )
     {
         EmitExpression(inst, *node->node, block);
         ++expr_count;
@@ -2915,7 +2915,7 @@ void __cdecl AddExpressionListOpcodePos(scriptInstance_t inst, sval_u exprlist)
 
     if (gScrVarPub[inst].developer)
     {
-        for (node = *(sval_u **)exprlist.stringValue; node; node = node[1].node)
+        for (node = *(Ptr32<sval_u> *)exprlist.stringValue; node; node = node[1].node)
             AddOpcodePos(inst, *(_DWORD *)(node->stringValue + 4), 0);
     }
 }
@@ -3339,11 +3339,11 @@ bool __cdecl EmitOrEvalPrimitiveExpressionList(
     }
     expr_count = GetExpressionCount(exprlist);
     if ( expr_count == 1 )
-        return EmitOrEvalExpression(inst, ***(sval_u ***)exprlist.stringValue, constValue, block);
+        return EmitOrEvalExpression(inst, ***(Ptr32<Ptr32<sval_u>> *)exprlist.stringValue, constValue, block);
     if ( expr_count == 3 )
     {
         success = 1;
-        for ( node = *(sval_u **)exprlist.stringValue; node; node = node[1].node )
+        for ( node = *(Ptr32<sval_u> *)exprlist.stringValue; node; node = node[1].node )
         {
             if ( success )
             {
@@ -3873,7 +3873,7 @@ sval_u *__cdecl GetSingleParameter(sval_u exprlist)
         return 0;
     if ( *(unsigned int *)(*(unsigned int *)exprlist.stringValue + 4) )
         return 0;
-    return *(sval_u **)exprlist.stringValue;
+    return *(Ptr32<sval_u> *)exprlist.stringValue;
 }
 
 void __cdecl EmitExpressionFieldObject(scriptInstance_t inst, sval_u expr, sval_u sourcePos, scr_block_s *block)
@@ -4820,7 +4820,7 @@ void __cdecl EmitWaittillStatement(
 {
     sval_u *node; // [esp+0h] [ebp-4h]
 
-    node = *(sval_u **)(*(unsigned int *)exprlist.stringValue + 4);
+    node = *(Ptr32<sval_u> *)(*(unsigned int *)exprlist.stringValue + 4);
     if ( !node
         && !Assert_MyHandler("C:\\projects_pc\\cod\\codsrc\\src\\clientscript\\cscr_compiler.cpp", 3700, 0, "%s", "node") )
     {
@@ -4872,7 +4872,7 @@ void __cdecl EmitWaittillmatchStatement(
     sval_u *nodea; // [esp+0h] [ebp-8h]
     int exprCount; // [esp+4h] [ebp-4h]
 
-    node = *(sval_u **)(*(unsigned int *)exprlist.stringValue + 4);
+    node = *(Ptr32<sval_u> *)(*(unsigned int *)exprlist.stringValue + 4);
     if ( !node
         && !Assert_MyHandler("C:\\projects_pc\\cod\\codsrc\\src\\clientscript\\cscr_compiler.cpp", 3732, 0, "%s", "node") )
     {
@@ -4885,7 +4885,7 @@ void __cdecl EmitWaittillmatchStatement(
             break;
         EmitExpression(inst, *node->node, block);
     }
-    nodea = *(sval_u **)(*(unsigned int *)exprlist.stringValue + 4);
+    nodea = *(Ptr32<sval_u> *)(*(unsigned int *)exprlist.stringValue + 4);
     if ( !nodea
         && !Assert_MyHandler("C:\\projects_pc\\cod\\codsrc\\src\\clientscript\\cscr_compiler.cpp", 3746, 0, "%s", "node") )
     {
@@ -4935,7 +4935,7 @@ void __cdecl EmitNotifyStatement(
     AddOpcodePos(inst, sourcePos.stringValue, 1);
     expr_count = 0;
     start_node = 0;
-    for ( node = *(sval_u **)exprlist.stringValue; node; node = node[1].node )
+    for ( node = *(Ptr32<sval_u> *)exprlist.stringValue; node; node = node[1].node )
     {
         start_node = node;
         EmitExpression(inst, *node->node, block);
@@ -5071,7 +5071,7 @@ void __cdecl EmitSwitchStatementList(
     gScrCompileGlob[inst].breakChildCount = &breakChildCount;
     gScrCompileGlob[inst].breakBlock = 0;
     hasDefault = 0;
-    for (node = *(sval_u **)(*(_DWORD *)val.stringValue + 4); node; node = nextNode)
+    for (node = *(Ptr32<sval_u> *)(*(_DWORD *)val.stringValue + 4); node; node = nextNode)
     {
         nextNode = node[1].node;
         if (*(_BYTE *)node->stringValue == 63 || *(_BYTE *)node->stringValue == 64)
@@ -5368,7 +5368,7 @@ void __cdecl EmitDeveloperStatementList(
 
 void __cdecl EmitFormalParameterList(scriptInstance_t inst, sval_u exprlist, sval_u sourcePos, scr_block_s *block)
 {
-    EmitFormalParameterListInternal(inst, *(sval_u **)exprlist.stringValue, block);
+    EmitFormalParameterListInternal(inst, *(Ptr32<sval_u> *)exprlist.stringValue, block);
     EmitOpcode(inst, 0x35u, 0, 0);
     AddOpcodePos(inst, sourcePos.stringValue, 0);
 }
@@ -5466,7 +5466,7 @@ void __cdecl EmitIncludeList(scriptInstance_t inst, sval_u val)
 {
     sval_u *node; // [esp+0h] [ebp-4h]
 
-    for ( node = *(sval_u **)(*(unsigned int *)val.stringValue + 4); node; node = node[1].node )
+    for ( node = *(Ptr32<sval_u> *)(*(unsigned int *)val.stringValue + 4); node; node = node[1].node )
         EmitInclude(inst, *node);
 }
 

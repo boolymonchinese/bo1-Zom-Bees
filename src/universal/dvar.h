@@ -44,7 +44,7 @@ union DvarValue // sizeof=0x10
 struct DvarLimits_enum // sizeof=0x8
 {                                                                             // XREF: DvarLimits/r
         int stringCount;
-        Ptr32<Ptr32<const char>> strings;
+        const char **strings; // runtime only (arrays of 8-byte pointers); the union stays 0x10 bytes
 };
 
 struct DvarLimits_int // sizeof=0x8

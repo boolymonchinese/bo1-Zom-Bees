@@ -7,7 +7,8 @@ After the Ptr32/Handle32 conversion the compiler catches type mismatches, but no
 This walks the AST of every engine translation unit and reports casts to `T **` whose operand is
   slot  - the address of a Ptr32/Handle32, or of a struct/union that starts with one;
   raw   - a char or integer pointer (pointer fields reached by byte or word offsets);
-  int   - a plain integer holding an address (`*(T **)(v23 + 4)`, common in the decompiled code).
+  int   - a plain integer holding an address (`*(T **)(v23 + 4)`, common in the decompiled code);
+  signext - a signed 32-bit integer cast to any pointer (column = start of the operand).
 
   python3 tools/android/find_slot_casts.py --flags-file flags.txt --jobs 2 --json out.json
 Needs: pip install libclang
@@ -79,6 +80,26 @@ def classify(cast):
     return None
 
 
+def signed_to_pointer(cast):
+    """`(T *)someInt`: sign-extends on 64-bit, so an address above 2 GiB comes back as 0xFFFFFFFF8xxxxxxx."""
+    if cast.type.get_canonical().kind != ci.TypeKind.POINTER:
+        return None
+    operands = [c for c in cast.get_children() if c.kind.is_expression()]
+    if not operands:
+        return None
+    src = operands[-1].type.get_canonical()
+    if src.kind == ci.TypeKind.ENUM:
+        return None
+    if src.kind not in (ci.TypeKind.INT, ci.TypeKind.LONG, ci.TypeKind.SHORT, ci.TypeKind.SCHAR, ci.TypeKind.CHAR_S):
+        return None
+    tokens = [tok.spelling for tok in operands[-1].get_tokens()]
+    if len(tokens) == 1 and tokens[0][:1].isdigit():  # a literal
+        return None
+    if tokens in (["NULL"], ["-", "1"], ["(", "-", "1", ")"]):  # sentinels keep their sign
+        return None
+    return operands[-1].extent.start
+
+
 def scan(job):
     unit, flags = job
     path = os.path.join(REPO, unit)
@@ -104,6 +125,12 @@ def scan(job):
                 kind = None
             if kind:
                 found.append((kind, os.path.relpath(loc.name, REPO), c.location.line, c.location.column))
+            try:
+                start = signed_to_pointer(c) if is_cast else None
+            except ValueError:
+                start = None
+            if start is not None and start.file is not None and start.file.name == loc.name:
+                found.append(("signext", os.path.relpath(loc.name, REPO), start.line, start.column))
     return unit, found
 
 
@@ -142,7 +169,7 @@ def main():
                     json.dump({"done": sorted(done), "failed": failed, "casts": sorted(hits)}, f, indent=1)
     out = {"done": sorted(done), "units": total, "failed": failed, "casts": sorted(hits)}
     json.dump(out, open(args.json, "w"), indent=1)
-    for kind in ("slot", "raw", "int"):
+    for kind in ("slot", "raw", "int", "signext"):
         print("%s casts: %d" % (kind, sum(1 for h in hits if h[0] == kind)))
 
 
