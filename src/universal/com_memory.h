@@ -92,6 +92,10 @@ void __cdecl    Z_MallocFailed(int size);
 char *__cdecl Z_MallocGarbage(int size, const char *name, int type);
 char *__cdecl CopyString(char *in, const char *name, int type, scriptInstance_t inst);
 void __cdecl ReplaceString(const char **str, char *in, const char *name, int type, scriptInstance_t inst);
+#if UINTPTR_MAX != 0xFFFFFFFFu
+// The same for a string held in a 4-byte pointer slot.
+void __cdecl ReplaceString(Ptr32<const char> *str, char *in, const char *name, int type, scriptInstance_t inst);
+#endif
 void __cdecl FreeString(const char *str, int type, scriptInstance_t inst);
 
 

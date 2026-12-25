@@ -429,14 +429,14 @@ inline void assert_mat44_initialized(const phys_mat44 &m)
 template <typename T>
 struct phys_link_list_base // sizeof=0x4
 {                                                                             // XREF: pulse_sum_node/r
-    T *m_next_link;
+    Ptr32<T> m_next_link;
 };
 
 template <typename T>
 struct phys_link_list // sizeof=0xC
 { 
-    T *m_first;
-    T **m_last_next_ptr;
+    Ptr32<T> m_first;
+    Ptr32<Ptr32<T>> m_last_next_ptr;
     volatile unsigned int m_alloc_count;
 
     phys_link_list() // INLINED
@@ -476,10 +476,17 @@ struct phys_link_list // sizeof=0xC
 
         InterlockedIncrement(reinterpret_cast<volatile LONG *>(&m_alloc_count));
 
+#if UINTPTR_MAX == 0xFFFFFFFFu
         T **prev = (T **)InterlockedExchangePointer(
             (PVOID *)&m_last_next_ptr,
             &p->m_next_link
         );
+#else
+        // The tail pointer is a 4-byte slot: swap its 32-bit value.
+        Ptr32<Ptr32<T>> next(&p->m_next_link);
+        Ptr32<Ptr32<T>> prev = Ptr32<Ptr32<T>>::fromRaw(static_cast<uint32_t>(InterlockedExchange(
+            reinterpret_cast<volatile LONG *>(&m_last_next_ptr), static_cast<LONG>(next.raw()))));
+#endif
 
         *prev = p;
     }
@@ -490,8 +497,8 @@ struct phys_link_list1 //<PhysObjUserData> // sizeof=0xC
 {                                       // XREF: PhysGlob/r
     //PhysObjUserData *m_first;
     //PhysObjUserData *m_last;
-    T *m_first;
-    T *m_last;
+    Ptr32<T> m_first;
+    Ptr32<T> m_last;
     int m_alloc_count;                  // XREF: Phys_CollisionCallback(void)+1C/r
 
     void add(T *p)
@@ -567,7 +574,7 @@ struct phys_simple_link_list//<contact_point_info> // sizeof=0x4
 {                                                                             // XREF: rigid_body_constraint_contact/r
                                                                                 // rigid_body_constraint_contact/r
         //contact_point_info *m_first;
-        T *m_first;
+        Ptr32<T> m_first;
 
         struct iterator//phys_simple_link_list<contact_point_info>::iterator // sizeof=0x4
         {                                       // XREF: ?render_contact@@YAXPAVrigid_body_constraint_contact@@@Z/r

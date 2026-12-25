@@ -571,8 +571,8 @@ void __cdecl create_broad_phase_info(rigid_body *body)
 {
     unsigned int v1; // eax
     unsigned int geom_id; // eax
-    gjk_base_t **p_m_first_geom; // [esp+4h] [ebp-2Ch]
-    gjk_base_t **v4; // [esp+10h] [ebp-20h]
+    Ptr32<gjk_base_t> *p_m_first_geom; // [esp+4h] [ebp-2Ch]
+    Ptr32<gjk_base_t> *v4; // [esp+10h] [ebp-20h]
     broad_phase_info *new_bpi; // [esp+18h] [ebp-18h]
     gjk_base_t *gjk_geom; // [esp+1Ch] [ebp-14h]
     broad_phase_info *bpi; // [esp+20h] [ebp-10h]
@@ -772,7 +772,7 @@ void __cdecl environment_collision_list_remove(broad_phase_base *bpb)
 void __thiscall broad_phase_memory::list_bpb_remove(broad_phase_base *bpb_to_remove)
 {
     broad_phase_base *bpb; // [esp+4h] [ebp-8h]
-    broad_phase_base **bpb_cur; // [esp+8h] [ebp-4h]
+    Ptr32<broad_phase_base> *bpb_cur; // [esp+8h] [ebp-4h]
 
     bpb_cur = &this->g_list_bpb;
     for ( bpb = this->g_list_bpb; bpb != bpb_to_remove; bpb = bpb->m_list_bpb_next )

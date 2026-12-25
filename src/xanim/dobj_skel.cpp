@@ -39,7 +39,7 @@ void __cdecl DObjCalcSkel(DObj *obj, int *partBits)
     int calcPartBits[5]; // [esp+88h] [ebp-38h] BYREF
     int ignorePartBits[5]; // [esp+9Ch] [ebp-24h] BYREF
     int i; // [esp+B0h] [ebp-10h]
-    XModel **models; // [esp+B4h] [ebp-Ch]
+    Ptr32<struct XModel> *models; // [esp+B4h] [ebp-Ch]
     bool bFinished; // [esp+BBh] [ebp-5h]
     const int *savedDuplicatePartBits; // [esp+BCh] [ebp-4h]
     int savedregs; // [esp+C0h] [ebp+0h] BYREF
@@ -765,7 +765,7 @@ void __cdecl DObjCalcBaseSkel(const DObj *obj, DObjAnimMat *mat, int *partBits)
     int calcPartBits[5]; // [esp+88h] [ebp-34h] BYREF
     int ignorePartBits[5]; // [esp+9Ch] [ebp-20h]
     int i; // [esp+B0h] [ebp-Ch]
-    XModel **models; // [esp+B4h] [ebp-8h]
+    Ptr32<XModel> *models; // [esp+B4h] [ebp-8h]
     const int *savedDuplicatePartBits; // [esp+B8h] [ebp-4h]
 
     if ( !obj && !Assert_MyHandler("C:\\projects_pc\\cod\\codsrc\\src\\xanim\\dobj_skel.cpp", 792, 0, "%s", "obj") )

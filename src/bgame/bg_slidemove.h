@@ -193,8 +193,8 @@ int __cdecl PM_SlideMove(pmove_t *pm, pml_t *pml, int gravity);
 //                broad_phase_environment_info *slot);
 //void __thiscall phys_inplace_avl_tree<phys_gjk_geom_id_pair_key,phys_heap_gjk_cache_system_avl_tree::phys_gjk_cache_info_internal,phys_heap_gjk_cache_system_avl_tree::phys_gjk_cache_info_internal::avl_tree_accessor>::rotate_right(
 //                phys_inplace_avl_tree<phys_gjk_geom_id_pair_key,phys_heap_gjk_cache_system_avl_tree::phys_gjk_cache_info_internal,phys_heap_gjk_cache_system_avl_tree::phys_gjk_cache_info_internal::avl_tree_accessor> *this,
-//                phys_heap_gjk_cache_system_avl_tree::phys_gjk_cache_info_internal **root);
+//                Ptr32<phys_heap_gjk_cache_system_avl_tree::phys_gjk_cache_info_internal> *root);
 //void __thiscall phys_inplace_avl_tree<phys_gjk_geom_id_pair_key,phys_heap_gjk_cache_system_avl_tree::phys_gjk_cache_info_internal,phys_heap_gjk_cache_system_avl_tree::phys_gjk_cache_info_internal::avl_tree_accessor>::rotate_left(
 //                phys_inplace_avl_tree<phys_gjk_geom_id_pair_key,phys_heap_gjk_cache_system_avl_tree::phys_gjk_cache_info_internal,phys_heap_gjk_cache_system_avl_tree::phys_gjk_cache_info_internal::avl_tree_accessor> *this,
-//                phys_heap_gjk_cache_system_avl_tree::phys_gjk_cache_info_internal **root);
+//                Ptr32<phys_heap_gjk_cache_system_avl_tree::phys_gjk_cache_info_internal> *root);
 //bool __thiscall gjk_collision_visitor::is_query(gjk_collision_visitor *this);

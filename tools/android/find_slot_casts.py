@@ -6,7 +6,8 @@ After the Ptr32/Handle32 conversion the compiler catches type mismatches, but no
 `(IDirect3DPixelShader9 **)&material->prog` still compiles and then writes a 64-bit pointer into a 4-byte slot.
 This walks the AST of every engine translation unit and reports casts to `T **` whose operand is
   slot  - the address of a Ptr32/Handle32, or of a struct/union that starts with one;
-  raw   - a char or integer pointer (pointer fields reached by byte or word offsets).
+  raw   - a char or integer pointer (pointer fields reached by byte or word offsets);
+  int   - a plain integer holding an address (`*(T **)(v23 + 4)`, common in the decompiled code).
 
   python3 tools/android/find_slot_casts.py --flags-file flags.txt --jobs 2 --json out.json
 Needs: pip install libclang
@@ -40,9 +41,12 @@ def is_slot(t, depth=0):
     decl = t.get_declaration()
     if decl.spelling in ("Ptr32", "Handle32"):
         return True
-    for f in t.get_fields():
-        return is_slot(f.type, depth + 1)  # first member only: that is where the cast address points
-    return False
+    fields = list(t.get_fields())
+    if not fields:
+        return False
+    if decl.kind == ci.CursorKind.UNION_DECL:
+        return any(is_slot(f.type, depth + 1) for f in fields)  # every union member starts at the address
+    return is_slot(fields[0].type, depth + 1)  # first member only: that is where the cast address points
 
 
 def classify(cast):
@@ -60,6 +64,11 @@ def classify(cast):
         element = src.element_type
     elif src.kind == ci.TypeKind.POINTER:
         element = src.get_pointee()
+    elif src.kind in (ci.TypeKind.INT, ci.TypeKind.UINT, ci.TypeKind.LONG, ci.TypeKind.ULONG,
+                      ci.TypeKind.LONGLONG, ci.TypeKind.ULONGLONG):
+        # `(T **)0` / NULL are harmless.
+        tokens = [tok.spelling for tok in operands[-1].get_tokens()]
+        return None if tokens in (["0"], ["NULL"], ["0LL"], ["0i64"]) else "int"
     else:
         return None
     if is_slot(element):
@@ -110,19 +119,30 @@ def main():
     flags = [f for f in flags if f not in ("-fsyntax-only", "-w", "-ferror-limit=0")]
     flags += ["-resource-dir=" + args.resource_dir, "-ferror-limit=0", "-w"]
     units = args.units or engine_units()
-    hits, failed = set(), []
+    hits, failed, done = set(), [], set()
+    if os.path.exists(args.json):  # a previous run was interrupted: carry on from it
+        with open(args.json) as f:
+            previous = json.load(f)
+        done = set(previous.get("done", []))
+        if done:
+            hits = {tuple(h) for h in previous["casts"]}
+            failed = previous["failed"]
+    total = len(units)
+    units = [u for u in units if u not in done]
     with multiprocessing.Pool(args.jobs) as pool:
         for i, (unit, found) in enumerate(pool.imap_unordered(scan, [(u, flags) for u in units])):
             if found is None:
                 failed.append(unit)
             else:
                 hits.update(found)
-            if i % 50 == 49:
-                print("%d/%d" % (i + 1, len(units)), flush=True)
-                json.dump({"units": i + 1, "failed": failed, "casts": sorted(hits)}, open(args.json, "w"), indent=1)
-    out = {"units": len(units), "failed": failed, "casts": sorted(hits)}
+            done.add(unit)
+            if i % 10 == 9:
+                print("%d/%d" % (len(done), total), flush=True)
+                with open(args.json, "w") as f:
+                    json.dump({"done": sorted(done), "failed": failed, "casts": sorted(hits)}, f, indent=1)
+    out = {"done": sorted(done), "units": total, "failed": failed, "casts": sorted(hits)}
     json.dump(out, open(args.json, "w"), indent=1)
-    for kind in ("slot", "raw"):
+    for kind in ("slot", "raw", "int"):
         print("%s casts: %d" % (kind, sum(1 for h in hits if h[0] == kind)))
 
 

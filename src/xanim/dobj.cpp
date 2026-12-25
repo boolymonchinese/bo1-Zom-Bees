@@ -48,7 +48,7 @@ void __cdecl DObjDumpInfo(const DObj *obj)
     int numModels; // [esp+10h] [ebp-10h]
     XModel *model; // [esp+14h] [ebp-Ch]
     int i; // [esp+18h] [ebp-8h]
-    XModel **models; // [esp+1Ch] [ebp-4h]
+    Ptr32<XModel> *models; // [esp+1Ch] [ebp-4h]
 
     if ( obj )
     {
@@ -115,7 +115,7 @@ void __cdecl DObjGetHierarchyBits(DObj *obj, int boneIndex, int *partBits)
     int localBoneIndex; // [esp+A8h] [ebp-14h]
     unsigned __int8 *parentList; // [esp+ACh] [ebp-10h]
     const int *duplicatePartBits; // [esp+B0h] [ebp-Ch]
-    XModel **models; // [esp+B4h] [ebp-8h]
+    Ptr32<struct XModel> *models; // [esp+B4h] [ebp-8h]
     int highBoneIndex; // [esp+B8h] [ebp-4h]
 
     if ( !obj && !Assert_MyHandler("C:\\projects_pc\\cod\\codsrc\\src\\xanim\\dobj.cpp", 490, 0, "%s", "obj") )
@@ -419,7 +419,7 @@ void __cdecl DObjCreateDuplicateParts(DObj *obj, DObjModel_s *dobjModels, unsign
     {
         __debugbreak();
     }
-    obj->localModels = (XModel **)MT_Alloc(5 * numModels, 13, SCRIPTINSTANCE_SERVER);
+    obj->localModels = (Ptr32<XModel> *)MT_Alloc(5 * numModels, 13, SCRIPTINSTANCE_SERVER); // 4-byte slot + 1-byte parent each
     memcpy((unsigned __int8 *)obj->localModels, (unsigned __int8 *)models, 4 * numModels);
     memcpy((unsigned __int8 *)&obj->localModels[numModels], modelParents, numModels);
     if (numModels != (unsigned __int8)numModels
@@ -504,7 +504,7 @@ void __cdecl DObjComputeBounds(DObj *obj)
     unsigned int numModels; // [esp+20h] [ebp-14h]
     const DObjAnimMat *boneMtxList; // [esp+24h] [ebp-10h]
     float maxRadius; // [esp+28h] [ebp-Ch]
-    XModel **models; // [esp+2Ch] [ebp-8h]
+    Ptr32<struct XModel> *models; // [esp+2Ch] [ebp-8h]
     unsigned __int8 baseModelNumBones; // [esp+33h] [ebp-1h]
 
     maxRadius = 0.0f;
@@ -570,7 +570,7 @@ void __cdecl DObjCreateExt(
 void __cdecl DObjFree(DObj *obj)
 {
     unsigned __int16 entnum; // [esp+4h] [ebp-8h]
-    XModel **models; // [esp+8h] [ebp-4h]
+    Ptr32<struct XModel> *models; // [esp+8h] [ebp-4h]
 
     if ( !obj && !Assert_MyHandler("C:\\projects_pc\\cod\\codsrc\\src\\xanim\\dobj.cpp", 895, 0, "%s", "obj") )
         __debugbreak();
@@ -618,7 +618,7 @@ void __cdecl DObjGetCreateParms(
     int startBoneIndex; // [esp+10h] [ebp-98h]
     int parentModelIndex; // [esp+14h] [ebp-94h]
     int matOffset[33]; // [esp+18h] [ebp-90h]
-    XModel **models; // [esp+9Ch] [ebp-Ch]
+    Ptr32<XModel> *models; // [esp+9Ch] [ebp-Ch]
     int modelIndex; // [esp+A0h] [ebp-8h]
     unsigned __int16 *boneNames; // [esp+A4h] [ebp-4h]
 
@@ -762,7 +762,7 @@ void __cdecl DObjArchive(DObj *obj)
     unsigned int modelIndex; // [esp+7Ch] [ebp-104h]
     DObjModel_s dobjModels[32]; // [esp+80h] [ebp-100h] BYREF
 
-    DObjGetCreateParms(obj, dobjModels, &savedObj.numModels, &savedObj.tree, &savedObj.entnum);
+    DObjGetCreateParms(obj, dobjModels, &savedObj.numModels, bo1::PtrOut<XAnimTree_s>(&savedObj.tree), &savedObj.entnum);
     savedObj.ignoreCollision = 0;
     savedObj.models = obj->localModels;
     savedObj.flags = obj->flags;
@@ -921,7 +921,7 @@ char *__cdecl DObjGetBoneName(const DObj *obj, int boneIndex)
     int numModels; // [esp+Ch] [ebp-14h]
     XModel *model; // [esp+10h] [ebp-10h]
     int index; // [esp+14h] [ebp-Ch]
-    XModel **models; // [esp+18h] [ebp-8h]
+    Ptr32<XModel> *models; // [esp+18h] [ebp-8h]
     unsigned __int16 *boneNames; // [esp+1Ch] [ebp-4h]
 
     if ( !obj && !Assert_MyHandler("C:\\projects_pc\\cod\\codsrc\\src\\xanim\\dobj.cpp", 1511, 0, "%s", "obj") )
@@ -996,7 +996,7 @@ void __cdecl DObjTracelinePartBits(DObj *obj, int *partBits)
     unsigned int globalBoneIndex; // [esp+1Ch] [ebp-14h]
     unsigned int localBoneIndex; // [esp+20h] [ebp-10h]
     XBoneInfo *boneInfo; // [esp+24h] [ebp-Ch]
-    XModel **models; // [esp+2Ch] [ebp-4h]
+    Ptr32<struct XModel> *models; // [esp+2Ch] [ebp-4h]
 
     PROF_SCOPED("traceline_bits");
 
@@ -1088,7 +1088,7 @@ void __cdecl DObjTraceline(DObj *obj, float *start, float *end, unsigned __int8 
     XBoneInfo *boneInfo; // [esp+3B0h] [ebp-4Ch]
     int ignoreCollision; // [esp+3B4h] [ebp-48h]
     float axis[3][3]; // [esp+3B8h] [ebp-44h] BYREF
-    XModel **models; // [esp+3DCh] [ebp-20h]
+    Ptr32<struct XModel> *models; // [esp+3DCh] [ebp-20h]
     unsigned __int16 classification; // [esp+3E0h] [ebp-1Ch]
     int target_mask; // [esp+3E4h] [ebp-18h]
     float center[3]; // [esp+3E8h] [ebp-14h] BYREF
@@ -1528,7 +1528,7 @@ void __cdecl DObjGeomTraceline(DObj *obj, float *localStart, float *localEnd, in
     trace_t trace; // [esp+28h] [ebp-48h] BYREF
     DObjAnimMat *boneMtxList; // [esp+64h] [ebp-Ch]
     unsigned int i; // [esp+68h] [ebp-8h]
-    XModel **models; // [esp+6Ch] [ebp-4h]
+    Ptr32<struct XModel> *models; // [esp+6Ch] [ebp-4h]
 
     PROF_SCOPED("geomtraceline");
 
@@ -1605,7 +1605,7 @@ void __cdecl DObjGeomTracelinePartBits(DObj *obj, int contentmask, int *partBits
     XModel *model; // [esp+10h] [ebp-10h]
     unsigned int numModels; // [esp+14h] [ebp-Ch]
     unsigned int i; // [esp+18h] [ebp-8h]
-    XModel **models; // [esp+1Ch] [ebp-4h]
+    Ptr32<struct XModel> *models; // [esp+1Ch] [ebp-4h]
 
     PROF_SCOPED("geomtraceline_bits");
 
@@ -1629,7 +1629,7 @@ void __cdecl DObjGeomTracelinePartBits(DObj *obj, int contentmask, int *partBits
 int __cdecl DObjHasContents(DObj *obj, int contentmask)
 {
     int i; // [esp+8h] [ebp-8h]
-    XModel **models; // [esp+Ch] [ebp-4h]
+    Ptr32<struct XModel> *models; // [esp+Ch] [ebp-4h]
 
     models = obj->localModels;
     for ( i = 0; i < obj->numModels; ++i )
@@ -1690,7 +1690,7 @@ int __cdecl DObjGetModelBoneIndex(const DObj *obj, const char *modelName, unsign
     XModel *model; // [esp+Ch] [ebp-Ch]
     XModel *modela; // [esp+Ch] [ebp-Ch]
     unsigned int localBoneIndex; // [esp+10h] [ebp-8h]
-    XModel **models; // [esp+14h] [ebp-4h]
+    Ptr32<XModel> *models; // [esp+14h] [ebp-4h]
 
     if ( !obj && !Assert_MyHandler("C:\\projects_pc\\cod\\codsrc\\src\\xanim\\dobj.cpp", 2354, 0, "%s", "obj") )
         __debugbreak();

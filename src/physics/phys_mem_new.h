@@ -21,8 +21,8 @@ struct alignas(8) phys_slot_pool // sizeof=0x18
 {                                       // XREF: phys_memory_manager/r
     struct extra_info // sizeof=0x8
     {
-        phys_slot_pool *m_slot_pool_owner;
-        void *m_allocation_owner;
+        Ptr32<phys_slot_pool> m_slot_pool_owner; // the last 8 bytes of every slot, as on x86
+        unsigned int m_allocation_owner;         // a tag or a truncated address, never dereferenced
     };
     volatile tagged_void_pointer_t m_first_free_slot;
     unsigned int m_map_key;
@@ -83,7 +83,7 @@ static_assert(sizeof(phys_memory_manager) == 0x3D0);
 #endif
 
 void __cdecl phys_memory_manager_term();
-void __cdecl ppu_pmm_get_linear_buffer(char ***linear_buffer_cur, char **linear_buffer_end);
+void __cdecl ppu_pmm_get_linear_buffer(Ptr32<char> **linear_buffer_cur, char **linear_buffer_end);
 void __cdecl transient_allocator_update_largest_size();
 
 void *__cdecl PMM_PERM_ALLOCATE(unsigned int size, unsigned int alignment);

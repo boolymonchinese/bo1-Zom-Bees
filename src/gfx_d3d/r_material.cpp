@@ -1203,7 +1203,7 @@ void __cdecl R_MaterialList_f()
 {
     const char *fmt; // [esp+8h] [ebp-8150h]
     unsigned int i; // [esp+138h] [ebp-8020h]
-    const char **p_name; // [esp+13Ch] [ebp-801Ch]
+    Ptr32<const char> *p_name; // [esp+13Ch] [ebp-801Ch]
     int v3; // [esp+140h] [ebp-8018h]
     MaterialMemory *v4; // [esp+144h] [ebp-8014h]
     unsigned int inData; // [esp+148h] [ebp-8010h] BYREF

@@ -189,7 +189,7 @@ public:
     void SetScriptFile(scriptInstance_t inst, const char *name);
     void AddBreakpoint(
         scriptInstance_t inst,
-        Scr_Breakpoint **pBreakpoint,
+        Ptr32<Scr_Breakpoint> *pBreakpoint,
         char *codePos,
         int builtinIndex,
         Scr_WatchElement_s *element,
@@ -203,7 +203,7 @@ public:
         Scr_WatchElement_s *element,
         unsigned __int8 breakpointType,
         bool user,
-        Scr_Breakpoint **pBreakpoint,
+        Ptr32<Scr_Breakpoint> *pBreakpoint,
         unsigned int startSourcePos,
         unsigned int endSourcePos);
     void ToggleBreakpointInternal(
@@ -279,7 +279,7 @@ public:
 public:
     Scr_WatchElement_s * GetElementWithId_r(Scr_WatchElement_s *element, int id);
     Scr_WatchElement_s * GetElementWithId(int id);
-    Scr_WatchElement_s ** GetElementRef(Scr_WatchElement_s *element);
+    Ptr32<Scr_WatchElement_s> * GetElementRef(Scr_WatchElement_s *element);
     Scr_WatchElement_s * GetElementPrev(Scr_WatchElement_s *element);
     void ToggleExpandElement(
         scriptInstance_t inst,
@@ -333,7 +333,7 @@ public:
     Scr_WatchElement_s *CreateWatchElement(
         scriptInstance_t inst,
         char *text,
-        Scr_WatchElement_s **prevElem,
+        Ptr32<Scr_WatchElement_s> *prevElem,
         const char *name);
     void AddElement(
         scriptInstance_t inst,
@@ -498,7 +498,7 @@ int __cdecl CompareThreadElements(int *arg1, int *arg2);
 Scr_WatchElement_s *__cdecl Scr_CreateWatchElement(
     scriptInstance_t inst,
     char *text,
-    Scr_WatchElement_s **prevElem,
+    Ptr32<Scr_WatchElement_s> *prevElem,
     const char *name);
 void __cdecl Scr_Evaluate(scriptInstance_t inst);
 void __cdecl Scr_CheckBreakonNotify(

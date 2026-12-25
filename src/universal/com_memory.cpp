@@ -1393,6 +1393,15 @@ void __cdecl ReplaceString(const char **str, char *in, const char *name, int typ
     *str = newStr;
 }
 
+#if UINTPTR_MAX != 0xFFFFFFFFu
+void __cdecl ReplaceString(Ptr32<const char> *str, char *in, const char *name, int type, scriptInstance_t inst)
+{
+    const char *value = str->get();
+    ReplaceString(&value, in, name, type, inst);
+    *str = value;
+}
+#endif
+
 void __cdecl FreeString(const char *str, int type, scriptInstance_t inst)
 {
     unsigned int out; // [esp+0h] [ebp-4h]

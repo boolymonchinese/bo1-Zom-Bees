@@ -17,14 +17,15 @@ void __cdecl phys_memory_manager_term()
 
 void phys_slot_pool::init(unsigned int slot_size, unsigned int slot_alignment)
 {
-    this->m_first_free_slot.m_ptr = 0;
-    this->m_first_free_slot.m_tag = 0;
+    tagged_void_pointer_t &head = const_cast<tagged_void_pointer_t &>(this->m_first_free_slot);
+    head.m_ptr = 0;
+    head.m_tag = 0;
     this->m_map_key = phys_slot_pool::encode_size_alignment(slot_size, slot_alignment);
     this->m_total_slot_count = 0;
     this->m_allocated_slot_count = 0;
 }
 
-void __cdecl ppu_pmm_get_linear_buffer(char ***linear_buffer_cur, char **linear_buffer_end)
+void __cdecl ppu_pmm_get_linear_buffer(Ptr32<char> **linear_buffer_cur, char **linear_buffer_end)
 {
     *linear_buffer_cur = &g_phys_memory_manager->m_buffer_cur;
     *linear_buffer_end = g_phys_memory_manager->m_buffer_end;
@@ -163,8 +164,9 @@ phys_slot_pool *__thiscall phys_memory_manager::get_slot_pool(
         {
             //i = phys_memory_manager::allocate_slot_pool(this);
             i = this->allocate_slot_pool();
-            i->m_first_free_slot.m_ptr = 0;
-            i->m_first_free_slot.m_tag = 0;
+            tagged_void_pointer_t &head = const_cast<tagged_void_pointer_t &>(i->m_first_free_slot);
+            head.m_ptr = 0;
+            head.m_tag = 0;
             i->m_map_key = phys_slot_pool::encode_size_alignment(slot_sizea, slot_alignment);
             i->m_total_slot_count = 0;
             i->m_allocated_slot_count = 0;
@@ -296,7 +298,7 @@ void phys_slot_pool::extra_info_init(char *slot)
     {
         ei = (phys_slot_pool::extra_info *)&slot[(unsigned __int16)this->m_map_key - sizeof(phys_slot_pool::extra_info)];
         ei->m_slot_pool_owner = this;
-        ei->m_allocation_owner = (void *)0xFEDCBA98;
+        ei->m_allocation_owner = 0xFEDCBA98;
 
         _InterlockedExchangeAdd(&this->m_total_slot_count, 1u);
         _InterlockedExchangeAdd(&this->m_allocated_slot_count, 1u);

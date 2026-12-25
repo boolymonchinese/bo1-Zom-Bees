@@ -410,9 +410,9 @@ void phys_wheel_collide_info::collision_epilog(rigid_body_constraint_wheel *rbc_
 
 void __thiscall axis_aligned_sweep_and_prune::sap_node::init(
                 broad_phase_base *bpb,
-                axis_aligned_sweep_and_prune::axis_element **xlist,
-                axis_aligned_sweep_and_prune::axis_element **ylist,
-                axis_aligned_sweep_and_prune::axis_element **zlist)
+                Ptr32<axis_aligned_sweep_and_prune::axis_element> *xlist,
+                Ptr32<axis_aligned_sweep_and_prune::axis_element> *ylist,
+                Ptr32<axis_aligned_sweep_and_prune::axis_element> *zlist)
 {
     this->m_bpb = bpb;
     this->m_updated = 0;
@@ -449,10 +449,10 @@ bool __thiscall axis_aligned_sweep_and_prune::are_overlapping(
 }
 
 void __thiscall axis_aligned_sweep_and_prune::remove(
-                axis_aligned_sweep_and_prune::axis_element **axis_list,
+                Ptr32<axis_aligned_sweep_and_prune::axis_element> *axis_list,
                 axis_aligned_sweep_and_prune::sap_node *node)
 {
-    axis_aligned_sweep_and_prune::axis_element **p_m_next; // ecx
+    Ptr32<axis_aligned_sweep_and_prune::axis_element> *p_m_next; // ecx
     axis_aligned_sweep_and_prune::axis_element *v4; // eax
     int v5; // edx
 
@@ -1506,8 +1506,8 @@ void __cdecl broad_phase_process_object_environment_collision()
 }
 
 void __thiscall axis_aligned_sweep_and_prune::swap(
-                axis_aligned_sweep_and_prune::axis_element **a1_ptr,
-                axis_aligned_sweep_and_prune::axis_element **a2_ptr)
+                Ptr32<axis_aligned_sweep_and_prune::axis_element> *a1_ptr,
+                Ptr32<axis_aligned_sweep_and_prune::axis_element> *a2_ptr)
 {
     axis_aligned_sweep_and_prune::axis_element *v3; // esi
     axis_aligned_sweep_and_prune::axis_element *v4; // edi
@@ -1543,15 +1543,15 @@ void __thiscall axis_aligned_sweep_and_prune::swap(
 }
 
 void __thiscall axis_aligned_sweep_and_prune::merge_sort(
-                axis_aligned_sweep_and_prune::axis_element **list,
+                Ptr32<axis_aligned_sweep_and_prune::axis_element> *list,
                 int list_count)
 {
     axis_aligned_sweep_and_prune *v3; // esi
-    axis_aligned_sweep_and_prune::axis_element **v4; // ebx
-    axis_aligned_sweep_and_prune::axis_element **v5; // edi
-    axis_aligned_sweep_and_prune::axis_element **v6; // ecx
-    axis_aligned_sweep_and_prune::axis_element **i; // esi
-    axis_aligned_sweep_and_prune::axis_element **last; // [esp+8h] [ebp-8h]
+    Ptr32<axis_aligned_sweep_and_prune::axis_element> *v4; // ebx
+    Ptr32<axis_aligned_sweep_and_prune::axis_element> *v5; // edi
+    Ptr32<axis_aligned_sweep_and_prune::axis_element> *v6; // ecx
+    Ptr32<axis_aligned_sweep_and_prune::axis_element> *i; // esi
+    Ptr32<axis_aligned_sweep_and_prune::axis_element> *last; // [esp+8h] [ebp-8h]
 
     v3 = this;
     if ( list_count >= 3 )
@@ -2443,7 +2443,7 @@ int    bp_env_jq_batch_function2(jqBatch *pBatch)
     v1 = _InterlockedExchangeAdd(&g_thread_id, 1u);
     bpb = g_bpb_list_cur;
     bpeqr.m_list_bpi_env.m_list = 0;
-    bpeqr.m_list_bpi_env.m_list_cur = (broad_phase_base_list::node **)&bpeqr;
+    bpeqr.m_list_bpi_env.m_list_cur = (Ptr32<broad_phase_base_list::node> *)&bpeqr;
     for (bpeqr.m_thread_id = v1; g_bpb_list_cur; bpb = g_bpb_list_cur)
     {
         if ((broad_phase_base *)_InterlockedCompareExchange(
@@ -2452,7 +2452,7 @@ int    bp_env_jq_batch_function2(jqBatch *pBatch)
             (signed __int32)bpb) == bpb)
         {
             check_terrain_query_params(bpb);
-            bpeqr.m_list_bpi_env.m_list_cur = (broad_phase_base_list::node **)&bpeqr;
+            bpeqr.m_list_bpi_env.m_list_cur = (Ptr32<broad_phase_base_list::node> *)&bpeqr;
             bpeqr.m_list_bpi_env_count = 0;
             bpeqr.m_env_collision_flags = 0;
             init_bpeqi(&bpeqi, bpb);
@@ -3214,7 +3214,7 @@ void __thiscall axis_aligned_sweep_and_prune::create_sap_node(
 }
 
 void __thiscall axis_aligned_sweep_and_prune::remove(
-                axis_aligned_sweep_and_prune::active_pair **list_ap,
+                Ptr32<axis_aligned_sweep_and_prune::active_pair> *list_ap,
                 axis_aligned_sweep_and_prune::sap_node *node)
 {
     int i; // esi
@@ -3223,10 +3223,10 @@ void __thiscall axis_aligned_sweep_and_prune::remove(
 
     for ( i = (int)*list_ap; *list_ap; i = (int)*list_ap )
     {
-        if ( *(axis_aligned_sweep_and_prune::sap_node **)i == node
-            || *(axis_aligned_sweep_and_prune::sap_node **)(i + 4) == node )
+        if ( *(Ptr32<axis_aligned_sweep_and_prune::sap_node> *)i == node
+            || *(Ptr32<axis_aligned_sweep_and_prune::sap_node> *)(i + 4) == node )
         {
-            *list_ap = *(axis_aligned_sweep_and_prune::active_pair **)(i + 8);
+            *list_ap = *(Ptr32<axis_aligned_sweep_and_prune::active_pair> *)(i + 8);
             v4 = *(char **)(i + 12);
             p_g_phys_gjk_cache_system = &G_BPM->g_phys_gjk_cache_system;
             if ( v4 )
@@ -3241,7 +3241,7 @@ void __thiscall axis_aligned_sweep_and_prune::remove(
         }
         else
         {
-            list_ap = (axis_aligned_sweep_and_prune::active_pair **)(i + 8);
+            list_ap = (Ptr32<axis_aligned_sweep_and_prune::active_pair> *)(i + 8);
         }
     }
 }
@@ -3461,7 +3461,7 @@ phys_heap_gjk_cache_system_avl_tree::phys_gjk_cache_info_internal *__thiscall ph
 
 void    axis_aligned_sweep_and_prune::process_active_pair_list()
 {
-    axis_aligned_sweep_and_prune::active_pair **p_m_list_bpi_bpi; // edx
+    Ptr32<axis_aligned_sweep_and_prune::active_pair> *p_m_list_bpi_bpi; // edx
     axis_aligned_sweep_and_prune::active_pair *m_list_bpi_bpi; // edi
     axis_aligned_sweep_and_prune::sap_node *m_p1; // eax
     axis_aligned_sweep_and_prune::sap_node *m_p2; // ecx
@@ -3473,7 +3473,7 @@ void    axis_aligned_sweep_and_prune::process_active_pair_list()
     phys_heap_gjk_cache_system_avl_tree::phys_gjk_cache_info_internal *v11; // eax
     char *m_gjk_ci; // esi
     axis_aligned_sweep_and_prune::active_pair *m_list_bpi_bpg; // esi
-    axis_aligned_sweep_and_prune::active_pair **p_m_list_bpi_bpg; // edx
+    Ptr32<axis_aligned_sweep_and_prune::active_pair> *p_m_list_bpi_bpg; // edx
     axis_aligned_sweep_and_prune::sap_node *v15; // eax
     axis_aligned_sweep_and_prune::sap_node *v16; // ecx
     broad_phase_info *v17; // edi
@@ -3482,7 +3482,7 @@ void    axis_aligned_sweep_and_prune::process_active_pair_list()
     broad_phase_info *i; // esi
     char *v21; // edi
     axis_aligned_sweep_and_prune::active_pair *m_list_bpg_bpg; // edi
-    axis_aligned_sweep_and_prune::active_pair **p_m_list_bpg_bpg; // edx
+    Ptr32<axis_aligned_sweep_and_prune::active_pair> *p_m_list_bpg_bpg; // edx
     axis_aligned_sweep_and_prune::sap_node *v24; // eax
     axis_aligned_sweep_and_prune::sap_node *v25; // ecx
     broad_phase_base *v26; // esi
@@ -3495,7 +3495,7 @@ void    axis_aligned_sweep_and_prune::process_active_pair_list()
     phys_vec3 v33; // [esp+28h] [ebp-3Ch] BYREF
     phys_heap_gjk_cache_system_avl_tree *p_g_phys_gjk_cache_system; // [esp+44h] [ebp-20h]
     broad_phase_info *v35; // [esp+48h] [ebp-1Ch]
-    axis_aligned_sweep_and_prune::active_pair **ap_i; // [esp+4Ch] [ebp-18h]
+    Ptr32<axis_aligned_sweep_and_prune::active_pair> *ap_i; // [esp+4Ch] [ebp-18h]
     axis_aligned_sweep_and_prune *v37; // [esp+50h] [ebp-14h]
     float hit_time; // [esp+54h] [ebp-10h] BYREF
     //_UNKNOWN *v39; // [esp+58h] [ebp-Ch]
@@ -3798,37 +3798,37 @@ void __thiscall axis_aligned_sweep_and_prune::process()
 {
     bool v1; // sf
     int v2; // esi
-    axis_aligned_sweep_and_prune::axis_element **v3; // ebx
-    axis_aligned_sweep_and_prune::axis_element **v4; // eax
+    Ptr32<axis_aligned_sweep_and_prune::axis_element> *v3; // ebx
+    Ptr32<axis_aligned_sweep_and_prune::axis_element> *v4; // eax
     axis_aligned_sweep_and_prune::axis_element *m_y_list; // edx
     axis_aligned_sweep_and_prune::axis_element *m_x_list; // edi
     axis_aligned_sweep_and_prune::axis_element *m_z_list; // ecx
-    axis_aligned_sweep_and_prune::axis_element **v8; // eax
+    Ptr32<axis_aligned_sweep_and_prune::axis_element> *v8; // eax
     int v9; // esi
-    axis_aligned_sweep_and_prune::axis_element **v10; // eax
+    Ptr32<axis_aligned_sweep_and_prune::axis_element> *v10; // eax
     axis_aligned_sweep_and_prune::axis_element *v11; // ecx
-    axis_aligned_sweep_and_prune::axis_element **v12; // edx
+    Ptr32<axis_aligned_sweep_and_prune::axis_element> *v12; // edx
     axis_aligned_sweep_and_prune::axis_element *m_next; // edx
     axis_aligned_sweep_and_prune::axis_element *v14; // ecx
-    axis_aligned_sweep_and_prune::axis_element **v15; // edx
+    Ptr32<axis_aligned_sweep_and_prune::axis_element> *v15; // edx
     axis_aligned_sweep_and_prune::axis_element *v16; // ecx
     int v17; // esi
-    axis_aligned_sweep_and_prune::axis_element **v18; // edi
+    Ptr32<axis_aligned_sweep_and_prune::axis_element> *v18; // edi
     axis_aligned_sweep_and_prune *v19; // esi
-    axis_aligned_sweep_and_prune::axis_element **v20; // ecx
-    axis_aligned_sweep_and_prune::axis_element **v21; // edx
-    axis_aligned_sweep_and_prune::axis_element **i; // eax
+    Ptr32<axis_aligned_sweep_and_prune::axis_element> *v20; // ecx
+    Ptr32<axis_aligned_sweep_and_prune::axis_element> *v21; // edx
+    Ptr32<axis_aligned_sweep_and_prune::axis_element> *i; // eax
     axis_aligned_sweep_and_prune::axis_element *v23; // edi
     axis_aligned_sweep_and_prune::axis_element *v24; // ebx
     int v25; // [esp-4h] [ebp-60h]
 //    phys_transient_allocator transient_buffer; // [esp+10h] [ebp-4Ch] BYREF
-    axis_aligned_sweep_and_prune::axis_element **zlist; // [esp+28h] [ebp-34h]
+    Ptr32<axis_aligned_sweep_and_prune::axis_element> *zlist; // [esp+28h] [ebp-34h]
     int axis_element_count; // [esp+2Ch] [ebp-30h]
-    axis_aligned_sweep_and_prune::axis_element **ylist; // [esp+30h] [ebp-2Ch]
-    axis_aligned_sweep_and_prune::axis_element **zl_i; // [esp+34h] [ebp-28h]
-    axis_aligned_sweep_and_prune::axis_element **yl_i; // [esp+38h] [ebp-24h]
-    axis_aligned_sweep_and_prune::axis_element **xl_i; // [esp+3Ch] [ebp-20h]
-    axis_aligned_sweep_and_prune::axis_element **xl_i_last; // [esp+40h] [ebp-1Ch]
+    Ptr32<axis_aligned_sweep_and_prune::axis_element> *ylist; // [esp+30h] [ebp-2Ch]
+    Ptr32<axis_aligned_sweep_and_prune::axis_element> *zl_i; // [esp+34h] [ebp-28h]
+    Ptr32<axis_aligned_sweep_and_prune::axis_element> *yl_i; // [esp+38h] [ebp-24h]
+    Ptr32<axis_aligned_sweep_and_prune::axis_element> *xl_i; // [esp+3Ch] [ebp-20h]
+    Ptr32<axis_aligned_sweep_and_prune::axis_element> *xl_i_last; // [esp+40h] [ebp-1Ch]
     axis_aligned_sweep_and_prune::axis_element *zcur; // [esp+44h] [ebp-18h]
     axis_aligned_sweep_and_prune::axis_element *ycur; // [esp+48h] [ebp-14h]
     axis_aligned_sweep_and_prune *v36; // [esp+4Ch] [ebp-10h]
@@ -3844,9 +3844,9 @@ void __thiscall axis_aligned_sweep_and_prune::process()
 
         v2 = 4 * axis_element_count;
         v37 = 0;
-        v3 = (axis_aligned_sweep_and_prune::axis_element **)   transient_buffer.allocate(4 * axis_element_count, 4, 0, "phys_transient_allocator out of memory.");
-        ylist = (axis_aligned_sweep_and_prune::axis_element **)transient_buffer.allocate(v2, 4, 0, "phys_transient_allocator out of memory.");
-        v4 = (axis_aligned_sweep_and_prune::axis_element **)   transient_buffer.allocate(v2, 4, 0, "phys_transient_allocator out of memory.");
+        v3 = (Ptr32<axis_aligned_sweep_and_prune::axis_element> *)   transient_buffer.allocate(4 * axis_element_count, 4, 0, "phys_transient_allocator out of memory.");
+        ylist = (Ptr32<axis_aligned_sweep_and_prune::axis_element> *)transient_buffer.allocate(v2, 4, 0, "phys_transient_allocator out of memory.");
+        v4 = (Ptr32<axis_aligned_sweep_and_prune::axis_element> *)   transient_buffer.allocate(v2, 4, 0, "phys_transient_allocator out of memory.");
         m_y_list = v36->m_y_list;
         m_x_list = v36->m_x_list;
         m_z_list = v36->m_z_list;

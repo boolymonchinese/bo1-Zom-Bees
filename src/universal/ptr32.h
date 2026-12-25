@@ -105,6 +105,14 @@ template <class T> class Ptr32
         return *this;
     }
 
+    // Ptr32<const X> = Ptr32<X> (and derived to base): an exact match, so it is not ambiguous with T *.
+    template <class U, class = std::enable_if_t<std::is_convertible_v<U *, T *> && !std::is_same_v<U, T>>>
+    Ptr32 &operator=(const Ptr32<U> &o)
+    {
+        off_ = bo1::Ptr32Encode(static_cast<T *>(o.get()));
+        return *this;
+    }
+
     T *get() const { return static_cast<T *>(bo1::Ptr32Decode(off_)); }
     operator T *() const { return get(); }
     // C-style casts to another pointer type or to an integer, which the decompiled code does everywhere:
@@ -201,6 +209,22 @@ template <class T> class Ptr32
     uint32_t off_;
 };
 
+// Comparing two slots of related but different types (Ptr32<const X> with Ptr32<X>).
+template <class T, class U>
+inline std::enable_if_t<!std::is_same_v<T, U> && (std::is_convertible_v<T *, U *> || std::is_convertible_v<U *, T *>),
+                        bool>
+operator==(const Ptr32<T> &a, const Ptr32<U> &b)
+{
+    return a.get() == b.get();
+}
+template <class T, class U>
+inline std::enable_if_t<!std::is_same_v<T, U> && (std::is_convertible_v<T *, U *> || std::is_convertible_v<U *, T *>),
+                        bool>
+operator!=(const Ptr32<T> &a, const Ptr32<U> &b)
+{
+    return a.get() != b.get();
+}
+
 namespace bo1
 {
 template <class T> inline uint32_t Ptr32Raw(const Ptr32<T> &p) { return p.raw(); }
@@ -225,6 +249,12 @@ template <class T> class Handle32
     Handle32() = default;
     Handle32(std::nullptr_t) : idx_(0) {}
     Handle32(T *p) : idx_(bo1::Handle32Encode(p)) {}
+    // `0` and NULL, as for Ptr32; any other integer aborts.
+    template <class I, class = std::enable_if_t<std::is_integral_v<I>>> Handle32(I zero) : idx_(0)
+    {
+        if (zero != 0)
+            bo1::Ptr32NonZeroInteger(static_cast<long long>(zero));
+    }
     Handle32 &operator=(T *p)
     {
         idx_ = bo1::Handle32Encode(p);

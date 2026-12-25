@@ -91,7 +91,7 @@ int __cdecl BG_MergeWeaponDefSpecialCases(const char *fieldName, char **value, c
 char __cdecl BG_LoadWeaponVariantDefFile(WeaponFullDef *weapFullDef, const char *folder, char *name);
 int __cdecl BG_ParseWeaponDefSpecificFieldType(WeaponFullDef *pStruct, const char *pValue, int iFieldType);
 int __cdecl Weapon_GetStringArrayIndex(const char *value, const char **stringArray, int arraySize);
-char **__cdecl BG_RegisterSurfaceTypeSounds(const char *surfaceSoundBase);
+Ptr32<char> *__cdecl BG_RegisterSurfaceTypeSounds(const char *surfaceSoundBase);
 WeaponFullDef *__cdecl BG_LoadWeaponVariantDefInternal(const char *folder, char *name);
 void __cdecl BG_SetupTransitionTimes(WeaponVariantDef *weapVariantDef);
 void __cdecl BG_CheckWeaponDamageRanges(WeaponDef *weapDef);

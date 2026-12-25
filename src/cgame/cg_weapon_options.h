@@ -66,14 +66,14 @@ struct WeaponOptions // sizeof=0x8500
         const char *label,
         int labelCol,
         int textureCol,
-        const GfxImage **overrides,
+        Ptr32<const GfxImage> *overrides,
         unsigned int num);
     void InitWeaponOptionMaterials(
         const char *tableName,
         const char *label,
         int labelCol,
         int materialCol,
-        Material **overrides,
+        Ptr32<Material> *overrides,
         unsigned int num);
     void InitWeaponOptionColors(
         const char *tableName,

@@ -2,7 +2,7 @@
 #include <tl/tl_system.h>
 #include "phys_gjk_collision_detection.h"
 
-chull_t *chull_list;
+Ptr32<chull_t> chull_list;
 phys_convex_hull g_hull;
 phys_inplace_avl_tree<unsigned int, generic_avl_map_node_t, generic_avl_map_node_t> entities_map;
 
@@ -802,7 +802,7 @@ void __cdecl free_chull_lists()
 {
     chull_t *next_list; // [esp+0h] [ebp-Ch]
     chull_t *first_list; // [esp+4h] [ebp-8h]
-    chull_t **prev_next; // [esp+8h] [ebp-4h]
+    Ptr32<chull_t> *prev_next; // [esp+8h] [ebp-4h]
 
     first_list = chull_list;
     prev_next = &chull_list;

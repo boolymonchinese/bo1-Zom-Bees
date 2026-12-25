@@ -143,8 +143,8 @@ void phys_contact_manifold::xform_and_translate_mesh_points(
     const phys_vec3 **v20; // [esp-8h] [ebp-14h]
     const phys_vec3 **v21; // [esp-4h] [ebp-10h]
     int v22; // [esp+0h] [ebp-Ch]
-    //contact_manifold_mesh_point **last_mp_i; // [esp+4h] [ebp-8h]
-    //contact_manifold_mesh_point **retaddr; // [esp+Ch] [ebp+0h]
+    //Ptr32<contact_manifold_mesh_point> *last_mp_i; // [esp+4h] [ebp-8h]
+    //Ptr32<contact_manifold_mesh_point> *retaddr; // [esp+Ch] [ebp+0h]
 
     //v22 = a2;
     //last_mp_i = retaddr;
@@ -817,8 +817,8 @@ void phys_contact_manifold_process::process(
         if (this->m_contact_point_count > 5)
         {
             int count = this->m_contact_point_count;
-            contact_manifold_mesh_point **isect = this->m_list_isect_point;
-            contact_manifold_mesh_point **isect_end = isect + count;
+            Ptr32<contact_manifold_mesh_point> *isect = this->m_list_isect_point;
+            Ptr32<contact_manifold_mesh_point> *isect_end = isect + count;
  
             // Weighted centroid direction vectors:
             //   dir1 = cman1.normal / d1,   dir2 = cman2.normal / d2
@@ -847,10 +847,10 @@ void phys_contact_manifold_process::process(
             float min_score = BIG;
             contact_manifold_mesh_point *anchor = nullptr;
  
-            contact_manifold_mesh_point **prev_i = isect_end - 2;
-            contact_manifold_mesh_point **cur_i  = isect_end - 1;
+            Ptr32<contact_manifold_mesh_point> *prev_i = isect_end - 2;
+            Ptr32<contact_manifold_mesh_point> *cur_i  = isect_end - 1;
  
-            for (contact_manifold_mesh_point **i = isect; i != isect_end; ++i)
+            for (Ptr32<contact_manifold_mesh_point> *i = isect; i != isect_end; ++i)
             {
                 contact_manifold_mesh_point *mp   = *cur_i;
                 contact_manifold_mesh_point *prev  = *prev_i;
@@ -882,23 +882,23 @@ void phys_contact_manifold_process::process(
             }
  
             // Reduce until at most 5 points remain, always keeping the anchor
-            contact_manifold_mesh_point **end = isect_end;
+            Ptr32<contact_manifold_mesh_point> *end = isect_end;
             while ((end - isect) > 5)
             {
                 // Find the point with the smallest area (excluding anchor)
-                contact_manifold_mesh_point **smallest_i = isect;
+                Ptr32<contact_manifold_mesh_point> *smallest_i = isect;
  
                 // Walk neighbours: prev->cur->next to compute triangle areas,
                 // then remove the one that adds the least area.
-                contact_manifold_mesh_point **last = end - 1;
-                contact_manifold_mesh_point **second_last = last - 1;
+                Ptr32<contact_manifold_mesh_point> *last = end - 1;
+                Ptr32<contact_manifold_mesh_point> *second_last = last - 1;
  
                 // Recompute areas for the two neighbours of the candidates
                 {
                     contact_manifold_mesh_point *A = *second_last;
                     contact_manifold_mesh_point *B = *last;
                     // neighbour wrapping
-                    contact_manifold_mesh_point **nn = (smallest_i < last) ? smallest_i + 1 : isect;
+                    Ptr32<contact_manifold_mesh_point> *nn = (smallest_i < last) ? smallest_i + 1 : isect;
                     contact_manifold_mesh_point *C = *nn;
  
                     float ex2 = C->m_contact_p.x - A->m_contact_p.x;
@@ -909,7 +909,7 @@ void phys_contact_manifold_process::process(
                     B->m_p.x = area2;
  
                     // Also update next-next neighbour
-                    contact_manifold_mesh_point **nn2 = (nn < last) ? nn + 1 : isect;
+                    Ptr32<contact_manifold_mesh_point> *nn2 = (nn < last) ? nn + 1 : isect;
                     contact_manifold_mesh_point *D = *nn2;
                     float ex3 = D->m_contact_p.x - B->m_contact_p.x;
                     float ey3 = D->m_contact_p.y - B->m_contact_p.y;
@@ -945,8 +945,8 @@ void phys_contact_manifold_process::process(
             phys_vec3 *out_b1 = cpi->m_list_b1_r_loc;
             phys_vec3 *out_b2 = cpi->m_list_b2_r_loc;
  
-            contact_manifold_mesh_point **mp_i    = this->m_list_isect_point;
-            contact_manifold_mesh_point **mp_end  = mp_i + this->m_contact_point_count;
+            Ptr32<contact_manifold_mesh_point> *mp_i    = this->m_list_isect_point;
+            Ptr32<contact_manifold_mesh_point> *mp_end  = mp_i + this->m_contact_point_count;
  
             for (; mp_i != mp_end; ++mp_i, ++out_b1, ++out_b2)
             {

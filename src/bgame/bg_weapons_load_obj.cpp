@@ -1854,7 +1854,7 @@ int __cdecl BG_ParseWeaponDefSpecificFieldType(WeaponFullDef *pStruct, const cha
             weapDef->guidedMissileType = (guidedMissileType_t)arrayIndex;
             goto LABEL_104;
         case 27:
-            weapDef->bounceSound = (const char **)BG_RegisterSurfaceTypeSounds(pValue);
+            weapDef->bounceSound = (Ptr32<const char> *)BG_RegisterSurfaceTypeSounds(pValue);
             goto LABEL_104;
         case 28:
             arrayIndex = Weapon_GetStringArrayIndex(pValue, stickinessNames, 6);
@@ -2036,7 +2036,7 @@ int __cdecl Weapon_GetStringArrayIndex(const char *value, const char **stringArr
     return -1;
 }
 
-char **__cdecl BG_RegisterSurfaceTypeSounds(const char *surfaceSoundBase)
+Ptr32<char> *__cdecl BG_RegisterSurfaceTypeSounds(const char *surfaceSoundBase)
 {
     const char *v2; // eax
     unsigned __int8 *v3; // eax
@@ -2046,7 +2046,7 @@ char **__cdecl BG_RegisterSurfaceTypeSounds(const char *surfaceSoundBase)
     char v7; // [esp+23h] [ebp-129h]
     char *v8; // [esp+28h] [ebp-124h]
     char *v9; // [esp+2Ch] [ebp-120h]
-    char **result; // [esp+40h] [ebp-10Ch]
+    Ptr32<char> *result; // [esp+40h] [ebp-10Ch]
     char aliasName[256]; // [esp+44h] [ebp-108h] BYREF
     int i; // [esp+148h] [ebp-4h]
 
@@ -2069,7 +2069,7 @@ char **__cdecl BG_RegisterSurfaceTypeSounds(const char *surfaceSoundBase)
     }
     if (surfaceTypeSoundListCount == 16)
         Com_Error(ERR_DROP, "Exceeded MAX_SURFACE_TYPE_SOUND_LISTS (%d)", 16);
-    result = (char **)Hunk_AllocLow(0x7Cu, "BG_RegisterSurfaceTypeSounds", 17);
+    result = (Ptr32<char> *)Hunk_AllocLow(0x7Cu, "BG_RegisterSurfaceTypeSounds", 17); // 31 4-byte slots
     for (i = 0; i < 31; ++i)
     {
         v2 = Com_SurfaceTypeToName(i);

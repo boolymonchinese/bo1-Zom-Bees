@@ -1,6 +1,11 @@
 #pragma once
 
+#ifdef _WIN32
 union _LARGE_INTEGER;
+#else
+#include <windows.h> // the Android compat LARGE_INTEGER is an untagged union, so it cannot be forward declared
+typedef LARGE_INTEGER _LARGE_INTEGER;
+#endif
 
 struct tlFileBuf // sizeof=0xC
 {

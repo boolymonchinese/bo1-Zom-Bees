@@ -35,7 +35,7 @@ enum snd_csv_entry_type : __int32
 struct snd_csv_entry_t // sizeof=0x20
 {                                       // XREF: .rdata:snd_csv_entry_t const * const SND_ALIAS_FIELDS/r
                                         // .rdata:snd_csv_entry_t const * const SND_ALIAS_STRINGS_FIELDS/r ...
-    Ptr32<const char> name;
+    const char *name;
     unsigned int offset;
     bool required;
     // padding byte
@@ -45,7 +45,7 @@ struct snd_csv_entry_t // sizeof=0x20
     float minimum;
     float maximum;
     unsigned int length;
-    Ptr32<Ptr32<const char>> enum_ids;
+    const char **enum_ids;
 };
 
 void __cdecl SND_ParseInit(
