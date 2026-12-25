@@ -222,5 +222,5 @@ struct IXAudio2 : public IUnknown {
     virtual void STDMETHODCALLTYPE SetDebugConfiguration(const XAUDIO2_DEBUG_CONFIGURATION* pDebugConfiguration, void* pReserved = nullptr) = 0;
 };
 
-// Implemented in android/audio (XAudio2Create in the original is an inline wrapper around CoCreateInstance).
+// Not implemented yet (XAudio2Create in the original is an inline wrapper around CoCreateInstance).
 HRESULT XAudio2Create(IXAudio2** ppXAudio2, UINT32 Flags = 0, XAUDIO2_PROCESSOR XAudio2Processor = XAUDIO2_DEFAULT_PROCESSOR);
