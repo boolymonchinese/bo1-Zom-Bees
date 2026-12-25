@@ -68,6 +68,7 @@ add_library(bo1win32 OBJECT
     bo1/win32/net.cpp
     bo1/win32/crt.cpp
     bo1/win32/xinput.cpp
+    bo1/win32/window.cpp
     bo1/win32/audio_unavailable.cpp
     bo1/win32/wrap.cpp)  # active only in a library linked with --wrap=fopen,remove,rename (the engine's)
 target_include_directories(bo1win32 PRIVATE

@@ -43,7 +43,7 @@ typedef GUID *LPGUID;
 typedef SECURITY_ATTRIBUTES *LPSECURITY_ATTRIBUTES;
 
 typedef RECT tagRECT;
-struct tagPOINT { LONG x, y; };
+typedef POINT tagPOINT;
 
 typedef struct _SYSTEMTIME { WORD wYear, wMonth, wDayOfWeek, wDay, wHour, wMinute, wSecond, wMilliseconds; } SYSTEMTIME,
     *LPSYSTEMTIME;
@@ -313,6 +313,19 @@ BOOL VirtualFree(LPVOID address, SIZE_T size, DWORD type);
 void GlobalMemoryStatus(LPMEMORYSTATUS status);
 BOOL GlobalMemoryStatusEx(LPMEMORYSTATUSEX status);
 void GetSystemInfo(LPSYSTEM_INFO info);
+
+// ---- the app surface as the one window (bo1/win32/window.cpp) ----
+void bo1_SetSurfaceSize(int width, int height);
+void bo1_SetForegroundWindow(HWND window);  // null when the activity loses focus
+BOOL GetCursorPos(POINT *point);
+BOOL SetCursorPos(int x, int y);
+int ShowCursor(BOOL show);
+BOOL ClientToScreen(HWND window, POINT *point);
+BOOL ScreenToClient(HWND window, POINT *point);
+BOOL GetWindowRect(HWND window, RECT *rect);
+HWND GetForegroundWindow();
+BOOL PostMessageA(HWND window, UINT message, WPARAM wParam, LPARAM lParam);
+#define PostMessage PostMessageA
 
 // ---- diagnostics, modules ----
 void OutputDebugStringA(LPCSTR text);

@@ -514,6 +514,24 @@ static void test_thread_platform() {
     CHECK(strncmp(name, "bo1-test-name-t", 15) == 0);
 }
 
+static void test_window_and_cursor() {
+    bo1_SetSurfaceSize(1280, 720);
+    CHECK(SetCursorPos(100, 50));
+    POINT p{};
+    CHECK(GetCursorPos(&p) && p.x == 100 && p.y == 50);
+    CHECK(SetCursorPos(5000, -3));
+    CHECK(GetCursorPos(&p) && p.x == 1279 && p.y == 0);
+    const int first = ShowCursor(FALSE);
+    CHECK(ShowCursor(TRUE) == first + 1);
+    RECT r{};
+    CHECK(GetWindowRect(nullptr, &r) && r.right == 1280 && r.bottom == 720);
+    CHECK(GetForegroundWindow() == nullptr);
+    int token = 0;
+    bo1_SetForegroundWindow(reinterpret_cast<HWND>(&token));
+    CHECK(GetForegroundWindow() == reinterpret_cast<HWND>(&token));
+    bo1_SetForegroundWindow(nullptr);
+}
+
 int main() {
     char pattern[] = "/tmp/bo1win32XXXXXX";
     const char* dir = mkdtemp(pattern);
@@ -528,6 +546,7 @@ int main() {
     RUN(test_threads_handshake);
     RUN(test_create_suspended);
     RUN(test_thread_platform);
+    RUN(test_window_and_cursor);
     RUN(test_locks);
     RUN(test_interlocked);
     RUN(test_time);
