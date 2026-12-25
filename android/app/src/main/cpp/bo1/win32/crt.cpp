@@ -10,6 +10,7 @@
 #include <map>
 #include <mutex>
 #include <string>
+#include <wchar.h>
 
 #include "internal.h"
 #include "paths.h"
@@ -232,6 +233,41 @@ char* _ctime64(const __time64_t* when) {
     static thread_local char text[32];  // ctime_r needs 26
     const time_t t = static_cast<time_t>(*when);
     return ctime_r(&t, text);
+}
+
+int _vsnwprintf_s(wchar_t* buffer, size_t size, size_t count, const wchar_t* format, va_list args) {
+    if (!buffer || !size || !format)
+        return -1;
+    // MSVC: %s takes a wide string and %S a narrow one in wide formats; POSIX: %ls and %s.
+    std::wstring posix;
+    for (const wchar_t* p = format; *p;) {
+        if (*p != L'%') {
+            posix += *p++;
+            continue;
+        }
+        posix += *p++;
+        while (*p && wcschr(L"-+ #0123456789.*", *p))
+            posix += *p++;
+        if (*p == L's')
+            posix += L"ls", ++p;
+        else if (*p == L'S')
+            posix += L"s", ++p;
+        else if (*p)
+            posix += *p++;
+    }
+    const size_t limit = count == _TRUNCATE || count >= size ? size : count + 1;
+    const int n = vswprintf(buffer, limit, posix.c_str(), args);
+    if (n < 0)
+        buffer[limit - 1] = 0;  // truncated
+    return n < 0 ? -1 : n;
+}
+
+int _snwprintf_s(wchar_t* buffer, size_t size, size_t count, const wchar_t* format, ...) {
+    va_list args;
+    va_start(args, format);
+    const int n = _vsnwprintf_s(buffer, size, count, format, args);
+    va_end(args);
+    return n;
 }
 
 FILE* bo1_fopen(const char* path, const char* mode) {

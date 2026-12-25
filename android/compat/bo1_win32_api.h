@@ -328,6 +328,14 @@ BOOL PostMessageA(HWND window, UINT message, WPARAM wParam, LPARAM lParam);
 #define PostMessage PostMessageA
 
 // ---- diagnostics, modules ----
+int MessageBoxW(HWND owner, const wchar_t *text, const wchar_t *caption, UINT type);  // logged, like MessageBoxA
+// There is no desktop cursor image to choose.
+typedef HICON__ *HCURSOR;
+#define IDC_ARROW ((LPCSTR)32512)
+#define IDC_WAIT ((LPCSTR)32514)
+inline HCURSOR LoadCursorA(HINSTANCE, LPCSTR) { return nullptr; }
+inline HCURSOR SetCursor(HCURSOR) { return nullptr; }
+#define LoadCursor LoadCursorA
 void OutputDebugStringA(LPCSTR text);
 int MessageBoxA(HWND owner, LPCSTR text, LPCSTR caption, UINT type);  // logged; answers the cancel/no button
 // There are no Windows DLLs: these always fail (ERROR_MOD_NOT_FOUND / ERROR_PROC_NOT_FOUND), which the engine's

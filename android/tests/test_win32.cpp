@@ -1,5 +1,6 @@
 // Host tests for the Win32 / MSVC CRT layer (android/compat + bo1/win32). Each test states a behaviour of the
 // Windows function that the engine depends on.
+#include <wchar.h>
 #include <fcntl.h>
 #include <windows.h>
 #include <bo1_crt.h>
@@ -532,6 +533,16 @@ static void test_window_and_cursor() {
     bo1_SetForegroundWindow(nullptr);
 }
 
+static void test_wide_printf() {
+    wchar_t out[64];
+    CHECK(_snwprintf_s(out, 64, 64, L"%s=%d %S %5.1f", L"face", 3, "ok", 2.25) > 0);
+    CHECK(wcscmp(out, L"face=3 ok   2.2") == 0);
+    wchar_t small[5];
+    CHECK(_snwprintf_s(small, 5, _TRUNCATE, L"%s", L"abcdefgh") == -1);
+    CHECK(small[4] == 0);
+    CHECK(MessageBoxW(nullptr, L"wide", L"title", MB_YESNO) == IDNO);
+}
+
 int main() {
     char pattern[] = "/tmp/bo1win32XXXXXX";
     const char* dir = mkdtemp(pattern);
@@ -547,6 +558,7 @@ int main() {
     RUN(test_create_suspended);
     RUN(test_thread_platform);
     RUN(test_window_and_cursor);
+    RUN(test_wide_printf);
     RUN(test_locks);
     RUN(test_interlocked);
     RUN(test_time);

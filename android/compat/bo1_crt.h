@@ -25,6 +25,9 @@ int sprintf_s(char* buffer, size_t size, const char* format, ...);
 int vsprintf_s(char* buffer, size_t size, const char* format, va_list args);
 int _snprintf_s(char* buffer, size_t size, size_t count, const char* format, ...);
 int _vsnprintf_s(char* buffer, size_t size, size_t count, const char* format, va_list args);
+// Wide versions, with MSVC's meaning of %s (a wide string) and %S (a narrow one). wchar_t is 4 bytes here.
+int _vsnwprintf_s(wchar_t* buffer, size_t size, size_t count, const wchar_t* format, va_list args);
+int _snwprintf_s(wchar_t* buffer, size_t size, size_t count, const wchar_t* format, ...);
 
 int _stricmp(const char* a, const char* b);
 int _strnicmp(const char* a, const char* b, size_t n);

@@ -1,6 +1,7 @@
 // Time, memory, diagnostics and module queries.
 #include "internal.h"
 
+#include <string>
 #include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -242,6 +243,15 @@ int MessageBoxA(HWND, LPCSTR text, LPCSTR caption, UINT type) {
         case MB_YESNO: return IDNO;
         default: return IDCANCEL;
     }
+}
+
+int MessageBoxW(HWND owner, const wchar_t* text, const wchar_t* caption, UINT type) {
+    auto narrow = [](const wchar_t* w) {  // for the log only: non-ASCII becomes '?'
+        std::string out;
+        for (; w && *w; ++w) out += *w < 0x80 ? static_cast<char>(*w) : '?';
+        return out;
+    };
+    return MessageBoxA(owner, narrow(text).c_str(), narrow(caption).c_str(), type);
 }
 
 HMODULE LoadLibraryA(LPCSTR) {
