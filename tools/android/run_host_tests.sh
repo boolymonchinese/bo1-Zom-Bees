@@ -22,6 +22,23 @@ $CXX $FLAGS -I$APP -Isrc/universal android/tests/test_platform.cpp \
     src/universal/ptr32_arena.cpp -lpthread -o "$OUT/platform"
 "$OUT/platform"
 
+echo "== x86 vector operations"
+# On ARM these go through sse2neon: BO1_SSE2NEON_DIR=<checkout of DLTcollab/sse2neon>. Fetched if unset.
+SIMD_INC=()
+case "$(uname -m)" in
+    aarch64|arm64)
+        NEON="${BO1_SSE2NEON_DIR:-}"
+        if [ -z "$NEON" ]; then
+            NEON="$OUT/sse2neon"
+            git init -q "$NEON"
+            git -C "$NEON" fetch -q --depth 1 https://github.com/DLTcollab/sse2neon 2272251cc3ad9cba8b8c47c4065811cfb396b802
+            git -C "$NEON" checkout -q FETCH_HEAD
+        fi
+        SIMD_INC=(-Iandroid/compat -I"$NEON") ;;
+esac
+$CXX $FLAGS "${SIMD_INC[@]}" android/tests/test_simd.cpp -o "$OUT/simd"
+"$OUT/simd"
+
 echo "== Win32 / MSVC CRT layer"
 # Needs DXVK-native's Windows headers: BO1_DXVK_DIR=<checkout of doitsujin/dxvk>. Fetched (headers only) if unset.
 DXVK_COMMIT="104cf5c72298db77b12e86bb5159b1b6c077c1dc"

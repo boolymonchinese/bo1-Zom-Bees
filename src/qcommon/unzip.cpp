@@ -70,7 +70,7 @@
 
 typedef unsigned char  Byte;  /* 8 bits */
 typedef unsigned int   uInt;  /* 16 bits or more */
-typedef bo1_ulong  uLong; /* 32 bits or more */
+/* uLong comes from zlib.h (native long, for the zlib ABI); this file's own fields are 32-bit bo1_ulong. */
 //typedef Byte    *voidp;
 
 #ifndef SEEK_SET
@@ -265,7 +265,7 @@ const char * gzerror OF((gzFile file, int *errnum));
 /* ===========================================================================
    Reads a long in LSB order from the given gz_stream. Sets 
 */
-static int unzlocal_getShort (ZIP_FILE* fin, uLong *pX)
+static int unzlocal_getShort (ZIP_FILE* fin, bo1_ulong *pX)
 {
 	short	v;
 
@@ -275,7 +275,7 @@ static int unzlocal_getShort (ZIP_FILE* fin, uLong *pX)
 	return UNZ_OK;
 }
 
-static int unzlocal_getLong (ZIP_FILE *fin, uLong *pX)
+static int unzlocal_getLong (ZIP_FILE *fin, bo1_ulong *pX)
 {
 	int		v;
 
@@ -345,13 +345,13 @@ static int unzlocal_getLong (ZIP_FILE *fin, uLong *pX)
   Locate the Central directory of a zipfile (at the end, just before
     the global comment)
 */
-static uLong unzlocal_SearchCentralDir(ZIP_FILE *fin)
+static bo1_ulong unzlocal_SearchCentralDir(ZIP_FILE *fin)
 {
 	unsigned char* buf;
-	uLong uSizeFile;
-	uLong uBackRead;
-	uLong uMaxBack=0xffff; /* maximum size of global comment */
-	uLong uPosFound=0;
+	bo1_ulong uSizeFile;
+	bo1_ulong uBackRead;
+	bo1_ulong uMaxBack=0xffff; /* maximum size of global comment */
+	bo1_ulong uPosFound=0;
 	
 	//if (ZIP_fseek(fin,0,SEEK_END) != 0)
 	//	return 0;
@@ -366,7 +366,7 @@ static uLong unzlocal_SearchCentralDir(ZIP_FILE *fin)
 	uBackRead = 4;
 	while (uBackRead<uMaxBack)
 	{
-		uLong uReadSize,uReadPos ;
+		bo1_ulong uReadSize,uReadPos ;
 		int i;
 		if (uBackRead+BUFREADCOMMENT>uMaxBack) 
 			uBackRead = uMaxBack;
@@ -428,14 +428,14 @@ extern unzFile unzOpen (const char* path)
 {
 	unz_s us;
 	unz_s *s;
-	uLong central_pos,uL;
+	bo1_ulong central_pos,uL;
 	ZIP_FILE * fin ;
 
-	uLong number_disk;          /* number of the current dist, used for 
+	bo1_ulong number_disk;          /* number of the current dist, used for 
 								   spaning ZIP, unsupported, always 0*/
-	uLong number_disk_with_CD;  /* number the the disk with central dir, used
+	bo1_ulong number_disk_with_CD;  /* number the the disk with central dir, used
 								   for spaning ZIP, unsupported, always 0*/
-	uLong number_entry_CD;      /* total number of entries in
+	bo1_ulong number_entry_CD;      /* total number of entries in
 	                               the central dir 
 	                               (same than number_entry on nospan) */
 
@@ -551,10 +551,10 @@ extern int unzGetGlobalInfo (unzFile file,unz_global_info *pglobal_info)
 /*
    Translate date/time from Dos format to tm_unz (readable more easilty)
 */
-static void unzlocal_DosDateToTmuDate (uLong ulDosDate, tm_unz* ptm)
+static void unzlocal_DosDateToTmuDate (bo1_ulong ulDosDate, tm_unz* ptm)
 {
-    uLong uDate;
-    uDate = (uLong)(ulDosDate>>16);
+    bo1_ulong uDate;
+    uDate = (bo1_ulong)(ulDosDate>>16);
     ptm->tm_mday = (uInt)(uDate&0x1f) ;
     ptm->tm_mon =  (uInt)((((uDate)&0x1E0)/0x20)-1) ;
     ptm->tm_year = (uInt)(((uDate&0x0FE00)/0x0200)+1980) ;
@@ -572,17 +572,17 @@ static int unzlocal_GetCurrentFileInfoInternal (unzFile file,
                                                   unz_file_info_internal 
                                                   *pfile_info_internal,
                                                   char *szFileName,
-												  uLong fileNameBufferSize,
+												  bo1_ulong fileNameBufferSize,
                                                   void *extraField,
-												  uLong extraFieldBufferSize,
+												  bo1_ulong extraFieldBufferSize,
                                                   char *szComment,
-												  uLong commentBufferSize)
+												  bo1_ulong commentBufferSize)
 {
 	unz_s* s;
 	unz_file_info file_info;
 	unz_file_info_internal file_info_internal;
 	int err=UNZ_OK;
-	uLong uMagic;
+	bo1_ulong uMagic;
 	bo1_long lSeek=0;
 
 	if (file==NULL)
@@ -649,7 +649,7 @@ static int unzlocal_GetCurrentFileInfoInternal (unzFile file,
 	lSeek+=file_info.size_filename;
 	if ((err==UNZ_OK) && (szFileName!=NULL))
 	{
-		uLong uSizeRead ;
+		bo1_ulong uSizeRead ;
 		if (file_info.size_filename<fileNameBufferSize)
 		{
 			*(szFileName+file_info.size_filename)='\0';
@@ -667,7 +667,7 @@ static int unzlocal_GetCurrentFileInfoInternal (unzFile file,
 	
 	if ((err==UNZ_OK) && (extraField!=NULL))
 	{
-		uLong uSizeRead ;
+		bo1_ulong uSizeRead ;
 		if (file_info.size_file_extra<extraFieldBufferSize)
 			uSizeRead = file_info.size_file_extra;
 		else
@@ -691,7 +691,7 @@ static int unzlocal_GetCurrentFileInfoInternal (unzFile file,
 	
 	if ((err==UNZ_OK) && (szComment!=NULL))
 	{
-		uLong uSizeRead ;
+		bo1_ulong uSizeRead ;
 		if (file_info.size_file_comment<commentBufferSize)
 		{
 			*(szComment+file_info.size_file_comment)='\0';
@@ -732,9 +732,9 @@ static int unzlocal_GetCurrentFileInfoInternal (unzFile file,
   return UNZ_OK if there is no problem.
 */
 extern int unzGetCurrentFileInfo (	unzFile file, unz_file_info *pfile_info,
-									char *szFileName, uLong fileNameBufferSize,
-									void *extraField, uLong extraFieldBufferSize,
-									char *szComment, uLong commentBufferSize)
+									char *szFileName, bo1_ulong fileNameBufferSize,
+									void *extraField, bo1_ulong extraFieldBufferSize,
+									char *szComment, bo1_ulong commentBufferSize)
 {
 	return unzlocal_GetCurrentFileInfoInternal(file,pfile_info,NULL,
 												szFileName,fileNameBufferSize,
@@ -842,8 +842,8 @@ extern int unzSetCurrentFileInfoPosition (unzFile file, bo1_ulong pos )
 //	int err;
 //
 //	
-//	uLong num_fileSaved;
-//	uLong pos_in_central_dirSaved;
+//	bo1_ulong num_fileSaved;
+//	bo1_ulong pos_in_central_dirSaved;
 //
 //
 //	if (file==NULL)
@@ -887,12 +887,12 @@ extern int unzSetCurrentFileInfoPosition (unzFile file, bo1_ulong pos )
         (filename and size of extra field data)
 */
 static int unzlocal_CheckCurrentFileCoherencyHeader (unz_s* s, uInt* piSizeVar,
-													uLong *poffset_local_extrafield,
+													bo1_ulong *poffset_local_extrafield,
 													uInt *psize_local_extrafield)
 {
-	uLong uMagic,uData,uFlags;
-	uLong size_filename;
-	uLong size_extra_field;
+	bo1_ulong uMagic,uData,uFlags;
+	bo1_ulong size_filename;
+	bo1_ulong size_extra_field;
 	int err=UNZ_OK;
 
 	*piSizeVar = 0;
@@ -979,7 +979,7 @@ extern int unzOpenCurrentFile (unzFile file)
 	uInt iSizeVar;
 	unz_s* s;
 	file_in_zip_read_info_s* pfile_in_zip_read_info;
-	uLong offset_local_extrafield;  /* offset of the static extra field */
+	bo1_ulong offset_local_extrafield;  /* offset of the static extra field */
 	uInt  size_local_extrafield;    /* size of the static extra field */
 
 	iassert(file);
@@ -1147,8 +1147,8 @@ extern int unzReadCurrentFile  (unzFile file, void *buf, unsigned len)
 		}
 		else
 		{
-			uLong uTotalOutBefore,uTotalOutAfter;
-			uLong uOutThis;
+			bo1_ulong uTotalOutBefore,uTotalOutAfter;
+			bo1_ulong uOutThis;
 
 			uTotalOutBefore = pfile_in_zip_read_info->stream.total_out;
 
@@ -1232,7 +1232,7 @@ extern bo1_long unztell (unzFile file)
 //	unz_s* s;
 //	file_in_zip_read_info_s* pfile_in_zip_read_info;
 //	uInt read_now;
-//	uLong size_to_read;
+//	bo1_ulong size_to_read;
 //
 //	if (file==NULL)
 //		return UNZ_PARAMERROR;
@@ -1312,10 +1312,10 @@ extern int unzCloseCurrentFile (unzFile file)
   uSizeBuf is the size of the szComment buffer.
   return the number of byte copied or an error code <0
 */
-//extern int unzGetGlobalComment (unzFile file, char *szComment, uLong uSizeBuf)
+//extern int unzGetGlobalComment (unzFile file, char *szComment, bo1_ulong uSizeBuf)
 //{
 //	unz_s* s;
-//	uLong uReadThis ;
+//	bo1_ulong uReadThis ;
 //	if (file==NULL)
 //		return UNZ_PARAMERROR;
 //	s=(unz_s*)file;
