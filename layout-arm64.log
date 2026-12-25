@@ -1,0 +1,5 @@
+fastfile-reachable structs: 288
+  size matches 32-bit annotation : 288
+  size MISMATCH                  : 0
+  no sizeof annotation in header : 0
+  not found in this TU           : 0

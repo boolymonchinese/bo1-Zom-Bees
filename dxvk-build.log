@@ -1,0 +1,586 @@
+ninja: Entering directory `build-dxvk'
+[1/241] Generating 'src/dxvk/libdxvk.a.p/dxvk_dummy_frag.h'
+[2/241] Generating 'src/dxvk/libdxvk.a.p/dxvk_cursor_vert.h'
+[3/241] Generating version.h with a custom command
+fatal: No names found, cannot describe anything.
+[4/241] Generating subprojects/libdisplay-info/pnp-id-table.c with a custom command
+[5/241] Generating 'src/dxvk/libdxvk.a.p/dxvk_cursor_frag.h'
+[6/241] Generating 'src/dxvk/libdxvk.a.p/dxvk_mipgen.h'
+[7/241] Generating 'src/dxvk/libdxvk.a.p/dxvk_present_frag.h'
+[8/241] Generating 'src/dxvk/libdxvk.a.p/hud_chunk_frag_background.h'
+[9/241] Generating 'src/dxvk/libdxvk.a.p/hud_chunk_frag_visualize.h'
+[10/241] Generating 'src/dxvk/libdxvk.a.p/dxvk_present_frag_blit.h'
+[11/241] Generating 'src/dxvk/libdxvk.a.p/dxvk_present_frag_ms.h'
+[12/241] Generating 'src/dxvk/libdxvk.a.p/dxvk_present_vert.h'
+[13/241] Generating 'src/dxvk/libdxvk.a.p/dxvk_present_frag_ms_blit.h'
+[14/241] Generating 'src/dxvk/libdxvk.a.p/hud_chunk_vert_background.h'
+[15/241] Generating 'src/dxvk/libdxvk.a.p/hud_text_frag.h'
+[16/241] Generating 'src/dxvk/libdxvk.a.p/hud_graph_vert.h'
+[17/241] Generating 'src/dxvk/libdxvk.a.p/hud_chunk_vert_visualize.h'
+[18/241] Generating 'src/dxvk/libdxvk.a.p/hud_frame_time_eval.h'
+[19/241] Generating 'src/dxvk/libdxvk.a.p/hud_graph_frag.h'
+[20/241] Compiling C object subprojects/libdisplay-info/libdisplay-info.a.p/cvt.c.o
+[21/241] Generating 'src/dxvk/libdxvk.a.p/hud_text_vert.h'
+[22/241] Compiling C object subprojects/libdisplay-info/libdisplay-info.a.p/dmt.c.o
+[23/241] Compiling C object subprojects/libdisplay-info/libdisplay-info.a.p/dmt-table.c.o
+[24/241] Compiling C object subprojects/libdisplay-info/libdisplay-info.a.p/displayid2.c.o
+[25/241] Compiling C object subprojects/libdisplay-info/libdisplay-info.a.p/gtf.c.o
+[26/241] Compiling C object subprojects/libdisplay-info/libdisplay-info.a.p/log.c.o
+[27/241] Compiling C object subprojects/libdisplay-info/libdisplay-info.a.p/displayid.c.o
+[28/241] Compiling C object subprojects/libdisplay-info/libdisplay-info.a.p/memory-stream.c.o
+[29/241] Compiling C object subprojects/libdisplay-info/libdisplay-info.a.p/cta.c.o
+[30/241] Compiling C object subprojects/libdisplay-info/libdisplay-info.a.p/cta-vic-table.c.o
+[31/241] Compiling C object subprojects/libdisplay-info/libdisplay-info.a.p/cta-vic.c.o
+[32/241] Compiling C object subprojects/libdisplay-info/libdisplay-info.a.p/info.c.o
+[33/241] Compiling C object subprojects/libdisplay-info/libdisplay-info.a.p/hdmi-vic.c.o
+[34/241] Compiling C object subprojects/libdisplay-info/libdisplay-info.a.p/edid.c.o
+[35/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_ir.cpp.o
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/ir.cpp:1:
+../dxvk/subprojects/dxbc-spirv/ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[36/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_ir_disasm.cpp.o
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/ir_disasm.cpp:3:
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/ir_disasm.h:8:
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/ir_builder.h:11:
+../dxvk/subprojects/dxbc-spirv/ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[37/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_ir_divergence.cpp.o
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/ir_divergence.cpp:1:
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/ir_divergence.h:3:
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/ir_builder.h:11:
+../dxvk/subprojects/dxbc-spirv/ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[38/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_ir_builder.cpp.o
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/ir_builder.cpp:1:
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/ir_builder.h:11:
+../dxvk/subprojects/dxbc-spirv/ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[39/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_ir_legalize.cpp.o
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/ir_legalize.cpp:1:
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/ir_legalize.h:3:
+../dxvk/subprojects/dxbc-spirv/ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[40/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_ir_dominance.cpp.o
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/ir_dominance.cpp:1:
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/ir_dominance.h:3:
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/ir_builder.h:11:
+../dxvk/subprojects/dxbc-spirv/ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[41/241] Compiling C object subprojects/libdisplay-info/libdisplay-info.a.p/meson-generated_.._pnp-id-table.c.o
+[42/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_ir_utils.cpp.o
+../dxvk/subprojects/dxbc-spirv/ir/ir_utils.cpp:168:30: warning: captured structured bindings are a C++20 extension [-Wc++20-extensions]
+  168 |     auto operand = [dstType, normalizedInt, normalizedFloat] {
+      |                              ^
+../dxvk/subprojects/dxbc-spirv/ir/ir_utils.cpp:130:11: note: 'normalizedInt' declared here
+  130 |     auto [normalizedInt, normalizedFloat] = [src, srcType] {
+      |           ^
+../dxvk/subprojects/dxbc-spirv/ir/ir_utils.cpp:168:45: warning: captured structured bindings are a C++20 extension [-Wc++20-extensions]
+  168 |     auto operand = [dstType, normalizedInt, normalizedFloat] {
+      |                                             ^
+../dxvk/subprojects/dxbc-spirv/ir/ir_utils.cpp:130:26: note: 'normalizedFloat' declared here
+  130 |     auto [normalizedInt, normalizedFloat] = [src, srcType] {
+      |                          ^
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/ir_utils.cpp:3:
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/ir_utils.h:5:
+../dxvk/subprojects/dxbc-spirv/ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+3 warnings generated.
+[43/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_ir_serialize.cpp.o
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/ir_serialize.cpp:1:
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/ir_serialize.h:5:
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/ir_builder.h:11:
+../dxvk/subprojects/dxbc-spirv/ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[44/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_passes_ir_pass_buffer_kind.cpp.o
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/passes/ir_pass_buffer_kind.cpp:1:
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/passes/ir_pass_buffer_kind.h:3:
+../dxvk/subprojects/dxbc-spirv/ir/passes/../ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[45/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_passes_ir_pass_buffer_indexing.cpp.o
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/passes/ir_pass_buffer_indexing.cpp:3:
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/passes/ir_pass_buffer_indexing.h:5:
+../dxvk/subprojects/dxbc-spirv/ir/passes/../ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[46/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_passes_ir_pass_conditions.cpp.o
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/passes/ir_pass_conditions.cpp:1:
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/passes/ir_pass_conditions.h:6:
+../dxvk/subprojects/dxbc-spirv/ir/passes/../ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[47/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_passes_ir_pass_cfg_convert.cpp.o
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/passes/ir_pass_cfg_convert.cpp:1:
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/passes/ir_pass_cfg_convert.h:5:
+../dxvk/subprojects/dxbc-spirv/ir/passes/../ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[48/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_passes_ir_pass_cfg_cleanup.cpp.o
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/passes/ir_pass_cfg_cleanup.cpp:1:
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/passes/ir_pass_cfg_cleanup.h:5:
+../dxvk/subprojects/dxbc-spirv/ir/passes/../ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[49/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_passes_ir_pass_derivative.cpp.o
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/passes/ir_pass_derivative.cpp:1:
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/passes/ir_pass_derivative.h:7:
+../dxvk/subprojects/dxbc-spirv/ir/passes/../ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[50/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_passes_ir_pass_eval.cpp.o
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/passes/ir_pass_eval.cpp:3:
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/passes/ir_pass_eval.h:5:
+../dxvk/subprojects/dxbc-spirv/ir/passes/../ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[51/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_passes_ir_pass_cse.cpp.o
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/passes/ir_pass_cse.cpp:1:
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/passes/ir_pass_cse.h:5:
+../dxvk/subprojects/dxbc-spirv/ir/passes/../ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[52/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_passes_ir_pass_descriptor_indexing.cpp.o
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/passes/ir_pass_descriptor_indexing.cpp:1:
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/passes/ir_pass_descriptor_indexing.h:5:
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/passes/../ir_builder.h:11:
+../dxvk/subprojects/dxbc-spirv/ir/passes/../ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[53/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_passes_ir_pass_function.cpp.o
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/passes/ir_pass_function.cpp:3:
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/passes/ir_pass_function.h:8:
+../dxvk/subprojects/dxbc-spirv/ir/passes/../ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[54/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_passes_ir_pass_lower_consume.cpp.o
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/passes/ir_pass_lower_consume.cpp:1:
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/passes/ir_pass_lower_consume.h:5:
+../dxvk/subprojects/dxbc-spirv/ir/passes/../ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[55/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_passes_ir_pass_remove_unused.cpp.o
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/passes/ir_pass_remove_unused.cpp:1:
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/passes/ir_pass_remove_unused.h:5:
+../dxvk/subprojects/dxbc-spirv/ir/passes/../ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[56/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_passes_ir_pass_lower_min16.cpp.o
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/passes/ir_pass_lower_min16.cpp:4:
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/passes/ir_pass_lower_min16.h:3:
+../dxvk/subprojects/dxbc-spirv/ir/passes/../ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[57/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_passes_ir_pass_propagate_types.cpp.o
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/passes/ir_pass_propagate_types.cpp:1:
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/passes/ir_pass_propagate_types.h:5:
+../dxvk/subprojects/dxbc-spirv/ir/passes/../ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[58/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_passes_ir_pass_propagate_resource_types.cpp.o
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/passes/ir_pass_propagate_resource_types.cpp:4:
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/passes/ir_pass_propagate_resource_types.h:6:
+../dxvk/subprojects/dxbc-spirv/ir/passes/../ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[59/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_passes_ir_pass_ssa.cpp.o
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/passes/ir_pass_ssa.cpp:1:
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/passes/ir_pass_ssa.h:7:
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/passes/ir_pass_ssa_utils.h:3:
+../dxvk/subprojects/dxbc-spirv/ir/passes/../ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[60/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/util_util_float16.cpp.o
+[61/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_passes_ir_pass_scalarize.cpp.o
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/passes/ir_pass_scalarize.cpp:1:
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/passes/ir_pass_scalarize.h:5:
+../dxvk/subprojects/dxbc-spirv/ir/passes/../ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[62/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_passes_ir_pass_sync.cpp.o
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/passes/ir_pass_sync.cpp:1:
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/passes/ir_pass_sync.h:6:
+../dxvk/subprojects/dxbc-spirv/ir/passes/../ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[63/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/util_util_log.cpp.o
+[64/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_passes_ir_pass_lower_io.cpp.o
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/passes/ir_pass_lower_io.cpp:1:
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/passes/ir_pass_lower_io.h:6:
+../dxvk/subprojects/dxbc-spirv/ir/passes/../ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[65/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/util_util_swizzle.cpp.o
+[66/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/util_util_md5.cpp.o
+[67/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/sm3_sm3_types.cpp.o
+[68/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_passes_ir_pass_arithmetic.cpp.o
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/passes/ir_pass_arithmetic.cpp:5:
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/passes/ir_pass_arithmetic.h:6:
+../dxvk/subprojects/dxbc-spirv/ir/passes/../ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[69/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_passes_ir_pass_scratch.cpp.o
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/passes/ir_pass_scratch.cpp:3:
+In file included from ../dxvk/subprojects/dxbc-spirv/ir/passes/ir_pass_function.h:8:
+../dxvk/subprojects/dxbc-spirv/ir/passes/../ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[70/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/sm3_sm3_disasm.cpp.o
+In file included from ../dxvk/subprojects/dxbc-spirv/sm3/sm3_disasm.cpp:1:
+In file included from ../dxvk/subprojects/dxbc-spirv/sm3/sm3_disasm.h:3:
+In file included from ../dxvk/subprojects/dxbc-spirv/sm3/sm3_parser.h:8:
+../dxvk/subprojects/dxbc-spirv/sm3/../ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[71/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/sm3_sm3_parser.cpp.o
+In file included from ../dxvk/subprojects/dxbc-spirv/sm3/sm3_parser.cpp:1:
+In file included from ../dxvk/subprojects/dxbc-spirv/sm3/sm3_parser.h:8:
+../dxvk/subprojects/dxbc-spirv/sm3/../ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[72/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/sm3_sm3_registers.cpp.o
+In file included from ../dxvk/subprojects/dxbc-spirv/sm3/sm3_registers.cpp:1:
+In file included from ../dxvk/subprojects/dxbc-spirv/sm3/sm3_registers.h:3:
+In file included from ../dxvk/subprojects/dxbc-spirv/sm3/sm3_parser.h:8:
+../dxvk/subprojects/dxbc-spirv/sm3/../ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[73/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/dxbc_dxbc_container.cpp.o
+In file included from ../dxvk/subprojects/dxbc-spirv/dxbc/dxbc_container.cpp:2:
+In file included from ../dxvk/subprojects/dxbc-spirv/dxbc/dxbc_parser.h:7:
+In file included from ../dxvk/subprojects/dxbc-spirv/dxbc/dxbc_types.h:9:
+../dxvk/subprojects/dxbc-spirv/dxbc/../ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[74/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/dxbc_dxbc_api.cpp.o
+In file included from ../dxvk/subprojects/dxbc-spirv/dxbc/dxbc_api.cpp:1:
+In file included from ../dxvk/subprojects/dxbc-spirv/dxbc/dxbc_api.h:5:
+In file included from ../dxvk/subprojects/dxbc-spirv/dxbc/dxbc_converter.h:4:
+In file included from ../dxvk/subprojects/dxbc-spirv/dxbc/dxbc_control_flow.h:3:
+../dxvk/subprojects/dxbc-spirv/dxbc/../ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[75/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/sm3_sm3_io_map.cpp.o
+In file included from ../dxvk/subprojects/dxbc-spirv/sm3/sm3_io_map.cpp:3:
+In file included from ../dxvk/subprojects/dxbc-spirv/sm3/sm3_converter.h:3:
+In file included from ../dxvk/subprojects/dxbc-spirv/sm3/sm3_parser.h:8:
+../dxvk/subprojects/dxbc-spirv/sm3/../ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[76/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/sm3_sm3_resources.cpp.o
+In file included from ../dxvk/subprojects/dxbc-spirv/sm3/sm3_resources.cpp:1:
+In file included from ../dxvk/subprojects/dxbc-spirv/sm3/sm3_resources.h:5:
+In file included from ../dxvk/subprojects/dxbc-spirv/sm3/sm3_parser.h:8:
+../dxvk/subprojects/dxbc-spirv/sm3/../ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[77/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/dxbc_dxbc_disasm.cpp.o
+In file included from ../dxvk/subprojects/dxbc-spirv/dxbc/dxbc_disasm.cpp:5:
+In file included from ../dxvk/subprojects/dxbc-spirv/dxbc/dxbc_disasm.h:5:
+In file included from ../dxvk/subprojects/dxbc-spirv/dxbc/dxbc_parser.h:7:
+In file included from ../dxvk/subprojects/dxbc-spirv/dxbc/dxbc_types.h:9:
+../dxvk/subprojects/dxbc-spirv/dxbc/../ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[78/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/dxbc_dxbc_interface.cpp.o
+[79/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/sm3_sm3_converter.cpp.o
+../dxvk/subprojects/dxbc-spirv/sm3/sm3_converter.cpp:9:20: warning: unused variable 'TextureStageCount' [-Wunused-const-variable]
+    9 | constexpr uint32_t TextureStageCount = 8u;
+      |                    ^~~~~~~~~~~~~~~~~
+In file included from ../dxvk/subprojects/dxbc-spirv/sm3/sm3_converter.cpp:1:
+In file included from ../dxvk/subprojects/dxbc-spirv/sm3/sm3_converter.h:3:
+In file included from ../dxvk/subprojects/dxbc-spirv/sm3/sm3_parser.h:8:
+../dxvk/subprojects/dxbc-spirv/sm3/../ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+2 warnings generated.
+[80/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/dxbc_dxbc_resources.cpp.o
+In file included from ../dxvk/subprojects/dxbc-spirv/dxbc/dxbc_resources.cpp:1:
+In file included from ../dxvk/subprojects/dxbc-spirv/dxbc/dxbc_converter.h:4:
+In file included from ../dxvk/subprojects/dxbc-spirv/dxbc/dxbc_control_flow.h:3:
+../dxvk/subprojects/dxbc-spirv/dxbc/../ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[81/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/dxbc_dxbc_signature.cpp.o
+In file included from ../dxvk/subprojects/dxbc-spirv/dxbc/dxbc_signature.cpp:4:
+In file included from ../dxvk/subprojects/dxbc-spirv/dxbc/dxbc_signature.h:8:
+../dxvk/subprojects/dxbc-spirv/dxbc/../ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[82/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/dxbc_dxbc_io_map.cpp.o
+In file included from ../dxvk/subprojects/dxbc-spirv/dxbc/dxbc_io_map.cpp:3:
+In file included from ../dxvk/subprojects/dxbc-spirv/dxbc/dxbc_converter.h:4:
+In file included from ../dxvk/subprojects/dxbc-spirv/dxbc/dxbc_control_flow.h:3:
+../dxvk/subprojects/dxbc-spirv/dxbc/../ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[83/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/dxbc_dxbc_registers.cpp.o
+In file included from ../dxvk/subprojects/dxbc-spirv/dxbc/dxbc_registers.cpp:1:
+In file included from ../dxvk/subprojects/dxbc-spirv/dxbc/dxbc_registers.h:3:
+In file included from ../dxvk/subprojects/dxbc-spirv/dxbc/dxbc_parser.h:7:
+In file included from ../dxvk/subprojects/dxbc-spirv/dxbc/dxbc_types.h:9:
+../dxvk/subprojects/dxbc-spirv/dxbc/../ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[84/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/dxbc_dxbc_parser.cpp.o
+In file included from ../dxvk/subprojects/dxbc-spirv/dxbc/dxbc_parser.cpp:1:
+In file included from ../dxvk/subprojects/dxbc-spirv/dxbc/dxbc_parser.h:7:
+In file included from ../dxvk/subprojects/dxbc-spirv/dxbc/dxbc_types.h:9:
+../dxvk/subprojects/dxbc-spirv/dxbc/../ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[85/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/spirv_spirv_mapping.cpp.o
+In file included from ../dxvk/subprojects/dxbc-spirv/spirv/spirv_mapping.cpp:1:
+In file included from ../dxvk/subprojects/dxbc-spirv/spirv/spirv_mapping.h:3:
+../dxvk/subprojects/dxbc-spirv/spirv/../ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[86/241] Compiling C++ object src/wsi/libwsi.a.p/win32_wsi_monitor_win32.cpp.o
+[87/241] Compiling C++ object src/wsi/libwsi.a.p/win32_wsi_platform_win32.cpp.o
+[88/241] Compiling C++ object src/wsi/libwsi.a.p/win32_wsi_window_win32.cpp.o
+[89/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/dxbc_dxbc_types.cpp.o
+In file included from ../dxvk/subprojects/dxbc-spirv/dxbc/dxbc_types.cpp:1:
+In file included from ../dxvk/subprojects/dxbc-spirv/dxbc/dxbc_types.h:9:
+../dxvk/subprojects/dxbc-spirv/dxbc/../ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[90/241] Compiling C++ object src/wsi/libwsi.a.p/sdl3_wsi_monitor_sdl3.cpp.o
+[91/241] Compiling C++ object src/wsi/libwsi.a.p/sdl3_wsi_platform_sdl3.cpp.o
+[92/241] Compiling C++ object src/wsi/libwsi.a.p/sdl3_wsi_window_sdl3.cpp.o
+[93/241] Compiling C++ object src/wsi/libwsi.a.p/wsi_platform.cpp.o
+[94/241] Compiling C++ object src/wsi/libwsi.a.p/wsi_edid.cpp.o
+[95/241] Compiling C++ object src/wsi/libwsi.a.p/glfw_wsi_monitor_glfw.cpp.o
+[96/241] Compiling C++ object src/wsi/libwsi.a.p/glfw_wsi_platform_glfw.cpp.o
+[97/241] Compiling C++ object src/wsi/libwsi.a.p/glfw_wsi_window_glfw.cpp.o
+[98/241] Compiling C++ object src/wsi/libwsi.a.p/wayland_wsi_platform_wayland.cpp.o
+[99/241] Compiling C++ object src/wsi/libwsi.a.p/xcb_wsi_platform_xcb.cpp.o
+[100/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/dxbc_dxbc_converter.cpp.o
+../dxvk/subprojects/dxbc-spirv/dxbc/dxbc_converter.cpp:1208:45: warning: lambda capture 'builder' is not used [-Wunused-lambda-capture]
+ 1208 |   ir::Op result = [opCode, boolType, a, b, &builder] {
+      |                                          ~~~^~~~~~~
+../dxvk/subprojects/dxbc-spirv/dxbc/dxbc_converter.cpp:1280:45: warning: lambda capture 'builder' is not used [-Wunused-lambda-capture]
+ 1280 |   ir::Op result = [opCode, dstType, value, &builder] {
+      |                                          ~~~^~~~~~~
+../dxvk/subprojects/dxbc-spirv/dxbc/dxbc_converter.cpp:1621:45: warning: lambda capture 'builder' is not used [-Wunused-lambda-capture]
+ 1621 |   ir::Op result = [opCode, boolType, a, b, &builder] {
+      |                                          ~~~^~~~~~~
+In file included from ../dxvk/subprojects/dxbc-spirv/dxbc/dxbc_converter.cpp:1:
+In file included from ../dxvk/subprojects/dxbc-spirv/dxbc/dxbc_converter.h:4:
+In file included from ../dxvk/subprojects/dxbc-spirv/dxbc/dxbc_control_flow.h:3:
+../dxvk/subprojects/dxbc-spirv/dxbc/../ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+4 warnings generated.
+[101/241] Compiling C++ object src/util/libutil.a.p/util_string.cpp.o
+[102/241] Compiling C++ object src/wsi/libwsi.a.p/sdl2_wsi_platform_sdl2.cpp.o
+[103/241] Compiling C++ object src/wsi/libwsi.a.p/sdl2_wsi_monitor_sdl2.cpp.o
+[104/241] Compiling C++ object src/wsi/libwsi.a.p/sdl2_wsi_window_sdl2.cpp.o
+[105/241] Compiling C++ object src/util/libutil.a.p/util_env.cpp.o
+[106/241] Compiling C++ object src/util/libutil.a.p/util_flush.cpp.o
+[107/241] Compiling C++ object src/util/libutil.a.p/util_gdi.cpp.o
+[108/241] Compiling C++ object src/util/libutil.a.p/util_luid.cpp.o
+[109/241] Compiling C++ object src/util/libutil.a.p/util_matrix.cpp.o
+[110/241] Compiling C++ object src/util/libutil.a.p/util_file.cpp.o
+[111/241] Compiling C++ object src/util/libutil.a.p/util_unmap.cpp.o
+[112/241] Compiling C++ object src/util/libutil.a.p/util_shared_res.cpp.o
+[113/241] Compiling C++ object src/util/libutil.a.p/util_sleep.cpp.o
+[114/241] Compiling C++ object src/util/libutil.a.p/thread.cpp.o
+[115/241] Compiling C++ object src/util/libutil.a.p/com_com_destruction_notifier.cpp.o
+[116/241] Compiling C++ object src/util/libutil.a.p/com_com_private_data.cpp.o
+[117/241] Compiling C object src/util/libutil.a.p/sha1_sha1.c.o
+[118/241] Compiling C++ object src/util/libutil.a.p/log_log_debug.cpp.o
+[119/241] Compiling C++ object src/util/libutil.a.p/log_log.cpp.o
+[120/241] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/spirv_spirv_builder.cpp.o
+In file included from ../dxvk/subprojects/dxbc-spirv/spirv/spirv_builder.cpp:7:
+In file included from ../dxvk/subprojects/dxbc-spirv/spirv/spirv_builder.h:5:
+../dxvk/subprojects/dxbc-spirv/spirv/../ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[121/241] Compiling C++ object src/util/libutil.a.p/sha1_sha1_util.cpp.o
+[122/241] Compiling C++ object src/util/libutil.a.p/sync_sync_recursive.cpp.o
+[123/241] Compiling C++ object src/util/libutil.a.p/sync_sync_scoped.cpp.o
+[124/241] Compiling C++ object src/util/libutil.a.p/com_com_guid.cpp.o
+[125/241] Compiling C++ object src/vulkan/libvkcommon.a.p/vulkan_names.cpp.o
+[126/241] Compiling C++ object src/spirv/libspirv.a.p/spirv_code_buffer.cpp.o
+[127/241] Compiling C++ object src/vulkan/libvkcommon.a.p/vulkan_loader.cpp.o
+[128/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_access.cpp.o
+[129/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_allocator.cpp.o
+[130/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_barrier.cpp.o
+[131/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_adapter.cpp.o
+[132/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_buffer.cpp.o
+[133/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_compute.cpp.o
+[134/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_cmdlist.cpp.o
+[135/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_constant_state.cpp.o
+[136/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_descriptor_heap.cpp.o
+[137/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_cs.cpp.o
+[138/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_descriptor_pool.cpp.o
+[139/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_descriptor_info.cpp.o
+[140/241] Compiling C++ object src/util/libutil.a.p/config_config.cpp.o
+[141/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_device_filter.cpp.o
+[142/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_descriptor_worker.cpp.o
+[143/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_device.cpp.o
+[144/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_device_info.cpp.o
+[145/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_format.cpp.o
+[146/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_fence.cpp.o
+[147/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_framebuffer.cpp.o
+[148/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_gpu_event.cpp.o
+[149/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_context.cpp.o
+../dxvk/src/dxvk/dxvk_context.cpp:6377:10: warning: variable 'hasMipmappedRt' set but not used [-Wunused-but-set-variable]
+ 6377 |     bool hasMipmappedRt = false;
+      |          ^
+1 warning generated.
+[150/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_gpu_query.cpp.o
+[151/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_hang.cpp.o
+[152/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_graphics.cpp.o
+[153/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_instance.cpp.o
+[154/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_implicit_resolve.cpp.o
+[155/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_image.cpp.o
+[156/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_meta_blit.cpp.o
+[157/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_meta_mipgen.cpp.o
+[158/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_meta_clear.cpp.o
+[159/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_meta_resolve.cpp.o
+[160/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_options.cpp.o
+[161/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_memory.cpp.o
+[162/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_platform_exts.cpp.o
+[163/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_meta_copy.cpp.o
+[164/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_pipelayout.cpp.o
+[165/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_queue.cpp.o
+[166/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_pipemanager.cpp.o
+[167/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_shader.cpp.o
+[168/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_sampler.cpp.o
+[169/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_presenter.cpp.o
+[170/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_shader_io.cpp.o
+[171/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_shader_cache.cpp.o
+[172/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_shader_key.cpp.o
+[173/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_signal.cpp.o
+[174/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_stats.cpp.o
+[175/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_shader_builtin.cpp.o
+[176/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_staging.cpp.o
+[177/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_shader_spirv.cpp.o
+[178/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_shader_ir.cpp.o
+[179/241] Compiling C++ object src/dxvk/libdxvk.a.p/hud_dxvk_hud_font.cpp.o
+[180/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_util.cpp.o
+[181/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_sparse.cpp.o
+[182/241] Generating 'src/d3d9/libdxvk_d3d9.so.p/d3d9_convert_yuy2_uyvy.h'
+[183/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_unbound.cpp.o
+[184/241] Generating 'src/d3d9/libdxvk_d3d9.so.p/d3d9_convert_x8l8v8u8.h'
+[185/241] Generating 'src/d3d9/libdxvk_d3d9.so.p/d3d9_convert_a2w10v10u10.h'
+[186/241] Generating 'src/d3d9/libdxvk_d3d9.so.p/d3d9_convert_l6v5u5.h'
+[187/241] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_swapchain_blitter.cpp.o
+[188/241] Generating 'src/d3d9/libdxvk_d3d9.so.p/d3d9_convert_w11v11u10.h'
+[189/241] Generating 'src/d3d9/libdxvk_d3d9.so.p/d3d9_fixed_function_vert.h'
+[190/241] Generating 'src/d3d9/libdxvk_d3d9.so.p/d3d9_convert_nv12.h'
+[191/241] Generating 'src/d3d9/libdxvk_d3d9.so.p/d3d9_convert_yv12.h'
+[192/241] Generating 'src/d3d9/libdxvk_d3d9.so.p/version_ignored.h'
+[193/241] Linking static target subprojects/libdisplay-info/libdisplay-info.a
+[194/241] Generating 'src/d3d9/libdxvk_d3d9.so.p/d3d9_fixed_function_frag_sample.h'
+[195/241] Linking static target subprojects/dxbc-spirv/libdxbc_spv.a
+[196/241] Linking static target src/wsi/libwsi.a
+[197/241] Linking static target src/util/libutil.a
+[198/241] Linking static target src/spirv/libspirv.a
+[199/241] Linking static target src/vulkan/libvkcommon.a
+[200/241] Generating 'src/d3d9/libdxvk_d3d9.so.p/d3d9_fixed_function_frag.h'
+[201/241] Compiling C++ object src/dxvk/libdxvk.a.p/hud_dxvk_hud_renderer.cpp.o
+[202/241] Compiling C++ object src/d3d9/libdxvk_d3d9.so.p/d3d9_adapter.cpp.o
+[203/241] Compiling C++ object src/dxvk/libdxvk.a.p/hud_dxvk_hud.cpp.o
+[204/241] Compiling C++ object src/d3d9/libdxvk_d3d9.so.p/d3d9_monitor.cpp.o
+[205/241] Compiling C++ object src/d3d9/libdxvk_d3d9.so.p/d3d9_main.cpp.o
+[206/241] Compiling C++ object src/dxvk/libdxvk.a.p/hud_dxvk_hud_item.cpp.o
+[207/241] Linking static target src/dxvk/libdxvk.a
+[208/241] Compiling C++ object src/d3d9/libdxvk_d3d9.so.p/d3d9_interface.cpp.o
+[209/241] Compiling C++ object src/d3d9/libdxvk_d3d9.so.p/d3d9_cursor.cpp.o
+[210/241] Compiling C++ object src/d3d9/libdxvk_d3d9.so.p/d3d9_state.cpp.o
+[211/241] Compiling C++ object src/d3d9/libdxvk_d3d9.so.p/d3d9_format.cpp.o
+[212/241] Compiling C++ object src/d3d9/libdxvk_d3d9.so.p/d3d9_swapchain.cpp.o
+[213/241] Compiling C++ object src/d3d9/libdxvk_d3d9.so.p/d3d9_common_texture.cpp.o
+[214/241] Compiling C++ object src/d3d9/libdxvk_d3d9.so.p/d3d9_constant_buffer.cpp.o
+[215/241] Compiling C++ object src/d3d9/libdxvk_d3d9.so.p/d3d9_texture.cpp.o
+[216/241] Compiling C++ object src/d3d9/libdxvk_d3d9.so.p/d3d9_constant_copy.cpp.o
+[217/241] Compiling C++ object src/d3d9/libdxvk_d3d9.so.p/d3d9_surface.cpp.o
+[218/241] Compiling C++ object src/d3d9/libdxvk_d3d9.so.p/d3d9_device.cpp.o
+../dxvk/src/d3d9/d3d9_device.cpp:3107:8: warning: lambda capture 'this' is not used [-Wunused-lambda-capture]
+ 3107 |       [this] (DxvkContext* ctx, const VkDrawIndirectCommand* drawArgs, uint32_t drawCount) {
+      |        ^~~~
+../dxvk/src/d3d9/d3d9_device.cpp:3205:13: warning: lambda capture 'this' is not used [-Wunused-lambda-capture]
+ 3205 |     EmitCs([this,
+      |             ^~~~~
+../dxvk/src/d3d9/d3d9_device.cpp:3207:7: warning: lambda capture 'cPrimType' is not used [-Wunused-lambda-capture]
+ 3206 |       cBufferSlice  = std::move(upSlice.slice),
+      |                                               ~
+ 3207 |       cPrimType     = PrimitiveType,
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+3 warnings generated.
+[219/241] Compiling C++ object src/d3d9/libdxvk_d3d9.so.p/d3d9_common_buffer.cpp.o
+[220/241] Compiling C++ object src/d3d9/libdxvk_d3d9.so.p/d3d9_vertex_declaration.cpp.o
+[221/241] Compiling C++ object src/d3d9/libdxvk_d3d9.so.p/d3d9_buffer.cpp.o
+[222/241] Compiling C++ object src/d3d9/libdxvk_d3d9.so.p/d3d9_shader_validator.cpp.o
+[223/241] Compiling C++ object src/d3d9/libdxvk_d3d9.so.p/d3d9_volume.cpp.o
+[224/241] Compiling C++ object src/d3d9/libdxvk_d3d9.so.p/d3d9_query.cpp.o
+[225/241] Compiling C++ object src/d3d9/libdxvk_d3d9.so.p/d3d9_util.cpp.o
+[226/241] Compiling C++ object src/d3d9/libdxvk_d3d9.so.p/d3d9_options.cpp.o
+[227/241] Compiling C++ object src/d3d9/libdxvk_d3d9.so.p/d3d9_shader.cpp.o
+[228/241] Compiling C++ object src/d3d9/libdxvk_d3d9.so.p/d3d9_stateblock.cpp.o
+[229/241] Compiling C++ object src/d3d9/libdxvk_d3d9.so.p/d3d9_initializer.cpp.o
+[230/241] Compiling C++ object src/d3d9/libdxvk_d3d9.so.p/d3d9_fixed_function.cpp.o
+[231/241] Compiling C++ object src/d3d9/libdxvk_d3d9.so.p/d3d9_names.cpp.o
+[232/241] Compiling C++ object src/d3d9/libdxvk_d3d9.so.p/d3d9_format_helpers.cpp.o
+[233/241] Compiling C++ object src/d3d9/libdxvk_d3d9.so.p/d3d9_hud.cpp.o
+[234/241] Compiling C++ object src/d3d9/libdxvk_d3d9.so.p/d3d9_annotation.cpp.o
+[235/241] Compiling C++ object src/d3d9/libdxvk_d3d9.so.p/d3d9_swvp_emu.cpp.o
+[236/241] Compiling C++ object src/d3d9/libdxvk_d3d9.so.p/d3d9_on_12.cpp.o
+[237/241] Compiling C++ object src/d3d9/libdxvk_d3d9.so.p/d3d9_window.cpp.o
+[238/241] Compiling C++ object src/d3d9/libdxvk_d3d9.so.p/d3d9_interop.cpp.o
+[239/241] Compiling C++ object src/d3d9/libdxvk_d3d9.so.p/d3d9_bridge.cpp.o
+[240/241] Compiling C++ object src/d3d9/libdxvk_d3d9.so.p/d3d9_shader_analysis.cpp.o
+[241/241] Linking target src/d3d9/libdxvk_d3d9.so

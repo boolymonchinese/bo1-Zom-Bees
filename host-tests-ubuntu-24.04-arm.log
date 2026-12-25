@@ -1,0 +1,192 @@
+== host: aarch64, compiler: c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+== Ptr32 / arena
+Ptr32: address outside the Ptr32 window (address 0xff4d09f00120, window base 0xff4c08c10000)
+[ ok ] test_reserve
+[ ok ] test_roundtrip
+[ ok ] test_layout_and_bytes
+[ ok ] test_markers
+[ ok ] test_union_and_converting_ctor
+[ ok ] test_arena_alloc_free
+[ ok ] test_arena_alignment_and_large
+[ ok ] test_arena_stress
+[ ok ] test_out_of_range_aborts
+[ ok ] test_null_literals
+[ ok ] test_casts_and_sentinels
+6972 checks, 0 failures
+== platform components
+[ ok ] test_pacer_steady
+[ ok ] test_pacer_unlimited_and_clamp
+[ ok ] test_pacer_no_catchup_burst
+[ ok ] test_pacer_overshoot_does_not_drift
+[ ok ] test_fnv
+[ ok ] test_shader_cache
+[ ok ] test_touch_joystick
+[ ok ] test_touch_fixed_joystick
+[ ok ] test_touch_buttons_multitouch
+[ ok ] test_gamepad
+[ ok ] test_display_math
+[ ok ] test_vfs_paths_and_lookup
+[ ok ] test_vfs_read
+[ ok ] test_memory_check
+LOW MEMORY RESULT: OK - a library, heap and thread stack all work below 4 GiB
+free below 4 GiB: 4095 MiB in total
+  block 0x10000, 4095 MiB
+reserved 4063 MiB at 0x1010000
+library load: not tested (Android only)
+thread stack at 0x1140e760
+[ ok ] test_low_window
+130 checks, 0 failures
+== x86 vector operations
+In file included from android/compat/bo1_sse2neon.h:5,
+                 from android/compat/mmintrin.h:4,
+                 from android/tests/test_simd.cpp:3:
+/tmp/tmp.fwxuJCZzdY/sse2neon/sse2neon.h: In function ‘uint16_t _sse2neon_aggregate_equal_ordered_8x16(int, int, int, __m128i*)’:
+/tmp/tmp.fwxuJCZzdY/sse2neon/sse2neon.h:10092:60: warning: unused parameter ‘bound’ [-Wunused-parameter]
+10092 | static uint16_t _sse2neon_aggregate_equal_ordered_8x16(int bound,
+      |                                                        ~~~~^~~~~
+/tmp/tmp.fwxuJCZzdY/sse2neon/sse2neon.h: In function ‘uint16_t _sse2neon_aggregate_equal_ordered_16x8(int, int, int, __m128i*)’:
+/tmp/tmp.fwxuJCZzdY/sse2neon/sse2neon.h:10266:60: warning: unused parameter ‘bound’ [-Wunused-parameter]
+10266 | static uint16_t _sse2neon_aggregate_equal_ordered_16x8(int bound,
+      |                                                        ~~~~^~~~~
+8 checks, 0 failures
+== Win32 / MSVC CRT layer
+In file included from android/compat/Windows.h:11,
+                 from android/compat/windows.h:3,
+                 from android/tests/test_win32.cpp:5:
+android/compat/bo1_win32_api.h:233: warning: "DUPLICATE_SAME_ACCESS" redefined
+  233 | #define DUPLICATE_SAME_ACCESS 2
+      | 
+In file included from android/compat/Windows.h:8:
+/tmp/tmp.fwxuJCZzdY/dxvk/include/native/windows/windows_base.h:379: note: this is the location of the previous definition
+  379 | #define DUPLICATE_SAME_ACCESS ((DWORD)0x2)
+      | 
+In file included from android/compat/Windows.h:11,
+                 from android/compat/windows.h:3,
+                 from android/compat/dsound.h:4,
+                 from android/app/src/main/cpp/bo1/win32/audio_unavailable.cpp:2:
+android/compat/bo1_win32_api.h:233: warning: "DUPLICATE_SAME_ACCESS" redefined
+  233 | #define DUPLICATE_SAME_ACCESS 2
+      | 
+In file included from android/compat/Windows.h:8:
+/tmp/tmp.fwxuJCZzdY/dxvk/include/native/windows/windows_base.h:379: note: this is the location of the previous definition
+  379 | #define DUPLICATE_SAME_ACCESS ((DWORD)0x2)
+      | 
+In file included from android/compat/Windows.h:11,
+                 from android/compat/windows.h:3,
+                 from android/app/src/main/cpp/bo1/win32/internal.h:4,
+                 from android/app/src/main/cpp/bo1/win32/crt.cpp:15:
+android/compat/bo1_win32_api.h:233: warning: "DUPLICATE_SAME_ACCESS" redefined
+  233 | #define DUPLICATE_SAME_ACCESS 2
+      | 
+In file included from android/compat/Windows.h:8:
+/tmp/tmp.fwxuJCZzdY/dxvk/include/native/windows/windows_base.h:379: note: this is the location of the previous definition
+  379 | #define DUPLICATE_SAME_ACCESS ((DWORD)0x2)
+      | 
+In file included from android/compat/Windows.h:11,
+                 from android/compat/windows.h:3,
+                 from android/app/src/main/cpp/bo1/win32/internal.h:4,
+                 from android/app/src/main/cpp/bo1/win32/files.cpp:2:
+android/compat/bo1_win32_api.h:233: warning: "DUPLICATE_SAME_ACCESS" redefined
+  233 | #define DUPLICATE_SAME_ACCESS 2
+      | 
+In file included from android/compat/Windows.h:8:
+/tmp/tmp.fwxuJCZzdY/dxvk/include/native/windows/windows_base.h:379: note: this is the location of the previous definition
+  379 | #define DUPLICATE_SAME_ACCESS ((DWORD)0x2)
+      | 
+In file included from android/compat/Windows.h:11,
+                 from android/compat/windows.h:3,
+                 from android/app/src/main/cpp/bo1/win32/net.cpp:1:
+android/compat/bo1_win32_api.h:233: warning: "DUPLICATE_SAME_ACCESS" redefined
+  233 | #define DUPLICATE_SAME_ACCESS 2
+      | 
+In file included from android/compat/Windows.h:8:
+/tmp/tmp.fwxuJCZzdY/dxvk/include/native/windows/windows_base.h:379: note: this is the location of the previous definition
+  379 | #define DUPLICATE_SAME_ACCESS ((DWORD)0x2)
+      | 
+In file included from android/compat/Windows.h:11,
+                 from android/compat/windows.h:3,
+                 from android/app/src/main/cpp/bo1/win32/internal.h:4,
+                 from android/app/src/main/cpp/bo1/win32/sync.cpp:2:
+android/compat/bo1_win32_api.h:233: warning: "DUPLICATE_SAME_ACCESS" redefined
+  233 | #define DUPLICATE_SAME_ACCESS 2
+      | 
+In file included from android/compat/Windows.h:8:
+/tmp/tmp.fwxuJCZzdY/dxvk/include/native/windows/windows_base.h:379: note: this is the location of the previous definition
+  379 | #define DUPLICATE_SAME_ACCESS ((DWORD)0x2)
+      | 
+In file included from android/compat/Windows.h:11,
+                 from android/compat/windows.h:3,
+                 from android/app/src/main/cpp/bo1/win32/internal.h:4,
+                 from android/app/src/main/cpp/bo1/win32/system.cpp:2:
+android/compat/bo1_win32_api.h:233: warning: "DUPLICATE_SAME_ACCESS" redefined
+  233 | #define DUPLICATE_SAME_ACCESS 2
+      | 
+In file included from android/compat/Windows.h:8:
+/tmp/tmp.fwxuJCZzdY/dxvk/include/native/windows/windows_base.h:379: note: this is the location of the previous definition
+  379 | #define DUPLICATE_SAME_ACCESS ((DWORD)0x2)
+      | 
+In file included from android/compat/Windows.h:11,
+                 from android/compat/windows.h:3,
+                 from android/app/src/main/cpp/bo1/win32/internal.h:4,
+                 from android/app/src/main/cpp/bo1/win32/threads.cpp:2:
+android/compat/bo1_win32_api.h:233: warning: "DUPLICATE_SAME_ACCESS" redefined
+  233 | #define DUPLICATE_SAME_ACCESS 2
+      | 
+In file included from android/compat/Windows.h:8:
+/tmp/tmp.fwxuJCZzdY/dxvk/include/native/windows/windows_base.h:379: note: this is the location of the previous definition
+  379 | #define DUPLICATE_SAME_ACCESS ((DWORD)0x2)
+      | 
+In file included from android/compat/Windows.h:11,
+                 from android/compat/windows.h:3,
+                 from android/app/src/main/cpp/bo1/win32/internal.h:4,
+                 from android/app/src/main/cpp/bo1/win32/window.cpp:5:
+android/compat/bo1_win32_api.h:233: warning: "DUPLICATE_SAME_ACCESS" redefined
+  233 | #define DUPLICATE_SAME_ACCESS 2
+      | 
+In file included from android/compat/Windows.h:8:
+/tmp/tmp.fwxuJCZzdY/dxvk/include/native/windows/windows_base.h:379: note: this is the location of the previous definition
+  379 | #define DUPLICATE_SAME_ACCESS ((DWORD)0x2)
+      | 
+In file included from android/compat/Windows.h:11,
+                 from android/compat/windows.h:3,
+                 from android/compat/XInput.h:3,
+                 from android/app/src/main/cpp/bo1/win32/xinput.cpp:1:
+android/compat/bo1_win32_api.h:233: warning: "DUPLICATE_SAME_ACCESS" redefined
+  233 | #define DUPLICATE_SAME_ACCESS 2
+      | 
+In file included from android/compat/Windows.h:8:
+/tmp/tmp.fwxuJCZzdY/dxvk/include/native/windows/windows_base.h:379: note: this is the location of the previous definition
+  379 | #define DUPLICATE_SAME_ACCESS ((DWORD)0x2)
+      | 
+[bo1engine 2] MessageBox [title] wide
+[bo1engine 2] MessageBox [test] test assert box
+[ ok ] test_snprintf_truncation
+[ ok ] test_safe_strings
+[ ok ] test_names_and_numbers
+[ ok ] test_min_max_by_value
+[ ok ] test_events
+[ ok ] test_threads_handshake
+[ ok ] test_create_suspended
+[ ok ] test_thread_platform
+[ ok ] test_window_and_cursor
+[ ok ] test_wide_printf
+[ ok ] test_locks
+[ ok ] test_interlocked
+[ ok ] test_time
+[ ok ] test_game_and_writable_layers
+[ ok ] test_find_files
+[ ok ] test_findfirst_crt
+[ ok ] test_wrapped_stdio
+[ ok ] test_controller_and_missing_hardware
+[ ok ] test_overlapped_streaming
+[ ok ] test_memory_and_misc
+220 checks, 0 failures
+== fastfile inspector
+[ ok ] test_valid
+[ ok ] test_rejects
+[ ok ] test_names_match_engine
+79 checks, 0 failures
+== Java
+17 checks, 0 failures
+31 checks, 0 failures
+ALL HOST TESTS PASSED

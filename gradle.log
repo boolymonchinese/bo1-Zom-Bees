@@ -1,0 +1,161 @@
+
+Welcome to Gradle 8.7!
+
+Here are the highlights of this release:
+ - Compiling and testing with Java 22
+ - Cacheable Groovy script compilation
+ - New methods in lazy collection properties
+
+For more details see https://docs.gradle.org/8.7/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.7/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:generateDebugResValues
+> Task :app:checkDebugAarMetadata
+> Task :app:javaPreCompileDebug
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :app:mergeDebugResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :app:parseDebugLocalResources
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:mergeDebugShaders
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets
+> Task :app:processDebugManifestForPackage
+> Task :app:processDebugJavaRes NO-SOURCE
+> Task :app:checkDebugDuplicateClasses
+> Task :app:desugarDebugFileDependencies
+> Task :app:mergeDebugStartupProfile
+> Task :app:mergeLibDexDebug
+> Task :app:mergeExtDexDebug
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:mergeDebugJavaResource
+> Task :app:processDebugResources
+> Task :app:configureCMakeRelWithDebInfo[arm64-v8a]
+> Task :app:compileDebugJavaWithJavac
+> Task :app:dexBuilderDebug
+> Task :app:mergeProjectDexDebug
+
+> Task :app:buildCMakeRelWithDebInfo[arm64-v8a]
+C/C++: ninja: Entering directory `/home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/.cxx/RelWithDebInfo/4v5h2c60/arm64-v8a'
+C/C++: In file included from /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/src/main/cpp/bo1/win32/sync.cpp:2:
+C/C++: In file included from /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/src/main/cpp/bo1/win32/internal.h:4:
+C/C++: In file included from /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/src/main/cpp/../../../../../android/compat/windows.h:3:
+C/C++: In file included from /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/src/main/cpp/../../../../../android/compat/Windows.h:11:
+C/C++: /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/src/main/cpp/../../../../../android/compat/bo1_win32_api.h:233:9: warning: 'DUPLICATE_SAME_ACCESS' macro redefined [-Wmacro-redefined]
+C/C++:   233 | #define DUPLICATE_SAME_ACCESS 2
+C/C++:       |         ^
+C/C++: /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/.cxx/RelWithDebInfo/4v5h2c60/arm64-v8a/_deps/dxvk_headers-src/include/native/windows/windows_base.h:379:9: note: previous definition is here
+C/C++:   379 | #define DUPLICATE_SAME_ACCESS ((DWORD)0x2)
+C/C++:       |         ^
+C/C++: 1 warning generated.
+C/C++: In file included from /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/src/main/cpp/bo1/win32/net.cpp:1:
+C/C++: In file included from /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/src/main/cpp/../../../../../android/compat/windows.h:3:
+C/C++: In file included from /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/src/main/cpp/../../../../../android/compat/Windows.h:11:
+C/C++: /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/src/main/cpp/../../../../../android/compat/bo1_win32_api.h:233:9: warning: 'DUPLICATE_SAME_ACCESS' macro redefined [-Wmacro-redefined]
+C/C++:   233 | #define DUPLICATE_SAME_ACCESS 2
+C/C++:       |         ^
+C/C++: /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/.cxx/RelWithDebInfo/4v5h2c60/arm64-v8a/_deps/dxvk_headers-src/include/native/windows/windows_base.h:379:9: note: previous definition is here
+C/C++:   379 | #define DUPLICATE_SAME_ACCESS ((DWORD)0x2)
+C/C++:       |         ^
+C/C++: 1 warning generated.
+C/C++: In file included from /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/src/main/cpp/bo1/win32/threads.cpp:2:
+C/C++: In file included from /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/src/main/cpp/bo1/win32/internal.h:4:
+C/C++: In file included from /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/src/main/cpp/../../../../../android/compat/windows.h:3:
+C/C++: In file included from /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/src/main/cpp/../../../../../android/compat/Windows.h:11:
+C/C++: /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/src/main/cpp/../../../../../android/compat/bo1_win32_api.h:233:9: warning: 'DUPLICATE_SAME_ACCESS' macro redefined [-Wmacro-redefined]
+C/C++:   233 | #define DUPLICATE_SAME_ACCESS 2
+C/C++:       |         ^
+C/C++: /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/.cxx/RelWithDebInfo/4v5h2c60/arm64-v8a/_deps/dxvk_headers-src/include/native/windows/windows_base.h:379:9: note: previous definition is here
+C/C++:   379 | #define DUPLICATE_SAME_ACCESS ((DWORD)0x2)
+C/C++:       |         ^
+C/C++: 1 warning generated.
+C/C++: In file included from /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/src/main/cpp/bo1/win32/xinput.cpp:1:
+C/C++: In file included from /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/src/main/cpp/../../../../../android/compat/XInput.h:3:
+C/C++: In file included from /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/src/main/cpp/../../../../../android/compat/windows.h:3:
+C/C++: In file included from /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/src/main/cpp/../../../../../android/compat/Windows.h:11:
+C/C++: /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/src/main/cpp/../../../../../android/compat/bo1_win32_api.h:233:9: warning: 'DUPLICATE_SAME_ACCESS' macro redefined [-Wmacro-redefined]
+C/C++:   233 | #define DUPLICATE_SAME_ACCESS 2
+C/C++:       |         ^
+C/C++: /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/.cxx/RelWithDebInfo/4v5h2c60/arm64-v8a/_deps/dxvk_headers-src/include/native/windows/windows_base.h:379:9: note: previous definition is here
+C/C++:   379 | #define DUPLICATE_SAME_ACCESS ((DWORD)0x2)
+C/C++:       |         ^
+C/C++: 1 warning generated.
+C/C++: In file included from /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/src/main/cpp/bo1/win32/audio_unavailable.cpp:2:
+C/C++: In file included from /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/src/main/cpp/../../../../../android/compat/dsound.h:4:
+C/C++: In file included from /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/src/main/cpp/../../../../../android/compat/windows.h:3:
+C/C++: In file included from /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/src/main/cpp/../../../../../android/compat/Windows.h:11:
+C/C++: /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/src/main/cpp/../../../../../android/compat/bo1_win32_api.h:233:9: warning: 'DUPLICATE_SAME_ACCESS' macro redefined [-Wmacro-redefined]
+C/C++:   233 | #define DUPLICATE_SAME_ACCESS 2
+C/C++:       |         ^
+C/C++: /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/.cxx/RelWithDebInfo/4v5h2c60/arm64-v8a/_deps/dxvk_headers-src/include/native/windows/windows_base.h:379:9: note: previous definition is here
+C/C++:   379 | #define DUPLICATE_SAME_ACCESS ((DWORD)0x2)
+C/C++:       |         ^
+C/C++: 1 warning generated.
+C/C++: In file included from /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/src/main/cpp/bo1/win32/crt.cpp:15:
+C/C++: In file included from /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/src/main/cpp/bo1/win32/internal.h:4:
+C/C++: In file included from /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/src/main/cpp/../../../../../android/compat/windows.h:3:
+C/C++: In file included from /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/src/main/cpp/../../../../../android/compat/Windows.h:11:
+C/C++: /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/src/main/cpp/../../../../../android/compat/bo1_win32_api.h:233:9: warning: 'DUPLICATE_SAME_ACCESS' macro redefined [-Wmacro-redefined]
+C/C++:   233 | #define DUPLICATE_SAME_ACCESS 2
+C/C++:       |         ^
+C/C++: /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/.cxx/RelWithDebInfo/4v5h2c60/arm64-v8a/_deps/dxvk_headers-src/include/native/windows/windows_base.h:379:9: note: previous definition is here
+C/C++:   379 | #define DUPLICATE_SAME_ACCESS ((DWORD)0x2)
+C/C++:       |         ^
+C/C++: 1 warning generated.
+C/C++: In file included from /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/src/main/cpp/bo1/win32/window.cpp:5:
+C/C++: In file included from /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/src/main/cpp/bo1/win32/internal.h:4:
+C/C++: In file included from /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/src/main/cpp/../../../../../android/compat/windows.h:3:
+C/C++: In file included from /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/src/main/cpp/../../../../../android/compat/Windows.h:11:
+C/C++: /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/src/main/cpp/../../../../../android/compat/bo1_win32_api.h:233:9: warning: 'DUPLICATE_SAME_ACCESS' macro redefined [-Wmacro-redefined]
+C/C++:   233 | #define DUPLICATE_SAME_ACCESS 2
+C/C++:       |         ^
+C/C++: /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/.cxx/RelWithDebInfo/4v5h2c60/arm64-v8a/_deps/dxvk_headers-src/include/native/windows/windows_base.h:379:9: note: previous definition is here
+C/C++:   379 | #define DUPLICATE_SAME_ACCESS ((DWORD)0x2)
+C/C++:       |         ^
+C/C++: 1 warning generated.
+C/C++: In file included from /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/src/main/cpp/bo1/win32/files.cpp:2:
+C/C++: In file included from /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/src/main/cpp/bo1/win32/internal.h:4:
+C/C++: In file included from /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/src/main/cpp/../../../../../android/compat/windows.h:3:
+C/C++: In file included from /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/src/main/cpp/../../../../../android/compat/Windows.h:11:
+C/C++: /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/src/main/cpp/../../../../../android/compat/bo1_win32_api.h:233:9: warning: 'DUPLICATE_SAME_ACCESS' macro redefined [-Wmacro-redefined]
+C/C++:   233 | #define DUPLICATE_SAME_ACCESS 2
+C/C++:       |         ^
+C/C++: /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/.cxx/RelWithDebInfo/4v5h2c60/arm64-v8a/_deps/dxvk_headers-src/include/native/windows/windows_base.h:379:9: note: previous definition is here
+C/C++:   379 | #define DUPLICATE_SAME_ACCESS ((DWORD)0x2)
+C/C++:       |         ^
+C/C++: 1 warning generated.
+C/C++: In file included from /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/src/main/cpp/bo1/win32/system.cpp:2:
+C/C++: In file included from /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/src/main/cpp/bo1/win32/internal.h:4:
+C/C++: In file included from /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/src/main/cpp/../../../../../android/compat/windows.h:3:
+C/C++: In file included from /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/src/main/cpp/../../../../../android/compat/Windows.h:11:
+C/C++: /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/src/main/cpp/../../../../../android/compat/bo1_win32_api.h:233:9: warning: 'DUPLICATE_SAME_ACCESS' macro redefined [-Wmacro-redefined]
+C/C++:   233 | #define DUPLICATE_SAME_ACCESS 2
+C/C++:       |         ^
+C/C++: /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/android/app/.cxx/RelWithDebInfo/4v5h2c60/arm64-v8a/_deps/dxvk_headers-src/include/native/windows/windows_base.h:379:9: note: previous definition is here
+C/C++:   379 | #define DUPLICATE_SAME_ACCESS ((DWORD)0x2)
+C/C++:       |         ^
+C/C++: 1 warning generated.
+
+> Task :app:mergeDebugJniLibFolders
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:mergeDebugNativeLibs
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:stripDebugDebugSymbols
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798235446979.json
+
+BUILD SUCCESSFUL in 44s
+36 actionable tasks: 36 executed

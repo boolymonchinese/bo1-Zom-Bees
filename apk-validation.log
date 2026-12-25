@@ -1,0 +1,18 @@
+package: name='com.bo1zombies.port' versionCode='12' versionName='0.1.12' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'
+sdkVersion:'29'
+targetSdkVersion:'34'
+application-label:'Zom-Bees Port'
+native-code: 'arm64-v8a'
+PASS  package id
+PASS  arm64-v8a only
+PASS  no permissions requested
+PASS  signature verifies
+PASS  zip alignment
+PASS  native library present
+  Class:                             ELF64
+  Machine:                           AArch64
+PASS  64-bit AArch64 ELF
+PASS  LOAD segments aligned for 16 KiB pages
+PASS  all declared native methods exported
+-rw-r--r-- 1 runner runner 1121520 Jan  1  1981 /tmp/tmp.aO314SazcT/lib/arm64-v8a/libbo1port.so
+-rw-r--r-- 1 runner runner 1207138 Dec 25 21:51 apk/zombees-port-debug.apk

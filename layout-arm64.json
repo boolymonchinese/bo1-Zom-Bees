@@ -1,0 +1,2023 @@
+{
+ "ok": [
+  {
+   "struct": "PackIndexEntry",
+   "size": 12,
+   "expected": 12,
+   "file": "src/database/db_load.h",
+   "line": 8
+  },
+  {
+   "struct": "PackIndexHeader",
+   "size": 20,
+   "expected": 20,
+   "file": "src/database/db_load.h",
+   "line": 15
+  },
+  {
+   "struct": "PackIndex",
+   "size": 28,
+   "expected": 28,
+   "file": "src/database/db_load.h",
+   "line": 24
+  },
+  {
+   "struct": "XAssetHeader",
+   "size": 4,
+   "expected": 4,
+   "file": "src/database/database.h",
+   "line": 67
+  },
+  {
+   "struct": "operandInternalDataUnion",
+   "size": 4,
+   "expected": 4,
+   "file": "src/universal/com_expressions.h",
+   "line": 43
+  },
+  {
+   "struct": "Operand",
+   "size": 8,
+   "expected": 8,
+   "file": "src/universal/com_expressions.h",
+   "line": 76
+  },
+  {
+   "struct": "expressionRpnDataUnion",
+   "size": 8,
+   "expected": 8,
+   "file": "src/universal/com_expressions.h",
+   "line": 91
+  },
+  {
+   "struct": "expressionRpn",
+   "size": 12,
+   "expected": 12,
+   "file": "src/universal/com_expressions.h",
+   "line": 101
+  },
+  {
+   "struct": "ExpressionStatement",
+   "size": 16,
+   "expected": 16,
+   "file": "src/universal/com_expressions.h",
+   "line": 107
+  },
+  {
+   "struct": "Glyph",
+   "size": 24,
+   "expected": 24,
+   "file": "src/gfx_d3d/r_font.h",
+   "line": 4
+  },
+  {
+   "struct": "Font_s",
+   "size": 24,
+   "expected": 24,
+   "file": "src/gfx_d3d/r_font.h",
+   "line": 20
+  },
+  {
+   "struct": "rectDef_s",
+   "size": 24,
+   "expected": 24,
+   "file": "src/ui/ui_shared.h",
+   "line": 110
+  },
+  {
+   "struct": "columnInfo_s",
+   "size": 32,
+   "expected": 32,
+   "file": "src/ui/ui_shared.h",
+   "line": 120
+  },
+  {
+   "struct": "windowDef_t",
+   "size": 164,
+   "expected": 164,
+   "file": "src/ui/ui_shared.h",
+   "line": 127
+  },
+  {
+   "struct": "rectData_s",
+   "size": 64,
+   "expected": 64,
+   "file": "src/ui/ui_shared.h",
+   "line": 153
+  },
+  {
+   "struct": "animParamsDef_t",
+   "size": 108,
+   "expected": 108,
+   "file": "src/ui/ui_shared.h",
+   "line": 161
+  },
+  {
+   "struct": "UIAnimInfo",
+   "size": 236,
+   "expected": 236,
+   "file": "src/ui/ui_shared.h",
+   "line": 176
+  },
+  {
+   "struct": "ScriptCondition",
+   "size": 16,
+   "expected": 16,
+   "file": "src/ui/ui_shared.h",
+   "line": 187
+  },
+  {
+   "struct": "menuDef_t",
+   "size": 400,
+   "expected": 400,
+   "file": "src/ui/ui_shared.h",
+   "line": 198
+  },
+  {
+   "struct": "MenuList",
+   "size": 12,
+   "expected": 12,
+   "file": "src/ui/ui_shared.h",
+   "line": 267
+  },
+  {
+   "struct": "GenericEventScript",
+   "size": 44,
+   "expected": 44,
+   "file": "src/ui/ui_shared.h",
+   "line": 673
+  },
+  {
+   "struct": "MenuCell",
+   "size": 12,
+   "expected": 12,
+   "file": "src/ui/ui_shared.h",
+   "line": 689
+  },
+  {
+   "struct": "MenuRow",
+   "size": 24,
+   "expected": 24,
+   "file": "src/ui/ui_shared.h",
+   "line": 697
+  },
+  {
+   "struct": "listBoxDef_s",
+   "size": 668,
+   "expected": 668,
+   "file": "src/ui/ui_shared.h",
+   "line": 710
+  },
+  {
+   "struct": "multiDef_s",
+   "size": 396,
+   "expected": 396,
+   "file": "src/ui/ui_shared.h",
+   "line": 739
+  },
+  {
+   "struct": "editFieldDef_s",
+   "size": 36,
+   "expected": 36,
+   "file": "src/ui/ui_shared.h",
+   "line": 749
+  },
+  {
+   "struct": "enumDvarDef_s",
+   "size": 4,
+   "expected": 4,
+   "file": "src/ui/ui_shared.h",
+   "line": 762
+  },
+  {
+   "struct": "focusDefData_t",
+   "size": 4,
+   "expected": 4,
+   "file": "src/ui/ui_shared.h",
+   "line": 767
+  },
+  {
+   "struct": "focusItemDef_s",
+   "size": 24,
+   "expected": 24,
+   "file": "src/ui/ui_shared.h",
+   "line": 776
+  },
+  {
+   "struct": "textDefData_t",
+   "size": 4,
+   "expected": 4,
+   "file": "src/ui/ui_shared.h",
+   "line": 786
+  },
+  {
+   "struct": "textDef_s",
+   "size": 68,
+   "expected": 68,
+   "file": "src/ui/ui_shared.h",
+   "line": 794
+  },
+  {
+   "struct": "imageDef_s",
+   "size": 16,
+   "expected": 16,
+   "file": "src/ui/ui_shared.h",
+   "line": 810
+  },
+  {
+   "struct": "ownerDrawDef_s",
+   "size": 16,
+   "expected": 16,
+   "file": "src/ui/ui_shared.h",
+   "line": 815
+  },
+  {
+   "struct": "itemDefData_t",
+   "size": 4,
+   "expected": 4,
+   "file": "src/ui/ui_shared.h",
+   "line": 820
+  },
+  {
+   "struct": "GenericEventHandler",
+   "size": 12,
+   "expected": 12,
+   "file": "src/ui/ui_shared.h",
+   "line": 829
+  },
+  {
+   "struct": "ItemKeyHandler",
+   "size": 12,
+   "expected": 12,
+   "file": "src/ui/ui_shared.h",
+   "line": 836
+  },
+  {
+   "struct": "itemDef_s",
+   "size": 272,
+   "expected": 272,
+   "file": "src/ui/ui_shared.h",
+   "line": 843
+  },
+  {
+   "struct": "textExp_s",
+   "size": 16,
+   "expected": 16,
+   "file": "src/qcommon/cmd.h",
+   "line": 8
+  },
+  {
+   "struct": "gameMsgDef_s",
+   "size": 8,
+   "expected": 8,
+   "file": "src/qcommon/cmd.h",
+   "line": 13
+  },
+  {
+   "struct": "PackedTexCoords",
+   "size": 4,
+   "expected": 4,
+   "file": "src/universal/com_pack.h",
+   "line": 3
+  },
+  {
+   "struct": "PackedUnitVec",
+   "size": 4,
+   "expected": 4,
+   "file": "src/universal/com_pack.h",
+   "line": 17
+  },
+  {
+   "struct": "cplane_s",
+   "size": 20,
+   "expected": 20,
+   "file": "src/universal/com_math.h",
+   "line": 23
+  },
+  {
+   "struct": "float44",
+   "size": 64,
+   "expected": 64,
+   "file": "src/universal/com_math.h",
+   "line": 35
+  },
+  {
+   "struct": "EmblemLayer",
+   "size": 12,
+   "expected": 12,
+   "file": "src/bgame/bg_emblems.h",
+   "line": 28
+  },
+  {
+   "struct": "EmblemCategory",
+   "size": 8,
+   "expected": 8,
+   "file": "src/bgame/bg_emblems.h",
+   "line": 35
+  },
+  {
+   "struct": "EmblemIcon",
+   "size": 40,
+   "expected": 40,
+   "file": "src/bgame/bg_emblems.h",
+   "line": 41
+  },
+  {
+   "struct": "EmblemBackground",
+   "size": 24,
+   "expected": 24,
+   "file": "src/bgame/bg_emblems.h",
+   "line": 55
+  },
+  {
+   "struct": "EmblemSet",
+   "size": 44,
+   "expected": 44,
+   "file": "src/bgame/bg_emblems.h",
+   "line": 65
+  },
+  {
+   "struct": "complex_s",
+   "size": 8,
+   "expected": 8,
+   "file": "src/universal/fft.h",
+   "line": 3
+  },
+  {
+   "struct": "GfxDrawSurfFields",
+   "size": 8,
+   "expected": 8,
+   "file": "src/gfx_d3d/r_gfx.h",
+   "line": 131
+  },
+  {
+   "struct": "GfxDrawSurf",
+   "size": 8,
+   "expected": 8,
+   "file": "src/gfx_d3d/r_gfx.h",
+   "line": 164
+  },
+  {
+   "struct": "GfxLightImage",
+   "size": 8,
+   "expected": 8,
+   "file": "src/gfx_d3d/r_gfx.h",
+   "line": 197
+  },
+  {
+   "struct": "GfxLightDef",
+   "size": 16,
+   "expected": 16,
+   "file": "src/gfx_d3d/r_gfx.h",
+   "line": 206
+  },
+  {
+   "struct": "GfxLight",
+   "size": 368,
+   "expected": 368,
+   "file": "src/gfx_d3d/r_gfx.h",
+   "line": 213
+  },
+  {
+   "struct": "GfxPlacement",
+   "size": 28,
+   "expected": 28,
+   "file": "src/gfx_d3d/r_gfx.h",
+   "line": 432
+  },
+  {
+   "struct": "GfxColor",
+   "size": 4,
+   "expected": 4,
+   "file": "src/gfx_d3d/r_gfx.h",
+   "line": 444
+  },
+  {
+   "struct": "GfxWorldVertex",
+   "size": 44,
+   "expected": 44,
+   "file": "src/gfx_d3d/r_gfx.h",
+   "line": 466
+  },
+  {
+   "struct": "GfxBrushModelWritable",
+   "size": 28,
+   "expected": 28,
+   "file": "src/gfx_d3d/r_gfx.h",
+   "line": 478
+  },
+  {
+   "struct": "GfxBrushModel",
+   "size": 60,
+   "expected": 60,
+   "file": "src/gfx_d3d/r_gfx.h",
+   "line": 485
+  },
+  {
+   "struct": "srfTriangles_t",
+   "size": 48,
+   "expected": 48,
+   "file": "src/gfx_d3d/r_gfx.h",
+   "line": 493
+  },
+  {
+   "struct": "GfxSurface",
+   "size": 80,
+   "expected": 80,
+   "file": "src/gfx_d3d/r_gfx.h",
+   "line": 506
+  },
+  {
+   "struct": "GfxLightmapArray",
+   "size": 12,
+   "expected": 12,
+   "file": "src/gfx_d3d/r_gfx.h",
+   "line": 518
+  },
+  {
+   "struct": "dmaterial_t",
+   "size": 72,
+   "expected": 72,
+   "file": "src/gfx_d3d/r_material.h",
+   "line": 72
+  },
+  {
+   "struct": "MaterialInfo",
+   "size": 40,
+   "expected": 40,
+   "file": "src/gfx_d3d/r_material.h",
+   "line": 79
+  },
+  {
+   "struct": "MaterialStreamRouting",
+   "size": 2,
+   "expected": 2,
+   "file": "src/gfx_d3d/r_material.h",
+   "line": 109
+  },
+  {
+   "struct": "MaterialVertexStreamRouting",
+   "size": 104,
+   "expected": 104,
+   "file": "src/gfx_d3d/r_material.h",
+   "line": 117
+  },
+  {
+   "struct": "MaterialVertexDeclaration",
+   "size": 108,
+   "expected": 108,
+   "file": "src/gfx_d3d/r_material.h",
+   "line": 123
+  },
+  {
+   "struct": "GfxVertexShaderLoadDef",
+   "size": 8,
+   "expected": 8,
+   "file": "src/gfx_d3d/r_material.h",
+   "line": 132
+  },
+  {
+   "struct": "MaterialVertexShaderProgram",
+   "size": 12,
+   "expected": 12,
+   "file": "src/gfx_d3d/r_material.h",
+   "line": 140
+  },
+  {
+   "struct": "MaterialVertexShader",
+   "size": 16,
+   "expected": 16,
+   "file": "src/gfx_d3d/r_material.h",
+   "line": 146
+  },
+  {
+   "struct": "GfxPixelShaderLoadDef",
+   "size": 8,
+   "expected": 8,
+   "file": "src/gfx_d3d/r_material.h",
+   "line": 152
+  },
+  {
+   "struct": "MaterialPixelShaderProgram",
+   "size": 12,
+   "expected": 12,
+   "file": "src/gfx_d3d/r_material.h",
+   "line": 160
+  },
+  {
+   "struct": "MaterialPixelShader",
+   "size": 16,
+   "expected": 16,
+   "file": "src/gfx_d3d/r_material.h",
+   "line": 166
+  },
+  {
+   "struct": "MaterialArgumentCodeConst",
+   "size": 4,
+   "expected": 4,
+   "file": "src/gfx_d3d/r_material.h",
+   "line": 172
+  },
+  {
+   "struct": "MaterialArgumentDef",
+   "size": 4,
+   "expected": 4,
+   "file": "src/gfx_d3d/r_material.h",
+   "line": 180
+  },
+  {
+   "struct": "MaterialShaderArgument",
+   "size": 8,
+   "expected": 8,
+   "file": "src/gfx_d3d/r_material.h",
+   "line": 188
+  },
+  {
+   "struct": "MaterialPass",
+   "size": 20,
+   "expected": 20,
+   "file": "src/gfx_d3d/r_material.h",
+   "line": 196
+  },
+  {
+   "struct": "MaterialTechnique",
+   "size": 28,
+   "expected": 28,
+   "file": "src/gfx_d3d/r_material.h",
+   "line": 220
+  },
+  {
+   "struct": "MaterialTechniqueSet",
+   "size": 528,
+   "expected": 528,
+   "file": "src/gfx_d3d/r_material.h",
+   "line": 228
+  },
+  {
+   "struct": "GfxImageLoadDef",
+   "size": 16,
+   "expected": 16,
+   "file": "src/gfx_d3d/r_material.h",
+   "line": 238
+  },
+  {
+   "struct": "GfxTexture",
+   "size": 4,
+   "expected": 4,
+   "file": "src/gfx_d3d/r_material.h",
+   "line": 252
+  },
+  {
+   "struct": "Picmip",
+   "size": 2,
+   "expected": 2,
+   "file": "src/gfx_d3d/r_material.h",
+   "line": 261
+  },
+  {
+   "struct": "CardMemory",
+   "size": 8,
+   "expected": 8,
+   "file": "src/gfx_d3d/r_material.h",
+   "line": 267
+  },
+  {
+   "struct": "GfxImage",
+   "size": 52,
+   "expected": 52,
+   "file": "src/gfx_d3d/r_material.h",
+   "line": 289
+  },
+  {
+   "struct": "WaterWritable",
+   "size": 4,
+   "expected": 4,
+   "file": "src/gfx_d3d/r_material.h",
+   "line": 317
+  },
+  {
+   "struct": "water_t",
+   "size": 68,
+   "expected": 68,
+   "file": "src/gfx_d3d/r_material.h",
+   "line": 322
+  },
+  {
+   "struct": "MaterialTextureDefInfo",
+   "size": 4,
+   "expected": 4,
+   "file": "src/gfx_d3d/r_material.h",
+   "line": 343
+  },
+  {
+   "struct": "MaterialTextureDef",
+   "size": 16,
+   "expected": 16,
+   "file": "src/gfx_d3d/r_material.h",
+   "line": 349
+  },
+  {
+   "struct": "MaterialConstantDef",
+   "size": 32,
+   "expected": 32,
+   "file": "src/gfx_d3d/r_material.h",
+   "line": 361
+  },
+  {
+   "struct": "GfxStateBits",
+   "size": 8,
+   "expected": 8,
+   "file": "src/gfx_d3d/r_material.h",
+   "line": 368
+  },
+  {
+   "struct": "Material",
+   "size": 192,
+   "expected": 192,
+   "file": "src/gfx_d3d/r_material.h",
+   "line": 373
+  },
+  {
+   "struct": "MaterialMemory",
+   "size": 8,
+   "expected": 8,
+   "file": "src/gfx_d3d/r_material.h",
+   "line": 415
+  },
+  {
+   "struct": "XModelLodInfo",
+   "size": 32,
+   "expected": 32,
+   "file": "src/xanim/xmodel.h",
+   "line": 54
+  },
+  {
+   "struct": "XModelCollTri_s",
+   "size": 48,
+   "expected": 48,
+   "file": "src/xanim/xmodel.h",
+   "line": 72
+  },
+  {
+   "struct": "XModelCollSurf_s",
+   "size": 44,
+   "expected": 44,
+   "file": "src/xanim/xmodel.h",
+   "line": 79
+  },
+  {
+   "struct": "XModelHighMipBounds",
+   "size": 16,
+   "expected": 16,
+   "file": "src/xanim/xmodel.h",
+   "line": 90
+  },
+  {
+   "struct": "XModelStreamInfo",
+   "size": 4,
+   "expected": 4,
+   "file": "src/xanim/xmodel.h",
+   "line": 96
+  },
+  {
+   "struct": "XBoneInfo",
+   "size": 44,
+   "expected": 44,
+   "file": "src/xanim/xmodel.h",
+   "line": 101
+  },
+  {
+   "struct": "XModel",
+   "size": 252,
+   "expected": 252,
+   "file": "src/xanim/xmodel.h",
+   "line": 112
+  },
+  {
+   "struct": "XModelPiece",
+   "size": 16,
+   "expected": 16,
+   "file": "src/xanim/xmodel.h",
+   "line": 202
+  },
+  {
+   "struct": "XModelPieces",
+   "size": 12,
+   "expected": 12,
+   "file": "src/xanim/xmodel.h",
+   "line": 208
+  },
+  {
+   "struct": "RawFile",
+   "size": 12,
+   "expected": 12,
+   "file": "src/database/db_registry.h",
+   "line": 26
+  },
+  {
+   "struct": "XAsset",
+   "size": 8,
+   "expected": 8,
+   "file": "src/database/db_registry.h",
+   "line": 39
+  },
+  {
+   "struct": "ScriptStringList",
+   "size": 8,
+   "expected": 8,
+   "file": "src/database/db_registry.h",
+   "line": 45
+  },
+  {
+   "struct": "XAssetList",
+   "size": 16,
+   "expected": 16,
+   "file": "src/database/db_registry.h",
+   "line": 51
+  },
+  {
+   "struct": "DObjAnimMat",
+   "size": 32,
+   "expected": 32,
+   "file": "src/xanim/dobj.h",
+   "line": 40
+  },
+  {
+   "struct": "cbrushside_t",
+   "size": 12,
+   "expected": 12,
+   "file": "src/qcommon/cm_trace.h",
+   "line": 169
+  },
+  {
+   "struct": "cLeaf_s",
+   "size": 44,
+   "expected": 44,
+   "file": "src/qcommon/cm_trace.h",
+   "line": 180
+  },
+  {
+   "struct": "cmodel_t",
+   "size": 72,
+   "expected": 72,
+   "file": "src/qcommon/cm_trace.h",
+   "line": 196
+  },
+  {
+   "struct": "cLeafBrushNodeLeaf_t",
+   "size": 4,
+   "expected": 4,
+   "file": "src/qcommon/cm_trace.h",
+   "line": 206
+  },
+  {
+   "struct": "cLeafBrushNodeChildren_t",
+   "size": 12,
+   "expected": 12,
+   "file": "src/qcommon/cm_trace.h",
+   "line": 211
+  },
+  {
+   "struct": "cLeafBrushNodeData_t",
+   "size": 12,
+   "expected": 12,
+   "file": "src/qcommon/cm_trace.h",
+   "line": 218
+  },
+  {
+   "struct": "cLeafBrushNode_s",
+   "size": 20,
+   "expected": 20,
+   "file": "src/qcommon/cm_trace.h",
+   "line": 224
+  },
+  {
+   "struct": "cbrush_t",
+   "size": 96,
+   "expected": 96,
+   "file": "src/qcommon/cm_trace.h",
+   "line": 250
+  },
+  {
+   "struct": "cNode_t",
+   "size": 8,
+   "expected": 8,
+   "file": "src/qcommon/cm_trace.h",
+   "line": 286
+  },
+  {
+   "struct": "clipMap_t",
+   "size": 332,
+   "expected": 332,
+   "file": "src/qcommon/cm_trace.h",
+   "line": 292
+  },
+  {
+   "struct": "BrushWrapper",
+   "size": 96,
+   "expected": 96,
+   "file": "src/physics/phys_colgeom.h",
+   "line": 261
+  },
+  {
+   "struct": "PhysGeomInfo",
+   "size": 68,
+   "expected": 68,
+   "file": "src/physics/phys_colgeom.h",
+   "line": 275
+  },
+  {
+   "struct": "PhysGeomList",
+   "size": 12,
+   "expected": 12,
+   "file": "src/physics/phys_colgeom.h",
+   "line": 284
+  },
+  {
+   "struct": "CollisionBorder",
+   "size": 28,
+   "expected": 28,
+   "file": "src/physics/phys_colgeom.h",
+   "line": 409
+  },
+  {
+   "struct": "CollisionPartition",
+   "size": 20,
+   "expected": 20,
+   "file": "src/physics/phys_colgeom.h",
+   "line": 418
+  },
+  {
+   "struct": "CollisionAabbTreeIndex",
+   "size": 4,
+   "expected": 4,
+   "file": "src/physics/phys_traverse.h",
+   "line": 18
+  },
+  {
+   "struct": "CollisionAabbTree",
+   "size": 32,
+   "expected": 32,
+   "file": "src/physics/phys_traverse.h",
+   "line": 24
+  },
+  {
+   "struct": "PhysPreset",
+   "size": 84,
+   "expected": 84,
+   "file": "src/physics/physpreset_load_obj.h",
+   "line": 4
+  },
+  {
+   "struct": "flameTable",
+   "size": 476,
+   "expected": 476,
+   "file": "src/flame/flame_system.h",
+   "line": 95
+  },
+  {
+   "struct": "XAnimIndices",
+   "size": 4,
+   "expected": 4,
+   "file": "src/xanim/xanim.h",
+   "line": 17
+  },
+  {
+   "struct": "XAnimNotifyInfo",
+   "size": 8,
+   "expected": 8,
+   "file": "src/xanim/xanim.h",
+   "line": 25
+  },
+  {
+   "struct": "XAnimDynamicFrames",
+   "size": 4,
+   "expected": 4,
+   "file": "src/xanim/xanim.h",
+   "line": 33
+  },
+  {
+   "struct": "XAnimDynamicIndices",
+   "size": 2,
+   "expected": 2,
+   "file": "src/xanim/xanim.h",
+   "line": 40
+  },
+  {
+   "struct": "XAnimPartTransFrames",
+   "size": 32,
+   "expected": 32,
+   "file": "src/xanim/xanim.h",
+   "line": 47
+  },
+  {
+   "struct": "XAnimPartTransData",
+   "size": 32,
+   "expected": 32,
+   "file": "src/xanim/xanim.h",
+   "line": 57
+  },
+  {
+   "struct": "XAnimPartTrans",
+   "size": 36,
+   "expected": 36,
+   "file": "src/xanim/xanim.h",
+   "line": 63
+  },
+  {
+   "struct": "XAnimDeltaPartQuatDataFrames",
+   "size": 8,
+   "expected": 8,
+   "file": "src/xanim/xanim.h",
+   "line": 71
+  },
+  {
+   "struct": "XAnimDeltaPartQuatData",
+   "size": 8,
+   "expected": 8,
+   "file": "src/xanim/xanim.h",
+   "line": 79
+  },
+  {
+   "struct": "XAnimDeltaPartQuat",
+   "size": 12,
+   "expected": 12,
+   "file": "src/xanim/xanim.h",
+   "line": 85
+  },
+  {
+   "struct": "XAnimDeltaPart",
+   "size": 8,
+   "expected": 8,
+   "file": "src/xanim/xanim.h",
+   "line": 93
+  },
+  {
+   "struct": "XAnimParts",
+   "size": 104,
+   "expected": 104,
+   "file": "src/xanim/xanim.h",
+   "line": 99
+  },
+  {
+   "struct": "XSurfaceVertexInfo",
+   "size": 16,
+   "expected": 16,
+   "file": "src/xanim/xanim.h",
+   "line": 180
+  },
+  {
+   "struct": "XSurfaceCollisionAabb",
+   "size": 12,
+   "expected": 12,
+   "file": "src/xanim/xanim.h",
+   "line": 187
+  },
+  {
+   "struct": "XSurfaceCollisionNode",
+   "size": 16,
+   "expected": 16,
+   "file": "src/xanim/xanim.h",
+   "line": 193
+  },
+  {
+   "struct": "XSurfaceCollisionLeaf",
+   "size": 2,
+   "expected": 2,
+   "file": "src/xanim/xanim.h",
+   "line": 200
+  },
+  {
+   "struct": "XSurfaceCollisionTree",
+   "size": 40,
+   "expected": 40,
+   "file": "src/xanim/xanim.h",
+   "line": 205
+  },
+  {
+   "struct": "XRigidVertList",
+   "size": 12,
+   "expected": 12,
+   "file": "src/xanim/xanim.h",
+   "line": 215
+  },
+  {
+   "struct": "GfxPackedVertex",
+   "size": 32,
+   "expected": 32,
+   "file": "src/xanim/xanim.h",
+   "line": 227
+  },
+  {
+   "struct": "XSurface",
+   "size": 68,
+   "expected": 68,
+   "file": "src/xanim/xanim.h",
+   "line": 249
+  },
+  {
+   "struct": "Collmap",
+   "size": 4,
+   "expected": 4,
+   "file": "src/xanim/xanim.h",
+   "line": 267
+  },
+  {
+   "struct": "snd_radverb",
+   "size": 96,
+   "expected": 96,
+   "file": "src/sound/snd_radverb.h",
+   "line": 3
+  },
+  {
+   "struct": "snd_asset",
+   "size": 56,
+   "expected": 56,
+   "file": "src/sound/snd.h",
+   "line": 86
+  },
+  {
+   "struct": "LoadedSound",
+   "size": 60,
+   "expected": 60,
+   "file": "src/sound/snd.h",
+   "line": 105
+  },
+  {
+   "struct": "PrimedSound",
+   "size": 12,
+   "expected": 12,
+   "file": "src/sound/snd.h",
+   "line": 111
+  },
+  {
+   "struct": "StreamedSound",
+   "size": 8,
+   "expected": 8,
+   "file": "src/sound/snd.h",
+   "line": 118
+  },
+  {
+   "struct": "SoundFileRef",
+   "size": 4,
+   "expected": 4,
+   "file": "src/sound/snd.h",
+   "line": 124
+  },
+  {
+   "struct": "SoundFile",
+   "size": 8,
+   "expected": 8,
+   "file": "src/sound/snd.h",
+   "line": 131
+  },
+  {
+   "struct": "snd_alias_t",
+   "size": 84,
+   "expected": 84,
+   "file": "src/sound/snd.h",
+   "line": 141
+  },
+  {
+   "struct": "snd_alias_list_t",
+   "size": 20,
+   "expected": 20,
+   "file": "src/sound/snd.h",
+   "line": 187
+  },
+  {
+   "struct": "snd_curve",
+   "size": 100,
+   "expected": 100,
+   "file": "src/sound/snd.h",
+   "line": 358
+  },
+  {
+   "struct": "snd_group",
+   "size": 80,
+   "expected": 80,
+   "file": "src/sound/snd.h",
+   "line": 389
+  },
+  {
+   "struct": "snd_pan",
+   "size": 60,
+   "expected": 60,
+   "file": "src/sound/snd.h",
+   "line": 401
+  },
+  {
+   "struct": "snd_snapshot_group",
+   "size": 32,
+   "expected": 32,
+   "file": "src/sound/snd.h",
+   "line": 414
+  },
+  {
+   "struct": "snd_context",
+   "size": 40,
+   "expected": 40,
+   "file": "src/sound/snd.h",
+   "line": 420
+  },
+  {
+   "struct": "snd_master",
+   "size": 176,
+   "expected": 176,
+   "file": "src/sound/snd.h",
+   "line": 428
+  },
+  {
+   "struct": "SndDriverGlobals",
+   "size": 52,
+   "expected": 52,
+   "file": "src/sound/snd.h",
+   "line": 470
+  },
+  {
+   "struct": "snd_snapshot",
+   "size": 348,
+   "expected": 348,
+   "file": "src/sound/snd.h",
+   "line": 540
+  },
+  {
+   "struct": "SndIndexEntry",
+   "size": 4,
+   "expected": 4,
+   "file": "src/sound/snd_bank.h",
+   "line": 10
+  },
+  {
+   "struct": "SndBank",
+   "size": 40,
+   "expected": 40,
+   "file": "src/sound/snd_bank.h",
+   "line": 16
+  },
+  {
+   "struct": "SndPatch",
+   "size": 20,
+   "expected": 20,
+   "file": "src/sound/snd_bank.h",
+   "line": 30
+  },
+  {
+   "struct": "FxSpawnDefLooping",
+   "size": 8,
+   "expected": 8,
+   "file": "src/gfx_d3d/fxprimitives.h",
+   "line": 41
+  },
+  {
+   "struct": "FxIntRange",
+   "size": 8,
+   "expected": 8,
+   "file": "src/gfx_d3d/fxprimitives.h",
+   "line": 48
+  },
+  {
+   "struct": "FxSpawnDefOneShot",
+   "size": 8,
+   "expected": 8,
+   "file": "src/gfx_d3d/fxprimitives.h",
+   "line": 57
+  },
+  {
+   "struct": "FxSpawnDef",
+   "size": 8,
+   "expected": 8,
+   "file": "src/gfx_d3d/fxprimitives.h",
+   "line": 63
+  },
+  {
+   "struct": "FxFloatRange",
+   "size": 8,
+   "expected": 8,
+   "file": "src/gfx_d3d/fxprimitives.h",
+   "line": 69
+  },
+  {
+   "struct": "FxElemAtlas",
+   "size": 8,
+   "expected": 8,
+   "file": "src/gfx_d3d/fxprimitives.h",
+   "line": 76
+  },
+  {
+   "struct": "FxElemVec3Range",
+   "size": 24,
+   "expected": 24,
+   "file": "src/gfx_d3d/fxprimitives.h",
+   "line": 87
+  },
+  {
+   "struct": "FxElemVelStateInFrame",
+   "size": 48,
+   "expected": 48,
+   "file": "src/gfx_d3d/fxprimitives.h",
+   "line": 94
+  },
+  {
+   "struct": "FxElemVelStateSample",
+   "size": 96,
+   "expected": 96,
+   "file": "src/gfx_d3d/fxprimitives.h",
+   "line": 101
+  },
+  {
+   "struct": "FxElemVisualState",
+   "size": 24,
+   "expected": 24,
+   "file": "src/gfx_d3d/fxprimitives.h",
+   "line": 107
+  },
+  {
+   "struct": "FxElemVisStateSample",
+   "size": 48,
+   "expected": 48,
+   "file": "src/gfx_d3d/fxprimitives.h",
+   "line": 118
+  },
+  {
+   "struct": "FxElemMarkVisuals",
+   "size": 8,
+   "expected": 8,
+   "file": "src/gfx_d3d/fxprimitives.h",
+   "line": 124
+  },
+  {
+   "struct": "FxEffectDefRef",
+   "size": 4,
+   "expected": 4,
+   "file": "src/gfx_d3d/fxprimitives.h",
+   "line": 129
+  },
+  {
+   "struct": "FxElemVisuals",
+   "size": 4,
+   "expected": 4,
+   "file": "src/gfx_d3d/fxprimitives.h",
+   "line": 136
+  },
+  {
+   "struct": "FxElemDefVisuals",
+   "size": 4,
+   "expected": 4,
+   "file": "src/gfx_d3d/fxprimitives.h",
+   "line": 146
+  },
+  {
+   "struct": "FxTrailVertex",
+   "size": 20,
+   "expected": 20,
+   "file": "src/gfx_d3d/fxprimitives.h",
+   "line": 153
+  },
+  {
+   "struct": "FxTrailDef",
+   "size": 28,
+   "expected": 28,
+   "file": "src/gfx_d3d/fxprimitives.h",
+   "line": 160
+  },
+  {
+   "struct": "FxBillboardTrim",
+   "size": 8,
+   "expected": 8,
+   "file": "src/gfx_d3d/fxprimitives.h",
+   "line": 181
+  },
+  {
+   "struct": "FxElemDefUnion",
+   "size": 8,
+   "expected": 8,
+   "file": "src/gfx_d3d/fxprimitives.h",
+   "line": 187
+  },
+  {
+   "struct": "FxElemSpawnSound",
+   "size": 4,
+   "expected": 4,
+   "file": "src/gfx_d3d/fxprimitives.h",
+   "line": 193
+  },
+  {
+   "struct": "FxElemDef",
+   "size": 292,
+   "expected": 292,
+   "file": "src/gfx_d3d/fxprimitives.h",
+   "line": 199
+  },
+  {
+   "struct": "FxEffectDef",
+   "size": 60,
+   "expected": 60,
+   "file": "src/gfx_d3d/fxprimitives.h",
+   "line": 253
+  },
+  {
+   "struct": "PhysConstraint",
+   "size": 168,
+   "expected": 168,
+   "file": "src/physics/physconstraints_load_obj.h",
+   "line": 29
+  },
+  {
+   "struct": "PhysConstraints",
+   "size": 2696,
+   "expected": 2696,
+   "file": "src/physics/physconstraints_load_obj.h",
+   "line": 68
+  },
+  {
+   "struct": "SentientHandle",
+   "size": 4,
+   "expected": 4,
+   "file": "src/game/enthandle.h",
+   "line": 24
+  },
+  {
+   "struct": "pathnode_dynamic_t",
+   "size": 32,
+   "expected": 32,
+   "file": "src/game/pathnode.h",
+   "line": 87
+  },
+  {
+   "struct": "pathlink_s",
+   "size": 12,
+   "expected": 12,
+   "file": "src/game/pathnode.h",
+   "line": 99
+  },
+  {
+   "struct": "pathnode_constant_t",
+   "size": 68,
+   "expected": 68,
+   "file": "src/game/pathnode.h",
+   "line": 112
+  },
+  {
+   "struct": "pathnode_transient_t",
+   "size": 28,
+   "expected": 28,
+   "file": "src/game/pathnode.h",
+   "line": 136
+  },
+  {
+   "struct": "pathnode_t",
+   "size": 128,
+   "expected": 128,
+   "file": "src/game/pathnode.h",
+   "line": 148
+  },
+  {
+   "struct": "pathbasenode_t",
+   "size": 16,
+   "expected": 16,
+   "file": "src/game/pathnode.h",
+   "line": 167
+  },
+  {
+   "struct": "pathnode_tree_nodes_t",
+   "size": 8,
+   "expected": 8,
+   "file": "src/game/pathnode.h",
+   "line": 182
+  },
+  {
+   "struct": "pathnode_tree_info_t",
+   "size": 8,
+   "expected": 8,
+   "file": "src/game/pathnode.h",
+   "line": 188
+  },
+  {
+   "struct": "pathnode_tree_t",
+   "size": 16,
+   "expected": 16,
+   "file": "src/game/pathnode.h",
+   "line": 194
+  },
+  {
+   "struct": "DynEntityColl",
+   "size": 32,
+   "expected": 32,
+   "file": "src/DynEntity/DynEntity_coll.h",
+   "line": 16
+  },
+  {
+   "struct": "DynEntityPose",
+   "size": 32,
+   "expected": 32,
+   "file": "src/DynEntity/DynEntity_client.h",
+   "line": 47
+  },
+  {
+   "struct": "DynEntityDef",
+   "size": 84,
+   "expected": 84,
+   "file": "src/DynEntity/DynEntity_client.h",
+   "line": 53
+  },
+  {
+   "struct": "DynEntityClient",
+   "size": 20,
+   "expected": 20,
+   "file": "src/DynEntity/DynEntity_client.h",
+   "line": 73
+  },
+  {
+   "struct": "DynEntityServer",
+   "size": 8,
+   "expected": 8,
+   "file": "src/DynEntity/DynEntity_load_obj.h",
+   "line": 70
+  },
+  {
+   "struct": "GfxWorldDpvsDynamic",
+   "size": 48,
+   "expected": 48,
+   "file": "src/gfx_d3d/r_dpvs_dynmodel.h",
+   "line": 4
+  },
+  {
+   "struct": "sunflare_t",
+   "size": 96,
+   "expected": 96,
+   "file": "src/gfx_d3d/r_sky.h",
+   "line": 8
+  },
+  {
+   "struct": "GfxWorldLodChain",
+   "size": 24,
+   "expected": 24,
+   "file": "src/gfx_d3d/r_world_lod.h",
+   "line": 4
+  },
+  {
+   "struct": "GfxWorldLodInfo",
+   "size": 12,
+   "expected": 12,
+   "file": "src/gfx_d3d/r_world_lod.h",
+   "line": 28
+  },
+  {
+   "struct": "GfxHeroLight",
+   "size": 56,
+   "expected": 56,
+   "file": "src/gfx_d3d/r_pointlights.h",
+   "line": 8
+  },
+  {
+   "struct": "GfxHeroLightTree",
+   "size": 24,
+   "expected": 24,
+   "file": "src/gfx_d3d/r_pointlights.h",
+   "line": 21
+  },
+  {
+   "struct": "GfxCompressedLightGridColors",
+   "size": 168,
+   "expected": 168,
+   "file": "src/gfx_d3d/rb_light.h",
+   "line": 19
+  },
+  {
+   "struct": "GfxLightGridEntry",
+   "size": 4,
+   "expected": 4,
+   "file": "src/gfx_d3d/rb_light.h",
+   "line": 24
+  },
+  {
+   "struct": "GfxLightGrid",
+   "size": 56,
+   "expected": 56,
+   "file": "src/gfx_d3d/rb_light.h",
+   "line": 44
+  },
+  {
+   "struct": "GfxShadowGeometry",
+   "size": 12,
+   "expected": 12,
+   "file": "src/gfx_d3d/r_bsp.h",
+   "line": 11
+  },
+  {
+   "struct": "GfxStreamingAabbTree",
+   "size": 32,
+   "expected": 32,
+   "file": "src/gfx_d3d/r_bsp.h",
+   "line": 19
+  },
+  {
+   "struct": "GfxWorldStreamInfo",
+   "size": 16,
+   "expected": 16,
+   "file": "src/gfx_d3d/r_bsp.h",
+   "line": 29
+  },
+  {
+   "struct": "GfxWorldSunColor",
+   "size": 108,
+   "expected": 108,
+   "file": "src/gfx_d3d/r_bsp.h",
+   "line": 39
+  },
+  {
+   "struct": "SunLightParseParams",
+   "size": 180,
+   "expected": 180,
+   "file": "src/gfx_d3d/r_bsp.h",
+   "line": 53
+  },
+  {
+   "struct": "GfxLightCorona",
+   "size": 32,
+   "expected": 32,
+   "file": "src/gfx_d3d/r_bsp.h",
+   "line": 61
+  },
+  {
+   "struct": "GfxShadowMapVolume",
+   "size": 16,
+   "expected": 16,
+   "file": "src/gfx_d3d/r_bsp.h",
+   "line": 69
+  },
+  {
+   "struct": "GfxVolumePlane",
+   "size": 16,
+   "expected": 16,
+   "file": "src/gfx_d3d/r_bsp.h",
+   "line": 77
+  },
+  {
+   "struct": "GfxExposureVolume",
+   "size": 24,
+   "expected": 24,
+   "file": "src/gfx_d3d/r_bsp.h",
+   "line": 82
+  },
+  {
+   "struct": "GfxSkyDynamicIntensity",
+   "size": 16,
+   "expected": 16,
+   "file": "src/gfx_d3d/r_bsp.h",
+   "line": 92
+  },
+  {
+   "struct": "GfxStaticModelInst",
+   "size": 40,
+   "expected": 40,
+   "file": "src/gfx_d3d/r_bsp.h",
+   "line": 100
+  },
+  {
+   "struct": "GfxCullGroup",
+   "size": 32,
+   "expected": 32,
+   "file": "src/gfx_d3d/r_bsp.h",
+   "line": 108
+  },
+  {
+   "struct": "GfxPackedPlacement",
+   "size": 52,
+   "expected": 52,
+   "file": "src/gfx_d3d/r_bsp.h",
+   "line": 116
+  },
+  {
+   "struct": "GfxStaticModelDrawInst",
+   "size": 76,
+   "expected": 76,
+   "file": "src/gfx_d3d/r_bsp.h",
+   "line": 123
+  },
+  {
+   "struct": "GfxWorldDpvsStatic",
+   "size": 112,
+   "expected": 112,
+   "file": "src/gfx_d3d/r_bsp.h",
+   "line": 135
+  },
+  {
+   "struct": "GfxWorldDpvsPlanes",
+   "size": 16,
+   "expected": 16,
+   "file": "src/gfx_d3d/r_bsp.h",
+   "line": 176
+  },
+  {
+   "struct": "GfxAabbTree",
+   "size": 40,
+   "expected": 40,
+   "file": "src/gfx_d3d/r_bsp.h",
+   "line": 193
+  },
+  {
+   "struct": "GfxCell",
+   "size": 56,
+   "expected": 56,
+   "file": "src/gfx_d3d/r_bsp.h",
+   "line": 207
+  },
+  {
+   "struct": "GfxWorldVertexData",
+   "size": 8,
+   "expected": 8,
+   "file": "src/gfx_d3d/r_bsp.h",
+   "line": 224
+  },
+  {
+   "struct": "GfxWorldVertexLayerData",
+   "size": 8,
+   "expected": 8,
+   "file": "src/gfx_d3d/r_bsp.h",
+   "line": 230
+  },
+  {
+   "struct": "GfxWorldDraw",
+   "size": 192,
+   "expected": 192,
+   "file": "src/gfx_d3d/r_bsp.h",
+   "line": 238
+  },
+  {
+   "struct": "GfxWaterBuffer",
+   "size": 8,
+   "expected": 8,
+   "file": "src/gfx_d3d/r_bsp.h",
+   "line": 273
+  },
+  {
+   "struct": "Occluder",
+   "size": 68,
+   "expected": 68,
+   "file": "src/gfx_d3d/r_bsp.h",
+   "line": 279
+  },
+  {
+   "struct": "GfxOutdoorBounds",
+   "size": 24,
+   "expected": 24,
+   "file": "src/gfx_d3d/r_bsp.h",
+   "line": 286
+  },
+  {
+   "struct": "GfxWorld",
+   "size": 1084,
+   "expected": 1084,
+   "file": "src/gfx_d3d/r_bsp.h",
+   "line": 292
+  },
+  {
+   "struct": "DpvsPlane",
+   "size": 20,
+   "expected": 20,
+   "file": "src/gfx_d3d/r_dpvs.h",
+   "line": 28
+  },
+  {
+   "struct": "GfxPortalWritable",
+   "size": 12,
+   "expected": 12,
+   "file": "src/gfx_d3d/r_dpvs.h",
+   "line": 43
+  },
+  {
+   "struct": "GfxPortal",
+   "size": 68,
+   "expected": 68,
+   "file": "src/gfx_d3d/r_dpvs.h",
+   "line": 53
+  },
+  {
+   "struct": "DestructibleStage",
+   "size": 48,
+   "expected": 48,
+   "file": "src/physics/destructible.h",
+   "line": 15
+  },
+  {
+   "struct": "DestructiblePiece",
+   "size": 312,
+   "expected": 312,
+   "file": "src/physics/destructible.h",
+   "line": 31
+  },
+  {
+   "struct": "DestructibleDef",
+   "size": 24,
+   "expected": 24,
+   "file": "src/physics/destructible.h",
+   "line": 55
+  },
+  {
+   "struct": "WeaponDef",
+   "size": 2056,
+   "expected": 2056,
+   "file": "src/bgame/bg_weapons.h",
+   "line": 307
+  },
+  {
+   "struct": "WeaponVariantDef",
+   "size": 228,
+   "expected": 228,
+   "file": "src/bgame/bg_weapons.h",
+   "line": 852
+  },
+  {
+   "struct": "StringTableCell",
+   "size": 8,
+   "expected": 8,
+   "file": "src/universal/com_stringtable.h",
+   "line": 4
+  },
+  {
+   "struct": "StringTable",
+   "size": 20,
+   "expected": 20,
+   "file": "src/universal/com_stringtable.h",
+   "line": 10
+  },
+  {
+   "struct": "ddlEnumDef_t",
+   "size": 12,
+   "expected": 12,
+   "file": "src/ddl/ddl_api.h",
+   "line": 4
+  },
+  {
+   "struct": "ddlMemberDef_t",
+   "size": 48,
+   "expected": 48,
+   "file": "src/ddl/ddl_api.h",
+   "line": 20
+  },
+  {
+   "struct": "ddlStructDef_t",
+   "size": 16,
+   "expected": 16,
+   "file": "src/ddl/ddl_api.h",
+   "line": 36
+  },
+  {
+   "struct": "ddlDef_t",
+   "size": 28,
+   "expected": 28,
+   "file": "src/ddl/ddl_api.h",
+   "line": 44
+  },
+  {
+   "struct": "ddlRoot_t",
+   "size": 8,
+   "expected": 8,
+   "file": "src/ddl/ddl_api.h",
+   "line": 69
+  },
+  {
+   "struct": "BModelDrawInfo",
+   "size": 2,
+   "expected": 2,
+   "file": "src/gfx_d3d/r_scene.h",
+   "line": 14
+  },
+  {
+   "struct": "XModelDrawInfo",
+   "size": 4,
+   "expected": 4,
+   "file": "src/gfx_d3d/r_scene.h",
+   "line": 96
+  },
+  {
+   "struct": "GfxSceneDynModel",
+   "size": 6,
+   "expected": 6,
+   "file": "src/gfx_d3d/r_scene.h",
+   "line": 374
+  },
+  {
+   "struct": "GfxSceneDynBrush",
+   "size": 4,
+   "expected": 4,
+   "file": "src/gfx_d3d/r_scene.h",
+   "line": 380
+  },
+  {
+   "struct": "ComPrimaryLight",
+   "size": 220,
+   "expected": 220,
+   "file": "src/gfx_d3d/r_primarylights.h",
+   "line": 8
+  },
+  {
+   "struct": "GfxLightRegionAxis",
+   "size": 20,
+   "expected": 20,
+   "file": "src/gfx_d3d/r_primarylights.h",
+   "line": 60
+  },
+  {
+   "struct": "GfxLightRegionHull",
+   "size": 80,
+   "expected": 80,
+   "file": "src/gfx_d3d/r_primarylights.h",
+   "line": 67
+  },
+  {
+   "struct": "GfxLightRegion",
+   "size": 8,
+   "expected": 8,
+   "file": "src/gfx_d3d/r_primarylights.h",
+   "line": 75
+  },
+  {
+   "struct": "ComWaterHeader",
+   "size": 16,
+   "expected": 16,
+   "file": "src/qcommon/com_bsp.h",
+   "line": 5
+  },
+  {
+   "struct": "ComWaterCell",
+   "size": 8,
+   "expected": 8,
+   "file": "src/qcommon/com_bsp.h",
+   "line": 17
+  },
+  {
+   "struct": "ComBurnableHeader",
+   "size": 16,
+   "expected": 16,
+   "file": "src/qcommon/com_bsp.h",
+   "line": 30
+  },
+  {
+   "struct": "ComBurnableSample",
+   "size": 1,
+   "expected": 1,
+   "file": "src/qcommon/com_bsp.h",
+   "line": 42
+  },
+  {
+   "struct": "ComBurnableCell",
+   "size": 12,
+   "expected": 12,
+   "file": "src/qcommon/com_bsp.h",
+   "line": 47
+  },
+  {
+   "struct": "ComWorld",
+   "size": 64,
+   "expected": 64,
+   "file": "src/qcommon/com_bsp.h",
+   "line": 54
+  },
+  {
+   "struct": "par_t",
+   "size": 40,
+   "expected": 40,
+   "file": "src/physics/rope.h",
+   "line": 38
+  },
+  {
+   "struct": "constraint_t",
+   "size": 28,
+   "expected": 28,
+   "file": "src/physics/rope.h",
+   "line": 46
+  },
+  {
+   "struct": "rope_frame_verts_t",
+   "size": 604,
+   "expected": 604,
+   "file": "src/physics/rope.h",
+   "line": 58
+  },
+  {
+   "struct": "rope_client_verts_t",
+   "size": 1212,
+   "expected": 1212,
+   "file": "src/physics/rope.h",
+   "line": 64
+  },
+  {
+   "struct": "rope_t",
+   "size": 3188,
+   "expected": 3188,
+   "file": "src/physics/rope.h",
+   "line": 70
+  },
+  {
+   "struct": "GlassDef",
+   "size": 60,
+   "expected": 60,
+   "file": "src/glass/glass.h",
+   "line": 29
+  },
+  {
+   "struct": "Glass",
+   "size": 124,
+   "expected": 124,
+   "file": "src/glass/glass.h",
+   "line": 48
+  },
+  {
+   "struct": "Glasses",
+   "size": 56,
+   "expected": 56,
+   "file": "src/glass/glass.h",
+   "line": 68
+  },
+  {
+   "struct": "GfxReflectionProbeVolumeData",
+   "size": 96,
+   "expected": 96,
+   "file": "src/gfx_d3d/r_reflection_probe.h",
+   "line": 6
+  },
+  {
+   "struct": "GfxReflectionProbe",
+   "size": 24,
+   "expected": 24,
+   "file": "src/gfx_d3d/r_reflection_probe.h",
+   "line": 11
+  },
+  {
+   "struct": "XGlobals",
+   "size": 40,
+   "expected": 40,
+   "file": "src/gfx_d3d/r_extracam.h",
+   "line": 36
+  },
+  {
+   "struct": "LocalizeEntry",
+   "size": 8,
+   "expected": 8,
+   "file": "src/stringed/stringed_hooks.h",
+   "line": 13
+  },
+  {
+   "struct": "FxImpactEntry",
+   "size": 140,
+   "expected": 140,
+   "file": "src/cgame/cg_effects_load_obj.h",
+   "line": 6
+  },
+  {
+   "struct": "FxImpactTable",
+   "size": 8,
+   "expected": 8,
+   "file": "src/cgame/cg_effects_load_obj.h",
+   "line": 12
+  },
+  {
+   "struct": "MapEnts",
+   "size": 12,
+   "expected": 12,
+   "file": "src/qcommon/cm_load_obj.h",
+   "line": 4
+  },
+  {
+   "struct": "PathData",
+   "size": 40,
+   "expected": 40,
+   "file": "src/game/g_bsp.h",
+   "line": 6
+  },
+  {
+   "struct": "GameWorldSp",
+   "size": 44,
+   "expected": 44,
+   "file": "src/game/g_bsp.h",
+   "line": 27
+  },
+  {
+   "struct": "GameWorldMp",
+   "size": 44,
+   "expected": 44,
+   "file": "src/game/g_bsp.h",
+   "line": 33
+  },
+  {
+   "struct": "cStaticModelWritable",
+   "size": 2,
+   "expected": 2,
+   "file": "src/qcommon/cm_staticmodel.h",
+   "line": 7
+  },
+  {
+   "struct": "cStaticModel_s",
+   "size": 80,
+   "expected": 80,
+   "file": "src/qcommon/cm_staticmodel.h",
+   "line": 12
+  }
+ ],
+ "mismatch": [],
+ "unannotated": [],
+ "missing": []
+}

@@ -1,0 +1,3 @@
+structs reachable from fastfile roots (engine-defined): 288
+pointer members -> Ptr32: 0   Direct3D members -> Handle32: 0   skipped: 0
+headers affected: 0

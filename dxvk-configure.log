@@ -1,0 +1,135 @@
+The Meson build system
+Version: 1.6.1
+Source dir: /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/dxvk
+Build dir: /home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/build-dxvk
+Build type: cross build
+Project name: dxvk
+Project version: 3.2.1
+C compiler for the host machine: /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android29-clang (clang 18.0.3 "Android (12470979, +pgo, +bolt, +lto, +mlgo, based on r522817c) clang version 18.0.3 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)")
+C linker for the host machine: /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android29-clang ld.lld 18.0.3
+C++ compiler for the host machine: /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android29-clang++ (clang 18.0.3 "Android (12470979, +pgo, +bolt, +lto, +mlgo, based on r522817c) clang version 18.0.3 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)")
+C++ linker for the host machine: /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android29-clang++ ld.lld 18.0.3
+C compiler for the build machine: cc (gcc 13.3.0 "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0")
+C linker for the build machine: cc ld.bfd 2.42
+C++ compiler for the build machine: c++ (gcc 13.3.0 "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0")
+C++ linker for the build machine: c++ ld.bfd 2.42
+Build machine cpu family: x86_64
+Build machine cpu: x86_64
+Host machine cpu family: aarch64
+Host machine cpu: aarch64
+Target machine cpu family: aarch64
+Target machine cpu: aarch64
+Found pkg-config: YES (/usr/bin/pkg-config) 1.8.1
+Found CMake: NO
+Run-time dependency libdisplay-info found: NO (tried pkgconfig and cmake)
+Looking for a fallback subproject for the dependency libdisplay-info
+
+Executing subproject libdisplay-info 
+
+libdisplay-info| Project name: libdisplay-info
+libdisplay-info| Project version: 0.5.0-dev
+libdisplay-info| C compiler for the host machine: /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android29-clang (clang 18.0.3 "Android (12470979, +pgo, +bolt, +lto, +mlgo, based on r522817c) clang version 18.0.3 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)")
+libdisplay-info| C linker for the host machine: /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android29-clang ld.lld 18.0.3
+libdisplay-info| C compiler for the build machine: cc (gcc 13.3.0 "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0")
+libdisplay-info| C linker for the build machine: cc ld.bfd 2.42
+libdisplay-info| Found pkg-config: YES (/usr/bin/pkg-config) 1.8.1
+libdisplay-info| Build-time dependency hwdata found: YES 0.379
+libdisplay-info| Program tool/gen-search-table.py found: YES (/home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/dxvk/subprojects/libdisplay-info/tool/gen-search-table.py)
+libdisplay-info| Library m found: YES
+libdisplay-info| Checking if "static array parameters" compiles: YES
+libdisplay-info| Checking for type "ssize_t" : YES
+libdisplay-info| Compiler for C supports arguments -Wundef: YES
+libdisplay-info| Compiler for C supports arguments -Wmissing-prototypes: YES
+libdisplay-info| Compiler for C supports arguments -Walloca: YES
+libdisplay-info| Compiler for C supports arguments -Wdeclaration-after-statement: YES
+libdisplay-info| Compiler for C supports arguments -Wconversion: YES
+libdisplay-info| Compiler for C supports arguments -Wno-unused-parameter: YES
+libdisplay-info| Compiler for C supports arguments -Wno-missing-field-initializers: YES
+libdisplay-info| Compiler for C supports arguments -Werror=implicit: YES
+libdisplay-info| Compiler for C supports link arguments -Wl,--version-script,/home/runner/work/bo1-Zom-Bees/bo1-Zom-Bees/dxvk/subprojects/libdisplay-info/libdisplay-info.map: YES
+libdisplay-info| Has header "getopt.h" : YES
+libdisplay-info| Build targets in project: 2
+libdisplay-info| Subproject libdisplay-info finished.
+
+Dependency libdisplay-info found: YES 0.5.0-dev (overridden)
+Program touch found: YES (/usr/bin/touch)
+Dependency sdl3 skipped: feature native_sdl3 disabled
+Run-time dependency sdl2 found: YES 2.32.8
+Dependency glfw3 skipped: feature native_glfw disabled
+dxvk/meson.build:170: WARNING: Project targets '>= 0.58' but uses feature introduced in '0.59.0': feature_option.allowed().
+dxvk/meson.build:173: WARNING: Project targets '>= 0.58' but uses feature introduced in '0.59.0': feature_option.allowed().
+
+Executing subproject dxbc-spirv 
+
+dxbc-spirv| Project name: dxbc-spirv
+dxbc-spirv| Project version: 0.1.0
+dxbc-spirv| C++ compiler for the host machine: /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android29-clang++ (clang 18.0.3 "Android (12470979, +pgo, +bolt, +lto, +mlgo, based on r522817c) clang version 18.0.3 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)")
+dxbc-spirv| C++ linker for the host machine: /usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android29-clang++ ld.lld 18.0.3
+dxbc-spirv| C++ compiler for the build machine: c++ (gcc 13.3.0 "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0")
+dxbc-spirv| C++ linker for the build machine: c++ ld.bfd 2.42
+dxbc-spirv| Build targets in project: 3
+dxbc-spirv| Subproject dxbc-spirv finished.
+
+Compiler for C++ supports arguments -msse: NO 
+Compiler for C++ supports arguments -msse2: NO 
+Compiler for C++ supports arguments -msse3: NO 
+Compiler for C++ supports arguments -mfpmath=sse: NO 
+Compiler for C++ supports arguments -Wimplicit-fallthrough: YES 
+Compiler for C++ supports arguments -Wno-missing-field-initializers: YES 
+Compiler for C++ supports arguments -Wno-unused-parameter: YES 
+Compiler for C++ supports arguments -Wno-misleading-indentation: YES 
+Compiler for C++ supports arguments -Wno-cast-function-type: YES 
+Compiler for C++ supports arguments -Wno-unused-private-field: YES 
+Compiler for C++ supports arguments -Wno-microsoft-exception-spec: YES 
+Compiler for C++ supports arguments -Wno-extern-c-compat: YES 
+Compiler for C++ supports arguments -Wno-unused-const-variable: YES 
+Compiler for C++ supports arguments -Wno-missing-braces: YES 
+Compiler for C++ supports arguments -DDXVK_WSI_SDL2: YES 
+Compiler for C supports arguments -msse: NO 
+Compiler for C supports arguments -msse2: NO 
+Compiler for C supports arguments -msse3: NO 
+Compiler for C supports arguments -mfpmath=sse: NO 
+Compiler for C supports arguments -Wimplicit-fallthrough: YES 
+Compiler for C supports arguments -Wno-missing-field-initializers: YES (cached)
+Compiler for C supports arguments -Wno-unused-parameter: YES (cached)
+Compiler for C supports arguments -Wno-misleading-indentation: YES 
+Compiler for C supports arguments -Wno-cast-function-type: YES 
+Compiler for C supports arguments -Wno-unused-private-field: YES 
+Compiler for C supports arguments -Wno-microsoft-exception-spec: YES 
+Compiler for C supports arguments -Wno-extern-c-compat: YES 
+Compiler for C supports arguments -Wno-unused-const-variable: YES 
+Compiler for C supports arguments -Wno-missing-braces: YES 
+Compiler for C supports arguments -DDXVK_WSI_SDL2: YES 
+Compiler for C++ supports link arguments -static-libgcc: YES 
+Compiler for C++ supports link arguments -static-libstdc++: YES 
+Compiler for C supports link arguments -static-libgcc: YES 
+Compiler for C supports link arguments -static-libstdc++: YES 
+Program glslang found: YES (/usr/bin/glslang)
+Configuring buildenv.h using configuration
+Run-time dependency threads found: YES
+Dependency threads found: YES unknown (cached)
+Build targets in project: 10
+WARNING: Project specifies a minimum meson_version '>= 0.58' but uses features which were added in newer versions:
+ * 0.59.0: {'feature_option.allowed()'}
+
+dxvk 3.2.1
+
+  Subprojects
+    dxbc-spirv     : YES
+    libdisplay-info: YES
+
+  User defined options
+    Cross files    : android-arm64.txt
+    buildtype      : release
+    enable_d3d10   : false
+    enable_d3d11   : false
+    enable_d3d8    : false
+    enable_d3d9    : true
+    enable_dxgi    : false
+    native_glfw    : disabled
+    native_sdl2    : enabled
+    native_sdl3    : disabled
+    native_wayland : disabled
+    native_xcb     : disabled
+
+Found ninja-1.13.2.git.kitware.jobserver-pipe-1 at /home/runner/.local/bin/ninja
