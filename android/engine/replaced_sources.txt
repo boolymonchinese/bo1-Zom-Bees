@@ -1,0 +1,4 @@
+# Engine sources that the Android build replaces, not patches:  <original> <replacement> <why>
+src/win32/win_voice.cpp    android/engine/voice_android.cpp    voice chat is not supported (no microphone)
+src/win32/win_syscon.cpp   android/engine/console_android.cpp  Windows console window; output goes to the app log
+src/win32/win_wndproc.cpp  android/engine/window_android.cpp   Windows window messages and keyboard hook

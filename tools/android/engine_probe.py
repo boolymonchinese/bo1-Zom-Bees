@@ -59,12 +59,29 @@ CATEGORIES = [
 ERR_RE = re.compile(r"^(?P<file>[^:\n]+):(?P<line>\d+):(?P<col>\d+): (?P<kind>fatal error|error): (?P<msg>.*)$", re.M)
 
 
+def read_replacements():
+    """original -> (replacement, why), from android/engine/replaced_sources.txt."""
+    out = {}
+    path = os.path.join(REPO, "android", "engine", "replaced_sources.txt")
+    if os.path.exists(path):
+        for line in open(path, encoding="utf-8"):
+            parts = line.split("#")[0].split(None, 2)
+            if len(parts) >= 2:
+                out[parts[0]] = (parts[1], parts[2].strip() if len(parts) > 2 else "")
+    return out
+
+
 def read_units():
+    """The Windows build's source list, with the files Android replaces swapped for their replacements."""
     txt = open(os.path.join(REPO, "cmake_files.cmake"), encoding="utf-8", errors="replace").read()
     units = set()
     for var, rel in re.findall(r'"\$\{(\w+)\}/([^"]+\.(?:cpp|c))"', txt):
         units.add(DIRS.get(var, var) + "/" + rel)
-    return sorted(units)
+    replaced = read_replacements()
+    unknown = sorted(set(replaced) - units)
+    if unknown:
+        raise SystemExit("replaced_sources.txt names files that are not in the build: " + ", ".join(unknown))
+    return sorted({replaced[u][0] if u in replaced else u for u in units})
 
 
 def categorize(msg):
@@ -216,6 +233,17 @@ def main():
     lines.append("")
     lines.append("- total errors reported across all files: **%d**%s" % (total_errors, " (stubbed Windows.h)" if args.stubs else ""))
     lines.append("")
+    replaced = read_replacements()
+    if replaced:
+        lines.append("## Replaced for Android")
+        lines.append("")
+        lines.append("The Windows file on the left is not compiled; the file on the right is compiled and counted instead.")
+        lines.append("")
+        lines.append("| original | replacement | why |")
+        lines.append("|---|---|---|")
+        for k, (v, why) in sorted(replaced.items()):
+            lines.append("| `%s` | `%s` | %s |" % (k, v, why))
+        lines.append("")
     lines.append("## First error, by cause")
     lines.append("")
     lines.append("| cause | files |")
