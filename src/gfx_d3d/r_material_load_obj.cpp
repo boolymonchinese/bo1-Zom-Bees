@@ -1798,7 +1798,7 @@ char __cdecl Material_ParseRuleSet(
                 char **text,
                 const char *ruleSetName,
                 const MtlStateMapBitGroup *stateSet,
-                MaterialStateMapRuleSet **ruleSet)
+                Ptr32<MaterialStateMapRuleSet> *ruleSet)
 {
     int v5; // edx
     int v6; // eax
@@ -2608,7 +2608,7 @@ MaterialVertexShader *__cdecl Material_LoadVertexShader(char *shaderName)
     v2 = (unsigned __int8 *)shader->GetBufferPointer();
     //v2 = (unsigned __int8 *)((int (__thiscall *)(ID3DXBuffer *))shader->GetBufferPointer)(shader);
     memcpy((unsigned __int8 *)program, v2, (unsigned int)v4);
-    hr = dx.device->CreateVertexShader((const DWORD*)program, &mtlShader->prog.vs);
+    hr = dx.device->CreateVertexShader((const DWORD*)program, bo1::HandleOut<IDirect3DVertexShader9>(&mtlShader->prog.vs));
     //hr = ((int (__stdcall *)(IDirect3DDevice9 *, unsigned int *, MaterialVertexShaderProgram *, unsigned int))dx.device->CreateVertexShader)(
     //             dx.device,
     //             program,
@@ -5248,7 +5248,7 @@ MaterialPixelShader *__cdecl Material_LoadPixelShader(char *shaderName)
     //memcpy((unsigned __int8 *)program, v2, (unsigned int)v4);
     memcpy(program, shader->GetBufferPointer(), programSize);
 
-    hr = dx.device->CreatePixelShader(program, &mtlShader->prog.ps);
+    hr = dx.device->CreatePixelShader(program, bo1::HandleOut<IDirect3DPixelShader9>(&mtlShader->prog.ps));
     //hr = ((int (__stdcall *)(IDirect3DDevice9 *, unsigned int *, MaterialPixelShaderProgram *, unsigned int))dx.device->CreatePixelShader)(
     //             dx.device,
     //             program,

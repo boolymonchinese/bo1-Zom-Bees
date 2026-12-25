@@ -495,7 +495,7 @@ int __cdecl iSND_CreateVoice(int voiceIndex, const snd_asset *snd, int isLooping
 
     voiceInfo->sourceDsp->Clear();
 
-    hr = g_sd.xa2->CreateSourceVoice(&g_sd.voices[voiceIndex],
+    hr = g_sd.xa2->CreateSourceVoice(bo1::HandleOut<IXAudio2SourceVoice>(&g_sd.voices[voiceIndex]),
         isADPCM ? &AWFT.wfx : &WFXE.Format,
         0,
         2.0f,
@@ -745,7 +745,7 @@ void SND_InitMasterVoice()
     inputChannels = g_sd.details.OutputFormat.Format.nChannels <= 8u ? 0 : 8;
     inputSampleRate = g_sd.details.OutputFormat.Format.nSamplesPerSec > 48000 ? 48000 : 0;
 
-    hr = g_sd.xa2->CreateMasteringVoice(&g_sd.masterVoice, inputChannels, inputSampleRate, 0, g_sd.deviceIndex < 0 ? 0 : g_sd.deviceIndex, 0);
+    hr = g_sd.xa2->CreateMasteringVoice(bo1::HandleOut<IXAudio2MasteringVoice>(&g_sd.masterVoice), inputChannels, inputSampleRate, 0, g_sd.deviceIndex < 0 ? 0 : g_sd.deviceIndex, 0);
 
     iassert(hr == S_OK);
     

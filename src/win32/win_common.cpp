@@ -43,8 +43,8 @@ char *__cdecl Sys_DefaultInstallPath()
         }
         else
         {
-            hinst = GetModuleHandleA(0);
-            len = GetModuleFileNameA(hinst, exePath, 0x100u);
+            hinst = (HINSTANCE__ *)GetModuleHandleA(0);
+            len = GetModuleFileNameA((HMODULE)hinst, exePath, 0x100u);
             if ( len == 256 )
                 len = 255;
             while ( len && exePath[len] != 92 && exePath[len] != 47 && exePath[len] != 58 )

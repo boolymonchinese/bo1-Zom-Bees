@@ -22,7 +22,7 @@ int __cdecl Sys_SystemMemoryMB()
     int (__stdcall *MemStatEx)(_MEMORYSTATUSEX *); // [esp+78h] [ebp-44h]
     _MEMORYSTATUSEX statusEx; // [esp+7Ch] [ebp-40h] BYREF
 
-    hm = GetModuleHandleA("kernel32.dll");
+    hm = (HINSTANCE__ *)GetModuleHandleA("kernel32.dll");
     if ( hm && (MemStatEx = (int (__stdcall *)(_MEMORYSTATUSEX *))GetProcAddress(hm, "GlobalMemoryStatusEx")) != 0 )
     {
         statusEx.dwLength = 64;

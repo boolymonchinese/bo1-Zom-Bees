@@ -228,6 +228,12 @@ struct tm* _gmtime64(const __time64_t* when) {
     return gmtime_r(&t, &t_tm);
 }
 
+char* _ctime64(const __time64_t* when) {
+    static thread_local char text[32];  // ctime_r needs 26
+    const time_t t = static_cast<time_t>(*when);
+    return ctime_r(&t, text);
+}
+
 FILE* bo1_fopen(const char* path, const char* mode) {
     if (!path || !mode || !*mode) {
         errno = EINVAL;

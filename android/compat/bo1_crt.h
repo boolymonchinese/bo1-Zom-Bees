@@ -10,7 +10,7 @@
 #include <time.h>
 
 typedef int errno_t;
-typedef int64_t __time64_t;
+typedef long long __time64_t;  // same type as MSVC, so engine "long long *" arguments match
 
 #define _TRUNCATE ((size_t)-1)
 #ifndef _countof
@@ -44,6 +44,7 @@ errno_t memcpy_s(void* destination, size_t size, const void* source, size_t coun
 __time64_t _time64(__time64_t* out);
 struct tm* _localtime64(const __time64_t* time);
 struct tm* _gmtime64(const __time64_t* time);
+char* _ctime64(const __time64_t* time);
 
 // Windows paths (see bo1/win32/paths.h). Text mode does not translate CR LF.
 FILE* bo1_fopen(const char* path, const char* mode);

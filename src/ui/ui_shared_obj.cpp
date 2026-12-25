@@ -599,7 +599,7 @@ int __cdecl PC_CndStackAddConditionsToScript(GenericEventScript **baseScript, ch
 
 int __cdecl MenuParse_name(menuDef_t *menu, int handle)
 {
-    if ( !PC_String_Parse(handle, &menu->window.name) )
+    if ( !PC_String_Parse(handle, bo1::PtrOut<const char>(&menu->window.name)) )
         return 0;
     I_strlwr((char *)menu->window.name);
     return 1;
@@ -1067,7 +1067,7 @@ int __cdecl MenuParse_onFocus(menuDef_t *menu, int handle)
     eventHandler->name = String_Alloc("onFocus");
     eventHandler->next = menu->onEvent;
     menu->onEvent = eventHandler;
-    return PC_EventScript_Parse(handle, &eventHandler->eventScript);
+    return PC_EventScript_Parse(handle, bo1::PtrOut<GenericEventScript>(&eventHandler->eventScript));
 }
 
 
@@ -1260,7 +1260,7 @@ int __cdecl MenuParse_leaveFocus(menuDef_t *menu, int handle)
     eventHandler->name = String_Alloc("leaveFocus");
     eventHandler->next = menu->onEvent;
     menu->onEvent = eventHandler;
-    return PC_EventScript_Parse(handle, &eventHandler->eventScript);
+    return PC_EventScript_Parse(handle, bo1::PtrOut<GenericEventScript>(&eventHandler->eventScript));
 }
 
 int __cdecl MenuParse_onOpen(menuDef_t *menu, int handle)
@@ -1271,7 +1271,7 @@ int __cdecl MenuParse_onOpen(menuDef_t *menu, int handle)
     eventHandler->name = String_Alloc("onOpen");
     eventHandler->next = menu->onEvent;
     menu->onEvent = eventHandler;
-    return PC_EventScript_Parse(handle, &eventHandler->eventScript);
+    return PC_EventScript_Parse(handle, bo1::PtrOut<GenericEventScript>(&eventHandler->eventScript));
 }
 
 int __cdecl MenuParse_onClose(menuDef_t *menu, int handle)
@@ -1282,7 +1282,7 @@ int __cdecl MenuParse_onClose(menuDef_t *menu, int handle)
     eventHandler->name = String_Alloc("onClose");
     eventHandler->next = menu->onEvent;
     menu->onEvent = eventHandler;
-    return PC_EventScript_Parse(handle, &eventHandler->eventScript);
+    return PC_EventScript_Parse(handle, bo1::PtrOut<GenericEventScript>(&eventHandler->eventScript));
 }
 
 int __cdecl MenuParse_onESC(menuDef_t *menu, int handle)
@@ -1293,7 +1293,7 @@ int __cdecl MenuParse_onESC(menuDef_t *menu, int handle)
     eventHandler->name = String_Alloc("onESC");
     eventHandler->next = menu->onEvent;
     menu->onEvent = eventHandler;
-    return PC_EventScript_Parse(handle, &eventHandler->eventScript);
+    return PC_EventScript_Parse(handle, bo1::PtrOut<GenericEventScript>(&eventHandler->eventScript));
 }
 
 int __cdecl MenuParse_execExp(menuDef_t *menu, int handle)
@@ -1574,7 +1574,7 @@ void __cdecl Item_PostParse(itemDef_s *item)
     if ( item->animInfo )
     {
         size = 4 * item->animInfo->animStateCount;
-        item->animInfo->animStates = (animParamsDef_t **)UI_Alloc(size, 4);
+        item->animInfo->animStates = (Ptr32<animParamsDef_t> *)UI_Alloc(size, 4);
         memcpy((unsigned __int8 *)item->animInfo->animStates, (unsigned __int8 *)g_load_0.animStates, size);
     }
 }
@@ -1707,7 +1707,7 @@ int __cdecl MenuParse_execKey(menuDef_t *menu, int handle)
     keyindex = (unsigned __int8)keyname;
     handler = (ItemKeyHandler *)UI_Alloc(0xCu, 4);
     handler->key = keyindex;
-    if ( !PC_EventScript_Parse(handle, &handler->keyScript) )
+    if ( !PC_EventScript_Parse(handle, bo1::PtrOut<GenericEventScript>(&handler->keyScript)) )
         return 0;
     handler->next = menu->onKey;
     menu->onKey = handler;
@@ -1733,7 +1733,7 @@ int    MenuParse_execKeyInt(menuDef_t *menu, int handle)
         return 0;
     handler = (ItemKeyHandler *)UI_Alloc(0xCu, 4);
     handler->key = keyname;
-    if ( !PC_EventScript_Parse(handle, &handler->keyScript) )
+    if ( !PC_EventScript_Parse(handle, bo1::PtrOut<GenericEventScript>(&handler->keyScript)) )
         return 0;
     handler->next = menu->onKey;
     menu->onKey = handler;
@@ -1784,7 +1784,7 @@ int __cdecl MenuParse_allowedBinding(menuDef_t *menu, int handle)
 {
     if ( menu->allowedBinding )
         PC_SourceError(handle, "Only one 'allowedBinding' is supported");
-    return PC_String_Parse(handle, &menu->allowedBinding);
+    return PC_String_Parse(handle, bo1::PtrOut<const char>(&menu->allowedBinding));
 }
 
 int __cdecl MenuParse_allowSignIn(menuDef_t *menu, int handle)
@@ -1982,7 +1982,7 @@ void __cdecl Menu_SetupKeywordHash()
 
 int __cdecl ItemParse_name(itemDef_s *item, int handle)
 {
-    return PC_String_Parse(handle, &item->window.name);
+    return PC_String_Parse(handle, bo1::PtrOut<const char>(&item->window.name));
 }
 
 int __cdecl ItemParse_focusSound(itemDef_s *item, int handle)
@@ -1993,7 +1993,7 @@ int __cdecl ItemParse_focusSound(itemDef_s *item, int handle)
     eventHandler->name = String_Alloc("focusSound");
     eventHandler->next = item->onEvent;
     item->onEvent = eventHandler;
-    return PC_EventScript_Parse(handle, &eventHandler->eventScript);
+    return PC_EventScript_Parse(handle, bo1::PtrOut<GenericEventScript>(&eventHandler->eventScript));
 }
 
 int __cdecl ItemParse_text(itemDef_s *item, int handle)
@@ -2001,7 +2001,7 @@ int __cdecl ItemParse_text(itemDef_s *item, int handle)
     textDef_s *textDefPtr; // [esp+0h] [ebp-4h]
 
     textDefPtr = Item_GetTextDef(item);
-    return PC_String_Parse(handle, &textDefPtr->text);
+    return PC_String_Parse(handle, bo1::PtrOut<const char>(&textDefPtr->text));
 }
 
 int __cdecl ItemParse_textfile(itemDef_s *item, int handle)
@@ -2064,7 +2064,7 @@ int __cdecl ItemParse_textcinematicsubtitle(itemDef_s *item, int handle)
 
 int __cdecl ItemParse_group(itemDef_s *item, int handle)
 {
-    return PC_String_Parse(handle, &item->window.group);
+    return PC_String_Parse(handle, bo1::PtrOut<const char>(&item->window.group));
 }
 
 int    ItemParse_rect(itemDef_s *item, int handle)
@@ -2839,7 +2839,7 @@ int __cdecl ItemParse_doubleClick(itemDef_s *item, int handle)
     eventHandler->name = String_Alloc("doubleClick");
     eventHandler->next = item->onEvent;
     item->onEvent = eventHandler;
-    return PC_EventScript_Parse(handle, &eventHandler->eventScript);
+    return PC_EventScript_Parse(handle, bo1::PtrOut<GenericEventScript>(&eventHandler->eventScript));
 }
 
 int __cdecl ItemParse_rightClick(itemDef_s *item, int handle)
@@ -2855,7 +2855,7 @@ int __cdecl ItemParse_rightClick(itemDef_s *item, int handle)
     eventHandler->name = String_Alloc("RightClick");
     eventHandler->next = item->onEvent;
     item->onEvent = eventHandler;
-    return PC_EventScript_Parse(handle, &eventHandler->eventScript);
+    return PC_EventScript_Parse(handle, bo1::PtrOut<GenericEventScript>(&eventHandler->eventScript));
 }
 
 int __cdecl ItemParse_onEnter(itemDef_s *item, int handle)
@@ -2866,7 +2866,7 @@ int __cdecl ItemParse_onEnter(itemDef_s *item, int handle)
     eventHandler->name = String_Alloc("onEnter");
     eventHandler->next = item->animInfo->animStates[item->animInfo->animStateCount]->onEvent;
     item->animInfo->animStates[item->animInfo->animStateCount]->onEvent = eventHandler;
-    return PC_EventScript_Parse(handle, &eventHandler->eventScript);
+    return PC_EventScript_Parse(handle, bo1::PtrOut<GenericEventScript>(&eventHandler->eventScript));
 }
 
 int __cdecl ItemParse_onFocus(itemDef_s *item, int handle)
@@ -2877,7 +2877,7 @@ int __cdecl ItemParse_onFocus(itemDef_s *item, int handle)
     eventHandler->name = String_Alloc("onFocus");
     eventHandler->next = item->onEvent;
     item->onEvent = eventHandler;
-    return PC_EventScript_Parse(handle, &eventHandler->eventScript);
+    return PC_EventScript_Parse(handle, bo1::PtrOut<GenericEventScript>(&eventHandler->eventScript));
 }
 
 int __cdecl ItemParse_leaveFocus(itemDef_s *item, int handle)
@@ -2888,7 +2888,7 @@ int __cdecl ItemParse_leaveFocus(itemDef_s *item, int handle)
     eventHandler->name = String_Alloc("leaveFocus");
     eventHandler->next = item->onEvent;
     item->onEvent = eventHandler;
-    return PC_EventScript_Parse(handle, &eventHandler->eventScript);
+    return PC_EventScript_Parse(handle, bo1::PtrOut<GenericEventScript>(&eventHandler->eventScript));
 }
 
 int __cdecl ItemParse_mouseEnter(itemDef_s *item, int handle)
@@ -2896,7 +2896,7 @@ int __cdecl ItemParse_mouseEnter(itemDef_s *item, int handle)
     focusItemDef_s *focusPtr; // [esp+0h] [ebp-4h]
 
     focusPtr = Item_GetFocusItemDef(item);
-    return PC_Script_Parse(handle, &focusPtr->mouseEnter) != 0;
+    return PC_Script_Parse(handle, bo1::PtrOut<const char>(&focusPtr->mouseEnter)) != 0;
 }
 
 int __cdecl PC_Script_Parse(int handle, const char **out)
@@ -2946,7 +2946,7 @@ int __cdecl ItemParse_mouseExit(itemDef_s *item, int handle)
     focusItemDef_s *focusPtr; // [esp+0h] [ebp-4h]
 
     focusPtr = Item_GetFocusItemDef(item);
-    return PC_Script_Parse(handle, &focusPtr->mouseExit) != 0;
+    return PC_Script_Parse(handle, bo1::PtrOut<const char>(&focusPtr->mouseExit)) != 0;
 }
 
 int __cdecl ItemParse_mouseEnterText(itemDef_s *item, int handle)
@@ -2954,7 +2954,7 @@ int __cdecl ItemParse_mouseEnterText(itemDef_s *item, int handle)
     focusItemDef_s *focusPtr; // [esp+0h] [ebp-4h]
 
     focusPtr = Item_GetFocusItemDef(item);
-    return PC_Script_Parse(handle, &focusPtr->mouseEnterText) != 0;
+    return PC_Script_Parse(handle, bo1::PtrOut<const char>(&focusPtr->mouseEnterText)) != 0;
 }
 
 int __cdecl ItemParse_mouseExitText(itemDef_s *item, int handle)
@@ -2962,7 +2962,7 @@ int __cdecl ItemParse_mouseExitText(itemDef_s *item, int handle)
     focusItemDef_s *focusPtr; // [esp+0h] [ebp-4h]
 
     focusPtr = Item_GetFocusItemDef(item);
-    return PC_Script_Parse(handle, &focusPtr->mouseExitText) != 0;
+    return PC_Script_Parse(handle, bo1::PtrOut<const char>(&focusPtr->mouseExitText)) != 0;
 }
 
 int __cdecl ItemParse_action(itemDef_s *item, int handle)
@@ -2973,7 +2973,7 @@ int __cdecl ItemParse_action(itemDef_s *item, int handle)
     eventHandler->name = String_Alloc("action");
     eventHandler->next = item->onEvent;
     item->onEvent = eventHandler;
-    return PC_EventScript_Parse(handle, &eventHandler->eventScript);
+    return PC_EventScript_Parse(handle, bo1::PtrOut<GenericEventScript>(&eventHandler->eventScript));
 }
 
 int __cdecl ItemParse_accept(itemDef_s *item, int handle)
@@ -2984,12 +2984,12 @@ int __cdecl ItemParse_accept(itemDef_s *item, int handle)
     eventHandler->name = String_Alloc("onAccept");
     eventHandler->next = item->onEvent;
     item->onEvent = eventHandler;
-    return PC_EventScript_Parse(handle, &eventHandler->eventScript);
+    return PC_EventScript_Parse(handle, bo1::PtrOut<GenericEventScript>(&eventHandler->eventScript));
 }
 
 int __cdecl ItemParse_dvarTest(itemDef_s *item, int handle)
 {
-    return PC_String_Parse(handle, &item->dvarTest) != 0;
+    return PC_String_Parse(handle, bo1::PtrOut<const char>(&item->dvarTest)) != 0;
 }
 
 int __cdecl ItemParse_dvar(itemDef_s *item, int handle)
@@ -2997,7 +2997,7 @@ int __cdecl ItemParse_dvar(itemDef_s *item, int handle)
     editFieldDef_s *editPtr; // [esp+0h] [ebp-4h]
 
     Item_ValidateTypeData(item, handle);
-    if ( !PC_String_Parse(handle, &item->dvar) )
+    if ( !PC_String_Parse(handle, bo1::PtrOut<const char>(&item->dvar)) )
         return 0;
     if ( item->typeData.textDef && Item_IsEditFieldDef(item) )
     {
@@ -3072,7 +3072,7 @@ int ItemParse_dvarFloat(itemDef_s *item, int handle)
     editPtr = Item_GetEditFieldDef(item);
     if ( !editPtr )
         return 0;
-    return PC_String_Parse(handle, &item->dvar)
+    return PC_String_Parse(handle, bo1::PtrOut<const char>(&item->dvar))
             && PC_Float_Parse(handle, &editPtr->defVal)
             && PC_Float_Parse(handle, &editPtr->minVal)
             && PC_Float_Parse(handle, &editPtr->maxVal);
@@ -3185,7 +3185,7 @@ int __cdecl ItemParse_dvarEnumList(itemDef_s *item, int handle)
     if ( item->type != 11 )
         return 0;
     if ( !enumDvarPtr->enumDvarName )
-        return PC_String_Parse(handle, &enumDvarPtr->enumDvarName);
+        return PC_String_Parse(handle, bo1::PtrOut<const char>(&enumDvarPtr->enumDvarName));
     PC_SourceError(handle, "enumDvarList already given");
     return 0;
 }
@@ -3211,7 +3211,7 @@ int __cdecl ItemParse_actionOnEnterPressOnly(itemDef_s *item, int handle)
 
 int __cdecl ItemParse_enableDvar(itemDef_s *item, int handle)
 {
-    if ( !PC_Script_Parse(handle, &item->enableDvar) )
+    if ( !PC_Script_Parse(handle, bo1::PtrOut<const char>(&item->enableDvar)) )
         return 0;
     item->dvarFlags |= 1u;
     return 1;
@@ -3219,7 +3219,7 @@ int __cdecl ItemParse_enableDvar(itemDef_s *item, int handle)
 
 int __cdecl ItemParse_disableDvar(itemDef_s *item, int handle)
 {
-    if ( !PC_Script_Parse(handle, &item->enableDvar) )
+    if ( !PC_Script_Parse(handle, bo1::PtrOut<const char>(&item->enableDvar)) )
         return 0;
     item->dvarFlags |= 2u;
     return 1;
@@ -3227,7 +3227,7 @@ int __cdecl ItemParse_disableDvar(itemDef_s *item, int handle)
 
 int __cdecl ItemParse_showDvar(itemDef_s *item, int handle)
 {
-    if ( !PC_Script_Parse(handle, &item->enableDvar) )
+    if ( !PC_Script_Parse(handle, bo1::PtrOut<const char>(&item->enableDvar)) )
         return 0;
     item->dvarFlags |= 4u;
     return 1;
@@ -3235,7 +3235,7 @@ int __cdecl ItemParse_showDvar(itemDef_s *item, int handle)
 
 int __cdecl ItemParse_hideDvar(itemDef_s *item, int handle)
 {
-    if ( !PC_Script_Parse(handle, &item->enableDvar) )
+    if ( !PC_Script_Parse(handle, bo1::PtrOut<const char>(&item->enableDvar)) )
         return 0;
     item->dvarFlags |= 8u;
     return 1;
@@ -3243,7 +3243,7 @@ int __cdecl ItemParse_hideDvar(itemDef_s *item, int handle)
 
 int __cdecl ItemParse_focusDvar(itemDef_s *item, int handle)
 {
-    if ( !PC_Script_Parse(handle, &item->enableDvar) )
+    if ( !PC_Script_Parse(handle, bo1::PtrOut<const char>(&item->enableDvar)) )
         return 0;
     item->dvarFlags |= 0x10u;
     return 1;
@@ -3254,11 +3254,11 @@ int __cdecl ItemParse_onEvent(itemDef_s *item, int handle)
     GenericEventHandler *eventHandler; // [esp+0h] [ebp-4h]
 
     eventHandler = (GenericEventHandler *)UI_Alloc(0xCu, 4);
-    if ( !PC_String_Parse(handle, &eventHandler->name) )
+    if ( !PC_String_Parse(handle, bo1::PtrOut<const char>(&eventHandler->name)) )
         return 0;
     eventHandler->next = item->onEvent;
     item->onEvent = eventHandler;
-    return PC_EventScript_Parse(handle, &eventHandler->eventScript) != 0;
+    return PC_EventScript_Parse(handle, bo1::PtrOut<GenericEventScript>(&eventHandler->eventScript)) != 0;
 }
 
 int __cdecl ItemParse_execKey(itemDef_s *item, int handle)
@@ -3274,7 +3274,7 @@ int __cdecl ItemParse_execKey(itemDef_s *item, int handle)
     focusPtr = Item_GetFocusItemDef(item);
     handler = (ItemKeyHandler *)UI_Alloc(0xCu, 4);
     handler->key = keyindex;
-    if ( !PC_EventScript_Parse(handle, &handler->keyScript) )
+    if ( !PC_EventScript_Parse(handle, bo1::PtrOut<GenericEventScript>(&handler->keyScript)) )
         return 0;
     handler->next = focusPtr->onKey;
     focusPtr->onKey = handler;
@@ -3292,7 +3292,7 @@ int    ItemParse_execKeyInt(itemDef_s *item, int handle)
     focusPtr = Item_GetFocusItemDef(item);
     handler = (ItemKeyHandler *)UI_Alloc(0xCu, 4);
     handler->key = keyname;
-    if ( !PC_EventScript_Parse(handle, &handler->keyScript) )
+    if ( !PC_EventScript_Parse(handle, bo1::PtrOut<GenericEventScript>(&handler->keyScript)) )
         return 0;
     handler->next = focusPtr->onKey;
     focusPtr->onKey = handler;
@@ -3541,7 +3541,7 @@ int __cdecl ItemParse_onListboxSelectionChange(itemDef_s *item, int handle)
     eventHandler->name = String_Alloc("onListboxSelectionChange");
     eventHandler->next = item->onEvent;
     item->onEvent = eventHandler;
-    return PC_EventScript_Parse(handle, &eventHandler->eventScript);
+    return PC_EventScript_Parse(handle, bo1::PtrOut<GenericEventScript>(&eventHandler->eventScript));
 }
 
 int    ItemParse_ui3dWindowId(itemDef_s *item, int handle)
@@ -3561,7 +3561,7 @@ int __cdecl ItemParse_state(itemDef_s *item, int handle)
         item->animInfo->animStates = g_load_0.animStates;
         *item->animInfo->animStates = (animParamsDef_t *)UI_Alloc(0x6Cu, 4);
         Item_PropertiesToAnimState(item, *item->animInfo->animStates);
-        **(unsigned int **)item->animInfo->animStates = (unsigned int)String_Alloc("Default");
+        (*item->animInfo->animStates)->name = String_Alloc("Default");
         ++item->animInfo->animStateCount;
     }
     animParams = (animParamsDef_t *)UI_Alloc(0x6Cu, 4);
@@ -3819,7 +3819,7 @@ void __cdecl Menu_PostParse(menuDef_t *menu)
     if ( !menu && !Assert_MyHandler("C:\\projects_pc\\cod\\codsrc\\src\\ui\\ui_shared_obj.cpp", 4324, 0, "%s", "menu") )
         __debugbreak();
     size = 4 * menu->itemCount;
-    menu->items = (itemDef_s **)UI_Alloc(size, 4);
+    menu->items = (Ptr32<itemDef_s> *)UI_Alloc(size, 4);
     memcpy((unsigned __int8 *)menu->items, (unsigned __int8 *)g_load_0.items, size);
     if ( menu->fullScreen )
     {

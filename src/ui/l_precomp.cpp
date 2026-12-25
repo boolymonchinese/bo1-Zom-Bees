@@ -334,7 +334,7 @@ int __cdecl PC_NameHash(char *name)
     return ((unsigned __int16)(hash >> 20) ^ (unsigned __int16)(hash ^ (hash >> 10))) & 0x3FF;
 }
 
-void __cdecl PC_AddDefineToHash(define_s *define, define_s **definehash)
+void __cdecl PC_AddDefineToHash(define_s *define, Ptr32<define_s> *definehash)
 {
     int hash; // [esp+0h] [ebp-4h]
 
@@ -343,7 +343,7 @@ void __cdecl PC_AddDefineToHash(define_s *define, define_s **definehash)
     definehash[hash] = define;
 }
 
-define_s *__cdecl PC_FindHashedDefine(define_s **definehash, char *name)
+define_s *__cdecl PC_FindHashedDefine(Ptr32<define_s> *definehash, char *name)
 {
     define_s *d; // [esp+14h] [ebp-8h]
 
@@ -964,7 +964,7 @@ define_s *__cdecl PC_DefineFromString(char *string)
     memset((unsigned __int8 *)&src, 0, sizeof(src));
     strncpy((char *)&src, "*extern", 0x40u);
     src.scriptstack = script;
-    src.definehash = (define_s **)GetClearedMemory(0x1000u);
+    src.definehash = (Ptr32<define_s> *)GetClearedMemory(0x1000u);
     res = PC_Directive_define(&src);
     for ( t = src.tokens; t; t = src.tokens )
     {
@@ -2254,7 +2254,7 @@ source_s *__cdecl LoadSourceFile(char *filename)
     source->defines = 0;
     source->indentstack = 0;
     source->skip = 0;
-    source->definehash = (define_s **)GetClearedMemory(0x1000u);
+    source->definehash = (Ptr32<define_s> *)GetClearedMemory(0x1000u);
     PC_AddGlobalDefinesToSource(source);
     return source;
 }

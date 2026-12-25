@@ -244,7 +244,7 @@ XModel *__cdecl FX_RegisterModel(char *modelName)
     return R_RegisterModel(modelName);
 }
 
-bool __cdecl FX_RegisterMarkMaterials(const char *materialName, Material **materials)
+bool __cdecl FX_RegisterMarkMaterials(const char *materialName, Ptr32<Material> *materials)
 {
     Material *v2; // eax
     char materialNameWithPrefix[260]; // [esp+14h] [ebp-118h] BYREF
@@ -563,7 +563,7 @@ bool __cdecl FX_ParseGraphRange(
                 float minValue,
                 float maxValue,
                 float *scale,
-                const FxCurve **shape)
+                Ptr32<const FxCurve> *shape)
 {
     if ( !FX_ParseFloat(parse, scale) )
         return 0;
@@ -576,7 +576,7 @@ bool __cdecl FX_ParseGraphRange(
     return 0;
 }
 
-bool __cdecl FX_ParseCurve(const char **parse, int dimCount, float minValue, float maxValue, const FxCurve **shape)
+bool __cdecl FX_ParseCurve(const char **parse, int dimCount, float minValue, float maxValue, Ptr32<const FxCurve> *shape)
 {
     long double v6; // st7
     float v7; // [esp+10h] [ebp-820h]
@@ -745,7 +745,7 @@ bool __cdecl FX_ParseFxOnImpact(const char **parse, FxEditorElemDef *edElemDef)
     return FX_ParseEffectRef(parse, &edElemDef->effectOnImpact);
 }
 
-bool __cdecl FX_ParseEffectRef(const char **parse, const FxEffectDef **fx)
+bool __cdecl FX_ParseEffectRef(const char **parse, Ptr32<const FxEffectDef> *fx)
 {
     parseInfo_t *token; // [esp+0h] [ebp-4h]
 

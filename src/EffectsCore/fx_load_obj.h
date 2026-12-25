@@ -147,7 +147,7 @@ void __cdecl FX_UnregisterAll();
 unsigned __int8 *__cdecl FX_AllocMem(unsigned int size);
 PhysPreset *__cdecl FX_RegisterPhysPreset(const char *name);
 XModel *__cdecl FX_RegisterModel(char *modelName);
-bool __cdecl FX_RegisterMarkMaterials(const char *materialName, Material **materials);
+bool __cdecl FX_RegisterMarkMaterials(const char *materialName, Ptr32<Material> *materials);
 Material *__cdecl FX_RegisterMaterial(char *material);
 bool __cdecl FX_ParseName(const char **parse, FxEditorElemDef *edElemDef);
 bool __cdecl FX_ParseNonAtlasFlags(const char **parse, FxEditorElemDef *edElemDef);
@@ -195,8 +195,8 @@ bool __cdecl FX_ParseGraphRange(
                 float minValue,
                 float maxValue,
                 float *scale,
-                const FxCurve **shape);
-bool __cdecl FX_ParseCurve(const char **parse, int dimCount, float minValue, float maxValue, const FxCurve **shape);
+                Ptr32<const FxCurve> *shape);
+bool __cdecl FX_ParseCurve(const char **parse, int dimCount, float minValue, float maxValue, Ptr32<const FxCurve> *shape);
 bool __cdecl FX_ParseVelGraph0Y(const char **parse, FxEditorElemDef *edElemDef);
 bool __cdecl FX_ParseVelGraph0Z(const char **parse, FxEditorElemDef *edElemDef);
 bool __cdecl FX_ParseVelGraph1X(const char **parse, FxEditorElemDef *edElemDef);
@@ -213,7 +213,7 @@ bool __cdecl FX_ParseVector(const char **parse, float *value);
 bool __cdecl FX_ParseLightingFrac(const char **parse, FxEditorElemDef *edElemDef);
 bool __cdecl FX_ParseCollRadius(const char **parse, FxEditorElemDef *edElemDef);
 bool __cdecl FX_ParseFxOnImpact(const char **parse, FxEditorElemDef *edElemDef);
-bool __cdecl FX_ParseEffectRef(const char **parse, const FxEffectDef **fx);
+bool __cdecl FX_ParseEffectRef(const char **parse, Ptr32<const FxEffectDef> *fx);
 bool __cdecl FX_ParseFxOnDeath(const char **parse, FxEditorElemDef *edElemDef);
 bool __cdecl FX_ParseSortOrder(const char **parse, FxEditorElemDef *edElemDef);
 bool __cdecl FX_ParsePriority(const char **parse, FxEditorElemDef *edElemDef);

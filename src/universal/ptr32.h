@@ -50,7 +50,7 @@ extern uintptr_t g_ptr32Base;
 // They keep their 32-bit value in the slot and sign-extend back.
 constexpr uint32_t kPtr32Sentinel = 0xFFFFFFF0u;
 
-inline uint32_t Ptr32Encode(const void *p)
+inline uint32_t Ptr32Encode(const volatile void *p)
 {
     if (!p)
         return 0;
@@ -58,7 +58,7 @@ inline uint32_t Ptr32Encode(const void *p)
         return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
     uintptr_t d = reinterpret_cast<uintptr_t>(p) - g_ptr32Base;
     if (d == 0 || d > 0xFFFFFFFFull)
-        Ptr32OutOfRange(p, "address outside the Ptr32 window");
+        Ptr32OutOfRange(const_cast<const void *>(p), "address outside the Ptr32 window");
     return static_cast<uint32_t>(d);
 }
 [[noreturn]] void Ptr32NonZeroInteger(long long v); // ptr32_arena.cpp

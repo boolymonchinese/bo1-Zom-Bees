@@ -47,7 +47,7 @@ static HINSTANCE__ *__cdecl GetModuleBase(char *name)
                 nameLength = nameIndex;
         memcpy((unsigned __int8 *)moduleName, (unsigned __int8 *)name, nameLength);
         strcpy(&moduleName[nameLength], ".exe");
-        moduleHandle = GetModuleHandleA(moduleName);
+        moduleHandle = (HINSTANCE__ *)GetModuleHandleA(moduleName);
         if (moduleHandle)
                 return moduleHandle;
         strcpy(&moduleName[nameLength], ".dll");

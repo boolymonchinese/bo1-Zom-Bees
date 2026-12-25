@@ -374,7 +374,7 @@ char __cdecl Material_ParseRuleSet(
                 char **text,
                 const char *ruleSetName,
                 const MtlStateMapBitGroup *stateSet,
-                MaterialStateMapRuleSet **ruleSet);
+                Ptr32<MaterialStateMapRuleSet> *ruleSet);
 int __cdecl Material_ParseRuleSetCondition(const char **text, const char *token, MaterialStateMapRule *rule);
 int __cdecl Material_ParseRuleSetConditionTest(const char **text, const char *token, MaterialStateMapRule *rule);
 const MtlStateMapBitName *__cdecl Material_ParseValueForState(const char **text, const MtlStateMapBitName *bitNames);

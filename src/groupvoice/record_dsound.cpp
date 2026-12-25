@@ -187,7 +187,7 @@ HRESULT __cdecl DSOUNDRecord_Start(dsound_sample_t *pRecSample)
     //if ( pRecSample->DSCB || (hr = ((int (__thiscall *)(LPDIRECTSOUNDCAPTURE, LPDIRECTSOUNDCAPTURE, _DSCBUFFERDESC *, dsound_sample_t *, unsigned int))g_pDSCaptureInstance->CreateCaptureBuffer)(
     if ( pRecSample->DSCB || (hr = g_pDSCaptureInstance->CreateCaptureBuffer(
                              &dscbd,
-                             &pRecSample->DSCB,
+                             bo1::HandleOut<IDirectSoundCaptureBuffer>(&pRecSample->DSCB),
                              0),
                 hr >= 0) )
     {

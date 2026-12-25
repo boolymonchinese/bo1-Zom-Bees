@@ -42,7 +42,7 @@ typedef GUID *LPGUID;
 #define _GUID GUID  // the MSVC struct tag; DXVK names it GUID
 typedef SECURITY_ATTRIBUTES *LPSECURITY_ATTRIBUTES;
 
-struct tagRECT { LONG left, top, right, bottom; };
+typedef RECT tagRECT;
 struct tagPOINT { LONG x, y; };
 
 typedef struct _SYSTEMTIME { WORD wYear, wMonth, wDayOfWeek, wDay, wHour, wMinute, wSecond, wMilliseconds; } SYSTEMTIME,
