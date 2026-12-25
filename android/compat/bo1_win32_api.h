@@ -230,6 +230,27 @@ BOOL GetExitCodeThread(HANDLE thread, DWORD *exitCode);
 BOOL SetThreadPriority(HANDLE thread, int priority);
 DWORD_PTR SetThreadAffinityMask(HANDLE thread, DWORD_PTR mask);
 DWORD SetThreadIdealProcessor(HANDLE thread, DWORD processor);  // a hint on Windows; recorded, not applied
+#define DUPLICATE_SAME_ACCESS 2
+// Only the GetCurrentThread() pseudo handle can be duplicated (that is all the engine does).
+BOOL DuplicateHandle(HANDLE sourceProcess, HANDLE source, HANDLE targetProcess, HANDLE *target, DWORD access,
+                     BOOL inherit, DWORD options);
+BOOL GetProcessAffinityMask(HANDLE process, DWORD_PTR *processMask, DWORD_PTR *systemMask);
+inline BOOL GetProcessAffinityMask(HANDLE process, DWORD *processMask, DWORD *systemMask)
+{
+    DWORD_PTR p = 0, s = 0;  // the engine keeps 32-bit masks
+    const BOOL ok = GetProcessAffinityMask(process, &p, &s);
+    *processMask = (DWORD)p;
+    *systemMask = (DWORD)s;
+    return ok;
+}
+DWORD GetCurrentProcessorNumber();
+// Android does not let an app change its priority class: Get reports normal, Set fails.
+#define NORMAL_PRIORITY_CLASS 0x20
+#define HIGH_PRIORITY_CLASS 0x80
+#define ABOVE_NORMAL_PRIORITY_CLASS 0x8000
+inline DWORD GetPriorityClass(HANDLE) { return NORMAL_PRIORITY_CLASS; }
+inline BOOL SetPriorityClass(HANDLE, DWORD) { return 0; }
+void bo1_SetThreadName(DWORD threadId, const char *name);  // kernel limit: 15 characters
 inline HANDLE GetCurrentThread() { return (HANDLE)(LONG_PTR)-2; }
 inline HANDLE GetCurrentProcess() { return (HANDLE)(LONG_PTR)-1; }
 inline DWORD GetCurrentThreadId()

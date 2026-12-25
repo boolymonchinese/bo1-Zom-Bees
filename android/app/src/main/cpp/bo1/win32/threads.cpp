@@ -211,6 +211,56 @@ DWORD SetThreadIdealProcessor(HANDLE handle, DWORD processor) {
     return previous;
 }
 
+BOOL DuplicateHandle(HANDLE, HANDLE source, HANDLE, HANDLE* target, DWORD, BOOL, DWORD) {
+    if (source != GetCurrentThread() || !target) {
+        SetLastError(ERROR_NOT_SUPPORTED);
+        return FALSE;
+    }
+    if (!t_self) {  // the main thread has no record yet
+        t_self = std::make_shared<Thread>();
+        t_self->tid = GetCurrentThreadId();
+        t_self->running = true;
+    }
+    *target = bo1::win32::Register(t_self);
+    return TRUE;
+}
+
+BOOL GetProcessAffinityMask(HANDLE, DWORD_PTR* processMask, DWORD_PTR* systemMask) {
+    cpu_set_t set;
+    CPU_ZERO(&set);
+    if (sched_getaffinity(0, sizeof(set), &set) != 0) {
+        SetLastError(bo1::win32::ErrorFromErrno(errno));
+        return FALSE;
+    }
+    constexpr int kBits = sizeof(DWORD_PTR) * 8;
+    DWORD_PTR process = 0, system = 0;
+    const long configured = sysconf(_SC_NPROCESSORS_CONF);
+    for (int i = 0; i < kBits; ++i) {
+        const DWORD_PTR bit = static_cast<DWORD_PTR>(1) << i;
+        if (CPU_ISSET(i, &set))
+            process |= bit;
+        if (i < configured)
+            system |= bit;
+    }
+    *processMask = process;
+    *systemMask = system | process;
+    return TRUE;
+}
+
+DWORD GetCurrentProcessorNumber() {
+    const int cpu = sched_getcpu();
+    return cpu < 0 ? 0 : static_cast<DWORD>(cpu);
+}
+
+void bo1_SetThreadName(DWORD threadId, const char* name) {
+    char path[64];
+    snprintf(path, sizeof(path), "/proc/self/task/%u/comm", static_cast<unsigned>(threadId));
+    if (FILE* f = ::fopen(path, "w")) {
+        fprintf(f, "%.15s", name ? name : "");
+        fclose(f);
+    }
+}
+
 void ExitProcess(UINT code) {
     fflush(nullptr);
     _exit(static_cast<int>(code));

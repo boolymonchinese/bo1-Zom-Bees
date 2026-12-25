@@ -270,12 +270,16 @@ void __cdecl SetThreadName(unsigned int dwThreadID, const char *szThreadName)
     if ( dwThreadID == 0xFFFFFFFF || dwThreadID == GetCurrentThreadId() )
         PROF_THREADNAME(szThreadName);
 
+#ifndef __linux__  // binklib/radbase.h defines _WIN32 on any compiler it does not know
     // this try/except needs to be here, otherwise it wont run without a debugger :D
     __try {
         RaiseException(0x406D1388, 0, sizeof(info) / sizeof(DWORD), (ULONG_PTR *)&info);
     }
     __except (EXCEPTION_EXECUTE_HANDLER) {
     }
+#else
+    bo1_SetThreadName(dwThreadID == 0xFFFFFFFF ? GetCurrentThreadId() : dwThreadID, szThreadName);
+#endif
 }
 
 DWORD WINAPI Sys_ThreadMain(LPVOID parameter)
@@ -1089,7 +1093,9 @@ void __cdecl Win_UnlockThreadAffinity()
 // 1 = the server thread gets the P-cores' CPU sets (highest EfficiencyClass) and THREAD_PRIORITY_ABOVE_NORMAL;
 // 2 = also the main, backend and job-queue worker threads (CPU sets only). No-op on a non-hybrid CPU or without the
 // Windows 10 CPU set API (resolved at runtime). 0 after 1/2 restores what it changed. Called every frame (cheap).
+#ifndef __linux__  // binklib/radbase.h defines _WIN32 on any compiler it does not know
 typedef BOOL(WINAPI *SysGetSystemCpuSetInformation_t)(PSYSTEM_CPU_SET_INFORMATION, ULONG, PULONG, HANDLE, ULONG);
+#endif
 typedef BOOL(WINAPI *SysSetThreadSelectedCpuSets_t)(HANDLE, const ULONG *, ULONG);
 
 static bool s_pcoreInit;
@@ -1106,6 +1112,7 @@ static void Sys_ModPCoreInit()
         s_pcoreInit = true;
         signed char classByLogical[64];
         memset(classByLogical, -1, sizeof(classByLogical));
+#ifndef __linux__  // binklib/radbase.h defines _WIN32 on any compiler it does not know
         HMODULE kernel = GetModuleHandleA("kernel32.dll");
         SysGetSystemCpuSetInformation_t getInfo = kernel
             ? (SysGetSystemCpuSetInformation_t)GetProcAddress(kernel, "GetSystemCpuSetInformation") : NULL;
@@ -1145,6 +1152,10 @@ static void Sys_ModPCoreInit()
             Com_Printf(16, "bo1_mod_pcore: no CPU set API (needs Windows 10): no-op\n");
         }
         free(buf);
+#else
+        // Windows 10 CPU sets have no Android counterpart here; the mod stays a no-op.
+        Com_Printf(16, "bo1_mod_pcore: not supported on Android: no-op\n");
+#endif
     }
 }
 

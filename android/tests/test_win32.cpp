@@ -1,5 +1,6 @@
 // Host tests for the Win32 / MSVC CRT layer (android/compat + bo1/win32). Each test states a behaviour of the
 // Windows function that the engine depends on.
+#include <fcntl.h>
 #include <windows.h>
 #include <bo1_crt.h>
 #include <XInput.h>
@@ -483,6 +484,36 @@ void test_memory_and_misc() {
 
 }  // namespace
 
+static void test_thread_platform() {
+    HANDLE self = nullptr;
+    CHECK(DuplicateHandle(GetCurrentProcess(), GetCurrentThread(), GetCurrentProcess(), &self, 0, FALSE,
+                          DUPLICATE_SAME_ACCESS));
+    CHECK(self != nullptr && self != GetCurrentThread());
+    CHECK(SetThreadPriority(self, THREAD_PRIORITY_NORMAL));
+    CHECK(SetThreadIdealProcessor(self, 0) != static_cast<DWORD>(-1));
+    CHECK(CloseHandle(self));
+    HANDLE none = nullptr;
+    CHECK(!DuplicateHandle(GetCurrentProcess(), nullptr, GetCurrentProcess(), &none, 0, FALSE, DUPLICATE_SAME_ACCESS));
+
+    DWORD process = 0, system = 0;
+    CHECK(GetProcessAffinityMask(GetCurrentProcess(), &process, &system));
+    CHECK(process != 0 && (process & ~system) == 0);
+    CHECK(GetCurrentProcessorNumber() < 4096);
+    CHECK(GetPriorityClass(GetCurrentProcess()) == NORMAL_PRIORITY_CLASS);
+    CHECK(!SetPriorityClass(GetCurrentProcess(), HIGH_PRIORITY_CLASS));
+
+    bo1_SetThreadName(GetCurrentThreadId(), "bo1-test-name-that-is-long");
+    char path[64], name[32] = {0};
+    snprintf(path, sizeof(path), "/proc/self/task/%u/comm", GetCurrentThreadId());
+    const int fd = open(path, O_RDONLY);  // not wrapped, unlike fopen
+    CHECK(fd >= 0);
+    if (fd >= 0) {
+        CHECK(read(fd, name, sizeof(name) - 1) > 0);
+        close(fd);
+    }
+    CHECK(strncmp(name, "bo1-test-name-t", 15) == 0);
+}
+
 int main() {
     char pattern[] = "/tmp/bo1win32XXXXXX";
     const char* dir = mkdtemp(pattern);
@@ -496,6 +527,7 @@ int main() {
     RUN(test_events);
     RUN(test_threads_handshake);
     RUN(test_create_suspended);
+    RUN(test_thread_platform);
     RUN(test_locks);
     RUN(test_interlocked);
     RUN(test_time);
